@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0B0C0A" />
+    <meta name="description" content="Miras Ibrayev is a Software Engineer in Almaty, Kazakhstan. Selected work in backend systems, real-time data, automation, and AI." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Miras Ibrayev — Software Engineer" />
+    <meta property="og:description" content="Software Engineer in Almaty, Kazakhstan. Selected work across backend systems, real-time data, automation, and AI." />
+    <meta property="og:url" content="https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site" />
+    <title>Miras Ibrayev — Software Engineer</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=7" />
+    <script src="app.js?v=7" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <div class="site-shell">
+      <header class="site-header section-wrap">
+        <a class="wordmark" href="#top" aria-label="Miras Ibrayev, home">MI<span>.</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
+          <span class="menu-toggle-label">Menu</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+        </button>
+        <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#experience">Experience</a>
+          <a href="#about">About</a>
+          <a class="nav-contact" href="#contact">Contact</a>
+        </nav>
+      </header>
+
+      <main id="main">
+        <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+          <canvas class="depth-field" aria-hidden="true"></canvas>
+          <div class="hero-copy">
+            <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="sr-only">Miras Ibrayev</span><span class="decrypt-run" data-decrypt="Miras Ibrayev" aria-hidden="true">Miras Ibrayev</span><span class="eyebrow-separator" aria-hidden="true">/</span>Almaty, Kazakhstan</p>
+            <h1 id="hero-title" aria-label="Software Engineer"><span class="decrypt-run" data-decrypt="Software" data-decrypt-delay="120" aria-hidden="true">Software</span><br /><span class="hero-title-accent decrypt-run" data-decrypt="Engineer" data-decrypt-delay="220" aria-hidden="true">Engineer</span></h1>
+            <p class="hero-description">I build backend systems and product features used in production—from real-time meeting data and AI automation to mobile payments.</p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="#work">View selected work</a>
+              <a class="button button-secondary" href="mailto:miras.ibraev.10@mail.ru">Contact me</a>
+            </div>
+            <div class="hero-current">
+              <span class="current-label">Current role</span>
+              <div>
+                <strong>Software Engineer · Arqa CC</strong>
+                <p>Owning the mobile app backend · Oct 2026 — Present</p>
+              </div>
+            </div>
+            <p class="hero-availability"><span class="availability-dot" aria-hidden="true"></span>Open to remote and international opportunities</p>
+          </div>
+          <a class="scroll-cue" href="#work">Selected work</a>
+        </section>
+
+        <section class="work-section section-wrap section-space" id="work" aria-labelledby="work-title">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Selected work</p>
+              <h2 id="work-title">Systems in<br /><span>production.</span></h2>
+            </div>
+            <p class="section-intro">Backend engineering across meeting intelligence, workflow automation, and mobile payments.</p>
+          </div>
+
+          <article class="project project-featured" data-reveal>
+            <div class="project-topline"><span>01 / Robolabs AI Solutions</span><span>Meeting intelligence</span></div>
+            <div class="project-main">
+              <div class="project-copy">
+                <h3>DapMeet</h3>
+                <p class="project-summary">Built production features for a meeting platform with around 500 users and 150 monthly active users: live-caption capture for Zoom and Teams, searchable transcripts, and an MCP server for asking Claude about meeting data.</p>
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>WebRTC</li><li>MCP</li>
+                </ul>
+                <details class="case-study">
+                  <summary>Implementation details</summary>
+                  <div class="case-study-grid">
+                    <div><h4>Problem</h4><p>Capture live captions from Zoom and Microsoft Teams and process growing transcript volumes reliably.</p></div>
+                    <div><h4>Implementation</h4><p>Connected browser extensions, WebRTC, and internal caption channels. Batched transcript segments every five seconds and tuned PostgreSQL queries and indexes.</p></div>
+                    <div><h4>Integration</h4><p>Built an MCP server exposing meetings, participants, and transcripts to Claude for natural-language questions.</p></div>
+                  </div>
+                </details>
+              </div>
+              <div class="project-visual">
+                <div class="system-flow" data-dapmeet-flow data-active-step="pipeline" role="group" aria-label="DapMeet data flow">
+                  <button class="flow-node" type="button" data-flow-step="capture" aria-pressed="false" aria-label="Zoom and Teams, live captions">
+                    <strong>Zoom + Teams</strong><span>Live captions</span>
+                  </button>
+                  <span class="flow-connector" aria-hidden="true"></span>
+                  <button class="flow-node flow-node-active" type="button" data-flow-step="pipeline" aria-pressed="true" aria-label="Transcript pipeline, five-second batches">
+                    <strong>Transcript pipeline</strong><span>5-second batches</span>
+                  </button>
+                  <span class="flow-connector" aria-hidden="true"></span>
+                  <button class="flow-node" type="button" data-flow-step="search" aria-pressed="false" aria-label="Search and MCP, Claude queries">
+                    <strong>Search + MCP</strong><span>Claude queries</span>
+                  </button>
+                </div>
+                <p class="visual-note">Live captions become searchable data for natural-language access.</p>
+              </div>
+            </div>
+            <div class="project-stats" aria-label="DapMeet scale">
+              <div><strong>4,000+</strong><span>meetings processed</span></div>
+              <div><strong>9.5M+</strong><span>transcript segments</span></div>
+              <div><strong>~7 GB</strong><span>production transcript data</span></div>
+            </div>
+          </article>
+
+          <div class="project-grid">
+            <article class="project project-card" data-reveal>
+              <div class="project-topline"><span>02 / Robolabs AI Solutions</span><span>Automation</span></div>
+              <div class="project-copy">
+                <h3>2GIS review automation</h3>
+                <p class="project-summary">Independently designed, built, tested, and deployed an AI review automation platform used across 27 business locations.</p>
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li>Python</li><li>Playwright</li><li>Redis</li><li>PostgreSQL</li>
+                </ul>
+              </div>
+              <div class="project-outcome">
+                <div><strong>27</strong><span>business locations</span></div>
+                <div><strong>1,400+</strong><span>reviews processed</span></div>
+              </div>
+              <details class="case-study">
+                <summary>Implementation details</summary>
+                <div class="case-study-grid">
+                  <div><h4>Ownership</h4><p>Designed, built, tested, and deployed the platform independently.</p></div>
+                  <div><h4>Workflow</h4><p>Automated review processing with Playwright and Redis workers.</p></div>
+                  <div><h4>Delivery</h4><p>Stored results in PostgreSQL and connected external services through CI/CD.</p></div>
+                </div>
+              </details>
+            </article>
+
+            <article class="project project-card project-arqa" data-reveal>
+              <div class="project-topline"><span>03 / Arqa CC</span><span>Current role</span></div>
+              <div class="project-copy">
+                <h3>Mobile platform backend</h3>
+                <p class="project-summary">Solely responsible for the mobile app backend architecture, data model, and REST API, from authentication to payment integrations.</p>
+                <ul class="tech-list" aria-label="Technologies used">
+                  <li>FastAPI</li><li>REST API</li><li>OTP</li><li>Flutter Web</li><li>Interpay</li><li>Kaspi</li>
+                </ul>
+              </div>
+              <div class="project-outcome project-scope">
+                <div><strong>Auth</strong><span>OTP, tokens, sessions</span></div>
+                <div><strong>Payments</strong><span>Interpay and Kaspi</span></div>
+              </div>
+              <details class="case-study">
+                <summary>Implementation details</summary>
+                <div class="case-study-grid">
+                  <div><h4>Backend</h4><p>Designed the FastAPI service, data model, and mobile REST API.</p></div>
+                  <div><h4>Operations</h4><p>Built OTP registration and authentication with token and session handling.</p></div>
+                  <div><h4>Product tools</h4><p>Built an HTML/CSS admin panel connected to the backend and Flutter Web, with Interpay and Kaspi payment flows.</p></div>
+                </div>
+              </details>
+            </article>
+          </div>
+        </section>
+
+        <section class="experience-section section-wrap section-space" id="experience" aria-labelledby="experience-title">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Experience</p>
+              <h2 id="experience-title">Where I’ve<br /><span>worked.</span></h2>
+            </div>
+            <p class="section-intro">Software engineering, product delivery, and data work across teams in Kazakhstan and remote contracts.</p>
+          </div>
+
+          <div class="timeline">
+            <article class="timeline-entry timeline-entry-current" data-reveal>
+              <div class="timeline-date">Oct 2026 — Present</div>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h3>Software Engineer <span>· Arqa CC</span></h3>
+                <p>Solely responsible for the mobile app backend architecture and delivery: FastAPI, REST API, authentication, admin tooling, and payment integrations.</p>
+              </div>
+              <span class="timeline-location">Kazakhstan</span>
+            </article>
+            <article class="timeline-entry" data-reveal>
+              <div class="timeline-date">Apr 2026 — Oct 2026</div>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h3>Software Engineer <span>· Robolabs AI Solutions</span></h3>
+                <p>Delivered production features for DapMeet and independently built an AI review platform used across 27 locations. Set up GitHub Actions during a GitLab-to-GitHub migration and troubleshot production issues from logs.</p>
+              </div>
+              <span class="timeline-location">Almaty, Kazakhstan</span>
+            </article>
+            <article class="timeline-entry" data-reveal>
+              <div class="timeline-date">Apr 2026 — Present</div>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h3>Web Developer &amp; UX/UI Designer <span>· AMORIX</span></h3>
+                <p>Designing and building client websites with Figma, responsive React and Next.js, third-party integrations, analytics, and deployment.</p>
+              </div>
+              <span class="timeline-location">Remote contract</span>
+            </article>
+            <article class="timeline-entry" data-reveal>
+              <div class="timeline-date">Nov 2025 — Jan 2026</div>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h3>Data Miner Intern <span>· Kazakhtelecom</span></h3>
+                <p>Automated data collection and preparation with Python, REST APIs, BeautifulSoup, Selenium, and SQL for analytics and reporting.</p>
+              </div>
+              <span class="timeline-location">Almaty, Kazakhstan</span>
+            </article>
+            <article class="timeline-entry" data-reveal>
+              <div class="timeline-date">Jun 2025 — Aug 2025</div>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h3>Backend Developer Intern <span>· BI Group / TOO BI Support</span></h3>
+                <p>Built Django REST services with PostgreSQL and Docker, JWT authentication, Swagger/OpenAPI documentation, and Telegram and Teams automations with OpenAI summaries.</p>
+              </div>
+              <span class="timeline-location">Astana, Kazakhstan</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="about-section section-wrap section-space" id="about" aria-labelledby="about-title">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About</p>
+              <h2 id="about-title">How I approach<br /><span>the work.</span></h2>
+            </div>
+          </div>
+          <div class="about-layout" data-reveal>
+            <div class="about-copy">
+              <p>I work close to the problem: understand the workflow, model the data, build the service, and connect the interface. I care about dependable software under real use, clear data models, and features that make complex work easier.</p>
+              <div class="education-block">
+                <p class="education-label">Education</p>
+                <h3>Kazakh-British Technical University</h3>
+                <p>Information Systems · Bachelor’s degree · 2024–2028</p>
+              </div>
+            </div>
+            <div class="skills-panel" aria-label="Technical skills">
+              <div class="skill-row"><h3>Backend &amp; APIs</h3><p>Python, FastAPI, Django, Django REST Framework, REST APIs, JWT and OTP authentication, background workers</p></div>
+              <div class="skill-row"><h3>Data &amp; delivery</h3><p>PostgreSQL, SQL optimization, Redis, ClickHouse, Docker, GitHub Actions, CI/CD</p></div>
+              <div class="skill-row"><h3>AI &amp; real-time</h3><p>OpenAI, Claude, Gemini APIs, MCP servers, RAG, embeddings, WebRTC, browser extensions</p></div>
+              <div class="skill-row"><h3>Product &amp; automation</h3><p>JavaScript, React, Next.js, Vue, Flutter Web, Figma, Playwright, Selenium, Swagger/OpenAPI</p></div>
+            </div>
+          </div>
+
+          <div class="recognition-row" data-reveal>
+            <div class="recognition-item"><span class="recognition-mark">ICPC</span><div><strong>Quarterfinalist</strong><span>ICPC · 2025</span></div></div>
+            <div class="recognition-item"><span class="recognition-mark">650+</span><div><strong>Problems solved</strong><span>Codeforces</span></div></div>
+            <div class="recognition-item recognition-award"><span class="recognition-mark">1st</span><div><strong>Regional IT startup exhibition</strong><span>School safety AI · Python, OpenCV, face recognition, OCR · ₸1,850,000 grant</span></div></div>
+          </div>
+
+          <div class="languages-row"><span class="eyebrow">Languages</span><p>Kazakh <span>Native</span><i aria-hidden="true"></i> English <span>C1</span><i aria-hidden="true"></i> Russian <span>C1</span></p></div>
+        </section>
+
+        <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
+          <div class="contact-frame" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Contact</p>
+              <h2 id="contact-title">Let’s solve<br /><span>something useful.</span></h2>
+            </div>
+            <div class="contact-side">
+              <p class="contact-copy">Open to remote software engineering opportunities and thoughtful collaborations.</p>
+              <div class="contact-actions">
+                <a class="button button-primary contact-button" href="mailto:miras.ibraev.10@mail.ru">miras.ibraev.10@mail.ru</a>
+                <button class="button button-secondary copy-email" type="button" data-copy-email="miras.ibraev.10@mail.ru"><span data-copy-label>Copy email</span></button>
+                <span class="sr-only" id="copy-email-status" role="status" aria-live="polite" aria-atomic="true"></span>
+              </div>
+              <div class="social-links" aria-label="Social profiles">
+                <a href="https://github.com/SsToRR" target="_blank" rel="noopener noreferrer">GitHub</a>
+                <a href="https://linkedin.com/in/miras-ibrayev-119003375" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer section-wrap">
+        <a class="wordmark" href="#top" aria-label="Back to top">MI<span>.</span></a>
+        <p>Software Engineer · Almaty, Kazakhstan</p>
+        <a href="mailto:miras.ibraev.10@mail.ru">miras.ibraev.10@mail.ru</a>
+      </footer>
+    </div>
+  </body>
+</html>
