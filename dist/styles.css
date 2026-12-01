@@ -348,6 +348,20 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
 .learning-index { color: var(--dim); font-size: 9px; letter-spacing: 0.04em; }
 .learning-card h3 { margin: 20px 0 9px; font-size: 14px; font-weight: 500; line-height: 1.5; text-wrap: balance; }
 .learning-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; text-wrap: pretty; }
+.coursework-block { margin-top: 74px; }
+.coursework-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line-soft); }
+.coursework-heading .eyebrow { margin: 0; color: var(--signal); font-size: 10px; }
+.coursework-heading > p:last-child { margin: 0; color: var(--dim); font-size: 10px; }
+.coursework-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; }
+.coursework-term { min-width: 0; padding: 17px; border: 1px solid var(--line-soft); background: rgba(16, 18, 15, 0.56); }
+.coursework-term h3 { margin: 0 0 13px; color: var(--white); font-size: 11px; font-weight: 600; }
+.course-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.course-list li { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 10px; color: var(--muted); font-size: 10px; line-height: 1.55; }
+.course-list code { color: var(--signal); font-family: var(--font); font-size: 9px; }
+.coursework-current { margin-top: 14px; border: 1px solid var(--line-soft); background: rgba(16, 18, 15, 0.35); }
+.coursework-current summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 50px; padding: 11px 16px; color: var(--white); cursor: pointer; font-size: 10px; list-style-position: inside; }
+.coursework-current summary strong { color: var(--signal); font-size: 9px; font-weight: 500; text-align: right; }
+.coursework-current[open] .course-list { padding: 0 16px 16px; }
 
 .about-section { padding-bottom: 126px; }
 .about-section .section-heading { margin-bottom: 36px; }
@@ -356,18 +370,27 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
 .education-block { margin-top: 41px; padding-top: 15px; border-top: 1px solid var(--line-soft); }
 .education-label { margin: 0 0 9px; color: var(--signal); font-size: 10px; text-transform: uppercase; }
 .education-block h3 { margin: 0 0 4px; font-size: 12px; font-weight: 600; line-height: 1.7; }
+.education-block .education-secondary { margin-top: 16px; }
 .education-block > p:last-child { margin: 0; color: var(--dim); font-size: 10px; }
 .skills-panel { border-top: 1px solid var(--line-soft); }
 .skill-row { padding: 15px 0; border-bottom: 1px solid var(--line-soft); }
 .skill-row h3 { margin: 0 0 5px; color: var(--signal); font-size: 10px; font-weight: 600; }
 .skill-row p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; text-wrap: pretty; }
 
-.recognition-row { display: grid; grid-template-columns: 0.8fr 0.8fr 1.4fr; gap: 20px; margin-top: 64px; padding: 21px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-soft); }
+.recognition-row { display: grid; grid-template-columns: 0.8fr 0.8fr 1.4fr 1fr; gap: 20px; margin-top: 64px; padding: 21px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line-soft); }
 .recognition-item { display: flex; align-items: center; gap: 14px; min-height: 58px; }
 .recognition-mark { display: grid; flex: 0 0 46px; place-items: center; width: 46px; height: 46px; border: 1px solid var(--line); color: var(--signal); font-size: 10px; font-weight: 600; }
 .recognition-item > div { display: grid; gap: 3px; }
 .recognition-item strong { font-size: 10px; font-weight: 600; line-height: 1.5; }
 .recognition-item > div span { color: var(--dim); font-size: 9px; line-height: 1.6; }
+.beyond-section { margin-top: 60px; }
+.beyond-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-bottom: 19px; }
+.beyond-heading .eyebrow { margin: 0; color: var(--signal); font-size: 10px; }
+.beyond-heading h3 { margin: 0; color: var(--muted); font-size: 11px; font-weight: 400; }
+.community-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px; }
+.community-card { min-width: 0; padding: 16px 0 0; border-top: 1px solid var(--line-soft); }
+.community-card h3 { margin: 14px 0 8px; color: var(--white); font-size: 12px; font-weight: 500; line-height: 1.55; text-wrap: balance; }
+.community-card p { margin: 0; color: var(--muted); font-size: 10px; line-height: 1.75; text-wrap: pretty; }
 .languages-row { display: flex; align-items: center; gap: 25px; margin-top: 24px; }
 .languages-row .eyebrow { flex: 0 0 auto; color: var(--dim); font-size: 10px; }
 .languages-row p { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; margin: 0; font-size: 11px; }
@@ -411,6 +434,7 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
   .recognition-row { grid-template-columns: 1fr 1fr; }
   .recognition-award { grid-column: 1 / -1; }
   .learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .community-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 740px) {
@@ -513,6 +537,10 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
   .recognition-row { grid-template-columns: 1fr; gap: 9px; margin-top: 43px; }
   .recognition-award { grid-column: auto; }
   .recognition-item { min-height: 52px; }
+  .beyond-section { margin-top: 46px; }
+  .beyond-heading { align-items: flex-start; flex-direction: column; gap: 9px; }
+  .community-grid { grid-template-columns: 1fr; gap: 16px; }
+  .community-card h3 { margin-top: 10px; }
   .languages-row { align-items: start; flex-direction: column; gap: 8px; }
   .languages-row p { gap: 7px; font-size: 10px; }
   .contact-section { padding-bottom: 72px; }
@@ -527,6 +555,13 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
   .learning-card { padding-top: 13px; }
   .learning-card h3 { margin-top: 12px; font-size: 13px; }
   .learning-card p { font-size: 10px; }
+  .coursework-block { margin-top: 52px; }
+  .coursework-heading { align-items: flex-start; flex-direction: column; gap: 7px; }
+  .coursework-grid { grid-template-columns: 1fr; }
+  .coursework-term { padding: 15px; }
+  .course-list li { grid-template-columns: 68px minmax(0, 1fr); font-size: 10px; }
+  .coursework-current summary { align-items: flex-start; flex-direction: column; justify-content: center; gap: 5px; }
+  .coursework-current summary strong { text-align: left; }
   .privacy-note { padding-bottom: 20px; }
 }
 

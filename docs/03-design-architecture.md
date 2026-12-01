@@ -6,11 +6,13 @@
 flowchart TD
   Home[Home / hero] --> Work[Selected work]
   Home --> Experience[Experience timeline]
-  Home --> Learning[Applied learning]
+  Home --> Learning[Coursework and applied learning]
   Home --> About[About and approach]
   About --> Education[Education]
   About --> Skills[Technical skills]
   About --> Achievements[Achievements and languages]
+  About --> Community[Teaching and creator activity]
+  About --> Interests[Interests and future focus]
   Home --> Contact[Contact, email, profiles, privacy]
 ```
 
@@ -35,10 +37,11 @@ Primary navigation anchors directly to Work, Experience, Learning, About, and Co
 ├────────────────────────────────────────────────────────────────────────┤
 │ Experience timeline                                                    │
 ├────────────────────────────────────────────────────────────────────────┤
-│ Applied-learning cards                                                 │
+│ Applied-learning cards + completed course terms                       │
+│ Current semester clearly marked in progress                            │
 ├────────────────────────────────────────────────────────────────────────┤
 │ About / Education                    Skills                            │
-│ achievements and languages                                             │
+│ achievements, community, interests, future focus, and languages        │
 ├────────────────────────────────────────────────────────────────────────┤
 │ Contact links                                                          │
 │ Footer + privacy / asset note                                          │
@@ -65,9 +68,11 @@ Primary navigation anchors directly to Work, Experience, Learning, About, and Co
 │ 2GIS project                 │
 │ Arqa project                 │
 │ Experience entries           │
-│ Learning cards               │
-│ About / skills               │
-│ Achievements / languages     │
+│ Learning cards and coursework│
+│ About / education / skills   │
+│ Achievements / community     │
+│ Interests / future focus     │
+│ Languages                    │
 │ Contact and privacy          │
 └──────────────────────────────┘
 ```
@@ -121,4 +126,4 @@ This is a static, dependency-free site. HTML contains semantic page content and 
 2. **Use a static page rather than a framework.** The page has no dynamic data or server feature, so static HTML/CSS/JS keeps the source small and deployable to a free host. The trade-off is that localization is explicit and needs a coverage check when copy changes.
 3. **Keep the WebGL shader decorative.** The cursor shield gives depth and feedback, while all content and actions remain DOM elements. The shader resolution is capped and uses a low-power context; reduced motion removes the active cursor effect. If WebGL is unavailable, text and links still work.
 4. **Use IBM Plex Mono as a loaded font with fallbacks.** The monospaced type supports the engineering voice; using Google Fonts avoids bundling another asset, at the cost of one external request. A local monospace stack remains available.
-5. **Expose applied learning instead of making up courses.** The CV contains no completed-subject list. Work-derived examples satisfy the assignment’s alternative “selected learning portfolio” path while keeping academic claims accurate.
+5. **Show both formal and applied learning.** Miras supplied university course screenshots after the CV review. Four completed terms are listed through Spring 2026; the active Fall 2026 term is clearly separated. Four work-derived examples retain context beyond course names. GPA and credit totals are excluded from the public page.

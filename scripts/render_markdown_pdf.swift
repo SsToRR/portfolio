@@ -34,6 +34,9 @@ func parseMarkdown(_ markdown: String) -> [Block] {
         let line = rawLine.trimmingCharacters(in: .whitespaces)
         if line.isEmpty {
             flushParagraph()
+        } else if line == "<!-- pagebreak -->" {
+            flushParagraph()
+            blocks.append(Block(text: "", style: "pagebreak"))
         } else if line == "---" {
             flushParagraph()
         } else if line.hasPrefix("# ") || line.hasPrefix("## ") || line.hasPrefix("### ") {
@@ -133,7 +136,12 @@ func metrics(for style: String) -> (font: String, size: CGFloat, color: CGColor,
 }
 
 startPage()
-for block in blocks {
+for (index, block) in blocks.enumerated() {
+    if block.style == "pagebreak" {
+        finishPage()
+        startPage()
+        continue
+    }
     let style = metrics(for: block.style)
     let text = attributed(block.text, fontName: style.font, size: style.size, foreground: style.color)
     let framesetter = CTFramesetterCreateWithAttributedString(text)
@@ -145,7 +153,22 @@ for block in blocks {
         nil
     )
     let height = max(style.size * 1.35, ceil(suggested.height) + 2)
-    if cursorY + style.before + height + style.after > pageHeight - bottomMargin {
+    var keepWithHeading: CGFloat = 0
+    if block.style.hasPrefix("h"), index + 1 < blocks.count, blocks[index + 1].style != "pagebreak" {
+        let next = blocks[index + 1]
+        let nextStyle = metrics(for: next.style)
+        let nextText = attributed(next.text, fontName: nextStyle.font, size: nextStyle.size, foreground: nextStyle.color)
+        let nextFramesetter = CTFramesetterCreateWithAttributedString(nextText)
+        let nextSuggested = CTFramesetterSuggestFrameSizeWithConstraints(
+            nextFramesetter,
+            CFRange(location: 0, length: nextText.length),
+            nil,
+            CGSize(width: contentWidth, height: 10000),
+            nil
+        )
+        keepWithHeading = ceil(nextSuggested.height) + nextStyle.after
+    }
+    if cursorY + style.before + height + style.after + keepWithHeading > pageHeight - bottomMargin {
         finishPage()
         startPage()
     }

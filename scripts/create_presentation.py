@@ -108,12 +108,18 @@ slides = [
          ("DAPMEET / SCALE", "500 users · 150 MAU · 4,000+ meetings · 9.5M+ transcript segments · ~7 GB."),
          ("2GIS / AUTOMATION", "Independently built AI review automation used across 27 locations and 1,400+ reviews."),
      ]},
-    {"kicker": "Experience + applied learning", "title": "A learning portfolio grounded in shipped work",
+    {"kicker": "Education + coursework", "title": "Learning across school and production",
      "body": [
          "Experience: Robolabs AI Solutions · AMORIX · Kazakhtelecom · BI Group / TOO BI Support.",
-         "KBTU — BSc Information Systems, 2024–2028.",
-         "Applied learning: API design and data modeling; real-time data pipelines; AI and MCP integrations; delivery and production operations.",
-         "Achievements: ICPC quarterfinalist (2025), 650+ Codeforces problems, first place at a regional IT startup exhibition, ₸1,850,000 grant.",
+         "Education: Oskemen Bilim Innovation School (2019–2024); KBTU BSc Information Systems (2024–2028).",
+         "24 university courses completed through Spring 2026. Highlights include algorithms, databases, computer vision, object-oriented programming, and web development.",
+         "Fall 2026 courses are labeled in progress. ICPC quarterfinalist (2025); Republican Informatics Olympiad participant (Grade 10); 650+ Codeforces solutions; regional startup exhibition first place and ₸1,850,000 grant.",
+     ]},
+    {"kicker": "Community + direction", "title": "Teaching, creating, and building depth",
+     "callouts": [
+         ("TEACHING", "Taught programming, algorithms, and data structures through a free Telegram channel. It reached 800+ subscribers at its peak."),
+         ("CREATOR", "TikTok account with more than 1,300 followers."),
+         ("INTERESTS + FUTURE", "Basketball, snowboarding, volleyball, vibe coding, MMA, and gym training. Future focus: backend, AI, and system design."),
      ]},
     {"kicker": "Design + interaction", "title": "One memorable hero, calm evidence below",
      "callouts": [
@@ -123,17 +129,17 @@ slides = [
      ]},
     {"kicker": "Quality + privacy", "title": "Checked, documented, and honest about limits",
      "body": [
-         "27 structural checks passed; JavaScript syntax checks passed. Chrome smoke review covered the desktop hero, Kazakh/Russian switching, and email-copy feedback.",
+         "29 structural checks passed; JavaScript syntax checks passed. Earlier Chrome smoke review covered the hero, Kazakh/Russian switching, and email-copy feedback; new content has not received a fresh browser walkthrough.",
          "Independent review prompted fixes to idle rendering, 44px touch targets, skip-link focus, and ResizeObserver fallback.",
          "No analytics, contact form, backend, credentials, or unnecessary personal identifiers. Language preference is local to the visitor’s browser.",
          "Mobile runtime, Safari/Firefox, reduced-motion runtime, another-person usability test, and public URL are pending.",
      ]},
-    {"kicker": "Release + next steps", "title": "Source ready; public hosting awaits account details",
+    {"kicker": "Release + next steps", "title": "Private preview ready; public host awaits setup",
      "body": [
-         "Source repository: github.com/SsToRR/portfolio (main branch).", 
+         "Source repository: github.com/SsToRR/portfolio (main branch). Owner-only preview: miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site.",
          "Assignment host: InfinityFree free subdomain over HTTPS. No account or selected subdomain was available; no public URL is claimed.",
-         "To complete: upload the static archive and test deployed routes; collect screenshots; get a second-person review and native-speaker translation review.",
-         "CV details to confirm: previous high school and attendance dates; hobbies/interests; future study plans. Coursework is represented by the applied-learning portfolio.",
+         "To complete: upload the static archive; test public routes; collect screenshots; get a second-person review and native-speaker translation review.",
+         "TikTok and Telegram appear as text because no public profile URLs or handles were provided.",
      ]},
 ]
 

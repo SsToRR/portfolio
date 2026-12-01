@@ -53,7 +53,64 @@ BRAND_OR_DATA = {
     "BeautifulSoup", "Swagger/OpenAPI", "GitHub Actions", "Zoom + Teams", "Zoom", "Teams",
     "Arqa CC", "Robolabs AI Solutions", "AMORIX", "Kazakhtelecom", "BI Group / TOO BI Support",
     "MCP", "WebRTC", "OpenCV", "OCR", "₸1,850,000", "ICPC · 2025", "Information Systems",
+    "Oskemen Bilim Innovation School for Gifted Children", "10",
 }
+OFFICIAL_COURSE_TEXT = set("""MAT1245
+Calculus 1
+LAN1199
+Foreign language (English Advanced (C1))
+HUM1101
+History of Kazakhstan
+INFT1101
+Information and Communication Technologies
+MATH1203
+Linear Algebra for Engineers
+CSCI1103
+Programming Principles I
+MAT1246
+Calculus 2
+CSCI1102
+Discrete Structures
+CSE1361
+ICPC ACM Programming Contest 1
+HUM1141
+Module of socio-political knowledge (political science, sociology, cultural studies, psychology)
+CSCI1204
+Programming Principles II
+CSCI2105
+Algorithms and Data Structures
+CSCI3115
+Computer Architecture
+CSCI2104
+Databases
+PHE108
+Physical education
+LAN1119
+Russian Language
+STAT2201
+Statistics
+INFT2102
+IT infrastructure and Computer Networks
+CSCI3240
+Introduction to Computer Vision
+CSCI2106
+Object-Oriented Programming and Design
+LAN1176
+Professional Kazakh Language (C2)
+INFT2205
+Web Development
+CSCI3241
+Deep Learning
+INFT3107
+Basics of Information Systems
+LAN1188
+Critical Thinking and Problem Solving
+INFT4111
+Cyber Security Fundamentals
+INFT3106
+Fundamentals of Business for Information Systems
+CSCI2208
+Software Engineering""".splitlines())
 
 
 class PortfolioChecks(unittest.TestCase):
@@ -85,7 +142,7 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn("document.documentElement.lang = language", I18N)
 
     def test_06_all_page_copy_is_translated_or_a_proper_name(self) -> None:
-        missing = sorted({value for value in PARSER.text if value not in TRANSLATION_KEYS and value not in BRAND_OR_DATA})
+        missing = sorted({value for value in PARSER.text if value not in TRANSLATION_KEYS and value not in BRAND_OR_DATA and value not in OFFICIAL_COURSE_TEXT})
         self.assertEqual([], missing, f"Untranslated text nodes: {missing}")
 
     def test_07_accessible_labels_have_translations(self) -> None:
@@ -157,8 +214,11 @@ class PortfolioChecks(unittest.TestCase):
     def test_18_education_and_achievement_evidence_are_present(self) -> None:
         self.assertIn("Kazakh-British Technical University", HTML)
         self.assertIn("Information Systems · Bachelor’s degree · 2024–2028", HTML)
+        self.assertIn("Oskemen Bilim Innovation School for Gifted Children", HTML)
+        self.assertIn("Secondary education · Sep 2019 — May 2024", HTML)
         self.assertIn("ICPC", HTML)
         self.assertIn("Codeforces", HTML)
+        self.assertIn("Republican Informatics Olympiad · Grade 10", HTML)
 
     def test_19_language_preference_failure_is_non_blocking(self) -> None:
         self.assertIn("try { window.localStorage.setItem", I18N)
@@ -166,8 +226,8 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('|| "en"', I18N)
 
     def test_20_page_content_and_interaction_sources_are_separated(self) -> None:
-        self.assertIn('href="styles.css?v=8"', HTML)
-        self.assertIn('src="translations.js?v=1"', HTML)
+        self.assertIn('href="styles.css?v=9"', HTML)
+        self.assertIn('src="translations.js?v=2"', HTML)
         self.assertIn('src="app.js?v=8"', HTML)
 
     def test_21_webgl_animation_stops_when_idle_or_hero_is_hidden(self) -> None:
@@ -202,7 +262,7 @@ class PortfolioChecks(unittest.TestCase):
             self.assertEqual({"index.html", "styles.css", "app.js", "translations.js", "favicon.svg"}, set(archive.namelist()))
         with ZipFile(submission / "05_Presentation.pptx") as archive:
             slides = [name for name in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)]
-            self.assertEqual(6, len(slides))
+            self.assertEqual(7, len(slides))
 
     def test_27_ai_evidence_has_eight_interactions_and_decision_log(self) -> None:
         evidence = (ROOT / "docs/04-ai-evidence.md").read_text(encoding="utf-8")
@@ -210,6 +270,21 @@ class PortfolioChecks(unittest.TestCase):
             self.assertIn(f"AI-{number:02}", evidence)
         for decision in ("### Accepted", "### Corrected", "### Rejected", "Independent AI source review"):
             self.assertIn(decision, evidence)
+
+    def test_28_completed_and_current_coursework_are_distinguished(self) -> None:
+        self.assertEqual(4, HTML.count('class="coursework-term"'))
+        self.assertEqual(30, HTML.count("<li><code>"))
+        self.assertIn("Completed through Spring 2026", HTML)
+        self.assertIn("2026–2027 (Fall) · In progress", HTML)
+        for course in ("Algorithms and Data Structures", "Databases", "Introduction to Computer Vision", "Deep Learning"):
+            self.assertIn(course, HTML)
+
+    def test_29_community_interests_and_future_focus_are_present(self) -> None:
+        for evidence in (
+            "800+ subscribers at its peak", "1,300 followers", "Basketball, snowboarding, volleyball",
+            "MMA", "system design", "Backend · AI · system design",
+        ):
+            self.assertIn(evidence, HTML)
 
 
 if __name__ == "__main__":

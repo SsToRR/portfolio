@@ -7,17 +7,20 @@
 | Home | Software Engineer, Almaty, engineering focus, current-role line | Full translated copy; English employer/product names retained | Full translated copy; English employer/product names retained | CV + existing portfolio career-availability statement |
 | Work | DapMeet, 2GIS review automation, Arqa mobile backend, implementation details and metrics | Translated summaries and labels; product/technology names retained | Translated summaries and labels; product/technology names retained | CV project/work entries |
 | Experience | Five positions and date ranges | Translated role and description copy | Translated role and description copy | CV |
-| Applied learning | Four project-derived examples: APIs/data modeling, real-time systems, applied AI/integrations, delivery/operations | Translated learning descriptions | Translated learning descriptions | CV-backed projects; no academic course title is claimed |
-| Education | KBTU, Information Systems, BSc, 2024–2028 | Translated degree and university label | Translated degree and university label | CV |
+| Coursework | Four completed terms through Spring 2026 (24 courses); Fall 2026 term shown separately as in progress | Term headings and status translated; official course names and codes retained in English | Term headings and status translated; official course names and codes retained in English | Course records supplied by Miras via screenshots on 1 Dec 2026; GPA and credit totals omitted |
+| Applied learning | Four project-derived examples: APIs/data modeling, real-time systems, applied AI/integrations, delivery/operations | Translated learning descriptions | Translated learning descriptions | CV-backed projects; complements the formal course list |
+| Education | Oskemen Bilim Innovation School for Gifted Children, Sep 2019–May 2024; KBTU, Information Systems, BSc, 2024–2028 | Descriptive labels translated; school and university names retained | Descriptive labels translated; school and university names retained | School and dates supplied by Miras; KBTU from CV |
 | Skills | Backend, data, AI, product/automation tools | Category and descriptive labels translated; technology names retained | Category and descriptive labels translated; technology names retained | CV |
-| Achievements | ICPC quarterfinalist, 650+ Codeforces problems, first place at regional exhibition, grant | Translated descriptions | Translated descriptions | CV |
+| Achievements | ICPC quarterfinalist, 650+ Codeforces problems, first place at regional exhibition, grant, Republican Informatics Olympiad participant in Grade 10 | Translated descriptions | Translated descriptions | CV plus Olympiad participation supplied by Miras; participation is not described as a placement |
+| Teaching and creation | Free Telegram channel teaching programming, algorithms, and data structures; 800+ subscribers at peak; TikTok account with 1,300+ followers | Translated summaries; platform names retained | Translated summaries; platform names retained | Reach and teaching activity supplied by Miras; channel and TikTok URLs/handles were not supplied, so text is not linked |
+| Interests and future focus | Basketball, snowboarding, volleyball, vibe coding, MMA, gym; goal to gain deep expertise in backend, AI, and system design | Translated descriptions | Translated descriptions | Supplied by Miras |
 | Languages | Kazakh native, English C1, Russian C1 | Translated labels | Translated labels | CV |
 | Contact | Professional email, GitHub, LinkedIn, availability statement | Translated labels and copy feedback | Translated labels and copy feedback | CV for contact/profile links; availability retained from existing portfolio |
 | Privacy | Static page, local language preference, no analytics/form, external font/links | Translated | Translated | Implementation inventory |
 
-### Missing personal facts
+### Additional facts supplied for the assignment
 
-The CV does not supply a previous high school, completed university subjects, hobbies/interests, or future study plans. The live page does not invent or display these. The assignment permits an applied-learning portfolio as an alternative to a completed-subject list; that section is based on shipped projects. Existing ICPC/Codeforces and startup-exhibition evidence covers extracurricular/achievement content. Career availability remains the wording already present on the site and is not represented as a CV quotation. The high-school requirement remains incomplete until Miras provides verified school and attendance dates.
+Miras supplied the school name and attendance dates, course records, interests, online teaching and creator activity, Informatics Olympiad participation, and future expertise goal on 1 December 2026. Completed coursework is limited to the four terms through Spring 2026. The Fall 2026 term is separated and labeled in progress. Course titles remain in their official English wording when the site switches language; term/status labels and surrounding content are translated. GPA and credit totals visible in the source screenshots are omitted because they are unnecessary for the portfolio. TikTok and Telegram counts are presented as text because public URLs or handles were not supplied. Career availability remains the wording already present on the site and is not represented as a CV quotation.
 
 ## Personal data classification
 
@@ -29,7 +32,7 @@ The CV does not supply a previous high school, completed university subjects, ho
 | Project details and outcome figures | Public professional | Displayed only when supplied by the CV. |
 | Email and GitHub/LinkedIn | Public contact | Displayed because they are the intended contact route. |
 | Home address, phone, government/student identifiers, private references | Private or unnecessary | Not collected or displayed. |
-| High school, coursework, hobbies, study plans | Not provided | Omitted pending confirmation; do not infer. |
+| High school, coursework, interests, study plans, community activity | Supplied by Miras for this assignment | Displayed using his wording and scope; course terms are clearly dated and the current term is marked in progress. |
 | Third-party names, faces, testimonials, client screenshots, certificates | Not used | No permission or asset was supplied. |
 
 ## Privacy and ethical risk assessment

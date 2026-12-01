@@ -11,7 +11,7 @@
 
 - The only factual source available for biography is the supplied CV plus existing owner-approved portfolio content.
 - The assignment names InfinityFree and HTTPS. An account, selected free subdomain, upload, and public deployment are still required.
-- The CV does not name a previous high school, completed subjects, hobbies, or future study plans. Do not guess these.
+- The CV did not include high school, university course history, hobbies, teaching-channel reach, or future study focus. Miras supplied these details on 1 December 2026; course records are shown through Spring 2026 as completed and Fall 2026 as in progress.
 - External IBM Plex Mono font loading requires a network request to Google Fonts. Local monospace fallbacks remain available.
 - WebGL support and clipboard permissions vary by browser; neither is needed to read the content or use mail/social links.
 - No external/manual tester or teacher checkpoint has been supplied; those items remain pending.
@@ -23,7 +23,7 @@
 | FR-01 | Identify Miras as a **Software Engineer** in the page title and hero. | Must | Hero and document title use the correct role in all languages. |
 | FR-02 | Present selected projects with role, implementation detail, technology, and available scale/outcomes. | Must | DapMeet, 2GIS automation, and Arqa project evidence appear without unsupported metrics. |
 | FR-03 | Show current and previous work chronologically, including Arqa CC as current. | Must | Timeline includes five CV-backed entries with dates and titles. |
-| FR-04 | Show KBTU program and dates, plus an applied-learning portfolio. | Must | Education and four work-based learning examples are visible; no guessed class list. |
+| FR-04 | Show secondary and university education, course history, and work-based applied learning. | Must | Oskemen Bilim Innovation School and KBTU dates appear; courses through Spring 2026 are listed, and Fall 2026 is marked in progress. |
 | FR-05 | Provide English, Kazakh, and Russian page versions and a keyboard-operable language switcher. | Must | Every visible content string, metadata title/description, and accessible label is translated; `<html lang>` changes. |
 | FR-06 | Provide working section navigation, mobile menu, email link/copy action, social links, and project-flow interaction. | Must | Links have valid targets; buttons expose state and feedback. |
 | FR-07 | Provide a cursor-reactive grid shield and an opening decryption title. | Should | WebGL interaction is decorative; reduced-motion and unsupported-WebGL paths preserve page content. |
@@ -70,13 +70,19 @@
 
 - **Given** the page is in any supported language, **when** I activate ҚАЗ or RU by mouse or keyboard, **then** content, metadata, accessible labels, and `<html lang>` update and the selected state is announced.
 
-### US-05 — Use the page on a phone or without motion
+### US-05 — Review education and learning evidence
+
+**As an assessor or recruiter**, I want to distinguish completed coursework from the current semester so that the academic record is clear.
+
+- **Given** I open Learning, **when** I scan the semester groups, **then** completed terms run through Spring 2026 and Fall 2026 is explicitly marked in progress.
+
+### US-06 — Use the page on a phone or without motion
 
 **As a visitor on a small screen or with reduced-motion preferences**, I want the content and controls to remain usable.
 
 - **Given** a 320px viewport or `prefers-reduced-motion: reduce`, **when** I navigate the page, **then** navigation, text, project details, and contact stay usable and unnecessary motion is suppressed.
 
-### US-06 — Contact Miras safely
+### US-07 — Contact Miras safely
 
 **As a recruiter**, I want a direct email and public professional links without submitting my data into a form.
 

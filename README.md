@@ -24,7 +24,7 @@ Then open `http://localhost:8000`. A local HTTP server is needed for browser fea
 
 ## Content rules
 
-Professional facts are taken from Miras’s CV. The page uses “Software Engineer”. The CV confirms the current Arqa CC role (October 2026–present), previous roles, KBTU Information Systems study (2024–2028), project scale, achievements, languages, and technical skills. It does not provide a previous high school, completed university subjects, hobbies, or future study plans. Those details are intentionally omitted until Miras confirms them. The project-based learning portfolio is a truthful substitute for a course list where the assignment allows either option.
+Professional facts come from Miras’s CV and details he supplied for this assignment. The page uses “Software Engineer” and includes the current Arqa CC role (October 2026–present), prior roles, KBTU Information Systems study (2024–2028), Oskemen Bilim Innovation School for Gifted Children (2019–2024), completed university coursework through Spring 2026, project outcomes, achievements, teaching/community work, interests, and future focus. Fall 2026 coursework is labeled in progress. No grades or GPA are published.
 
 ## Privacy and third-party assets
 
@@ -32,7 +32,7 @@ The page contains a professional email address and public GitHub/LinkedIn links.
 
 ## Deployment status
 
-The project is packaged for static hosting. The assignment requires a public HTTPS URL on an InfinityFree free subdomain. That account and subdomain have not been supplied, so no public InfinityFree deployment is claimed. `submission/04_Demo.txt` records the preview and remaining deployment step. Do not include passwords in the submission.
+The project is packaged for static hosting. The private owner-only preview is published at `https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site`. The assignment also requires a public HTTPS URL on an InfinityFree free subdomain. That account and subdomain have not been supplied, so no public InfinityFree deployment is claimed. `submission/04_Demo.txt` records the preview and remaining deployment step. Do not include passwords in the submission.
 
 ## Assignment records
 

@@ -15,7 +15,7 @@ This register summarizes real user prompts and the corresponding design/implemen
 | AI-05 — Redesign | “Redesign my website and use the techniques you told me” | Kept the warm-black/lime technical identity, gave the hero a single visual moment, and made the project and experience content calmer and easier to scan. | `dist/index.html`, `dist/styles.css` |
 | AI-06 — Cursor and title interaction | “do in a background some grid, and when user moves cursor, the cursor has some energy shield that moves away that grid. Also, when the website opens, it should show my name and my job title like transforming from random chars to the text.” | Implemented the WebGL grid displacement/shield and title decryption. The effect respects reduced-motion preferences and stays decorative. | `dist/app.js`, `dist/styles.css` |
 | AI-07 — Test and polish | “check it yourself in browser, some things might be off place, maybe some buttons don't work well or the UI looks bad. Look, fix and in the end give me ready website” | Browser review checked the desktop hero, locale states, DapMeet controls, and email-copy feedback. An independent source review then found and prompted fixes to idle rendering, touch-target sizes, skip-link focus, and observer fallback. | `docs/05-testing.md`, independent source-review result |
-| AI-08 — Assignment and CV gaps | “make my website as in the assignment says. Also, if it asks to write some kind of report, write it.” The user clarified: “write which of them is in CV. Which of them is not sufficient, then write me and I will write info to you” | Read assignment requirements, mapped CV evidence, added three locales, applied learning, privacy/design/test documentation and report. High school, course list, hobbies, and study plans remain omitted until verified. | `docs/01-requirements-and-backlog.md`, `docs/02-content-privacy.md`, `submission/01_Report.pdf` |
+| AI-08 — Assignment, CV gaps, and supplemental facts | “make my website as in the assignment says. Also, if it asks to write some kind of report, write it.” The user clarified: “write which of them is in CV. Which of them is not sufficient, then write me and I will write info to you” | Read assignment requirements, mapped CV evidence, added three locales, applied learning, privacy/design/test documentation and report. After Miras supplied school dates, course screenshots, hobbies, teaching/community reach, Olympiad participation, and future focus, the site and report were updated. Completed courses run through Spring 2026; Fall 2026 remains marked in progress. | `dist/index.html`, `dist/translations.js`, `docs/02-content-privacy.md`, `submission/01_Report.pdf` |
 
 ## AI suggestion decisions
 
@@ -32,14 +32,14 @@ This register summarizes real user prompts and the corresponding design/implemen
 
 ### Rejected
 
-1. No high-school name, completed-subject list, hobby, or future study plan was invented to fill assignment fields. The user requested a list of insufficient CV evidence so they can supply accurate facts. The site uses the assignment-approved applied-learning alternative for the course-list field and leaves the other unsupported details out.
+1. When the CV lacked the high-school name, course history, hobbies, or future goals, these were withheld and requested from Miras. After he supplied the information and screenshots, the page was updated. The active Fall 2026 courses are labeled in progress, GPA/credit totals are not displayed, and no TikTok/Telegram URLs or handles were invented.
 
 ## Code review and limits
 
 - **Independent AI source review:** completed read-only review of `dist/index.html`, `styles.css`, `app.js`, `translations.js`, and the test script.
 - Findings: the WebGL loop repainted continuously while idle; some mobile controls were below the 44px target; the skip link did not focus `<main>`; and `ResizeObserver` was used without a feature check.
 - Changes accepted: stop rendering when the hero is idle or out of view, retain a one-time static grid, guard `ResizeObserver` and retain window-resize fallback, make `<main>` focusable, and raise mobile language/social/footer touch targets to at least 44px.
-- Verification after fixes: the 27-check Python suite and JavaScriptCore syntax parsing passed. The Chrome visual pass predates these final changes and is explicitly recorded as not repeated.
+- Verification after fixes: the original 27-check Python suite and JavaScriptCore syntax parsing passed. After adding the supplemental education, coursework, and community content, the updated 29-check suite and syntax parsing passed. The Chrome visual pass predates the new content and is explicitly recorded as not repeated.
 - The independent reviewer found no unsupported biography claims. No review edits were made by the reviewer.
 
 - **Manual test by another person:** pending. No external tester was supplied.
