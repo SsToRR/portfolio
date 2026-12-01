@@ -1,7 +1,7 @@
 Source repository: https://github.com/SsToRR/portfolio
 Remote: https://github.com/SsToRR/portfolio.git
 Branch: main
-Site and assignment source commit: 62aa8647e51b117cb0039fd8d5250d6ca919566e
+Site and assignment source commit: 0d6c5759f9b5d2ad10b08eaea5822a4f8dca34e9
 Submission index commit: recorded in Git history after the source commit above
 
 The repository includes the static site in dist/, documentation in docs/, and the submission artifacts in submission/. No credentials or private CV identifiers are included.
