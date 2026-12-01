@@ -14,7 +14,7 @@ Static host upload
 The archive portfolio-static-upload.zip contains the files with index.html at the archive root. Upload its contents to the InfinityFree account's public_html directory, enable the host's free HTTPS for the chosen free subdomain, and test the resulting public URL. Do not include any account password in the assignment.
 
 Deployment state
-The owner-only preview is published at https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site. An InfinityFree account and chosen free subdomain were not available during this implementation. No public URL is claimed, and the public deployed-site check remains pending. The current Chrome review predates the latest content update; the 29-check static suite and JavaScript syntax check are recorded in docs/05-testing.md.
+The owner-only preview is at https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site, but it still shows the previous release. Automatic approval review rejected copying the new source to the separate Sites artifact repository that feeds the preview; refreshing it is pending explicit authorization. An InfinityFree account and chosen free subdomain were not available during this implementation. No public URL is claimed, and the public deployed-site check remains pending. The current Chrome review predates the latest content update; the 29-check static suite and JavaScript syntax check are recorded in docs/05-testing.md.
 
 Demo checklist for the final public URL
 - English, Kazakh, and Russian, including refreshed persistence and correct document language

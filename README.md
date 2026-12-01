@@ -32,7 +32,7 @@ The page contains a professional email address and public GitHub/LinkedIn links.
 
 ## Deployment status
 
-The project is packaged for static hosting. The private owner-only preview is published at `https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site`. The assignment also requires a public HTTPS URL on an InfinityFree free subdomain. That account and subdomain have not been supplied, so no public InfinityFree deployment is claimed. `submission/04_Demo.txt` records the preview and remaining deployment step. Do not include passwords in the submission.
+The current source and static upload archive are pushed to GitHub. The owner-only preview is published at `https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site`, but it still shows the previous release. Automatic approval review rejected copying this source to the separate Sites artifact repository used by that preview; refresh is pending explicit authorization. The assignment also requires a public HTTPS URL on an InfinityFree free subdomain. That account and subdomain have not been supplied, so no public InfinityFree deployment is claimed. `submission/04_Demo.txt` records the preview and remaining deployment steps. Do not include passwords in the submission.
 
 ## Assignment records
 

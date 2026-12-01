@@ -112,6 +112,7 @@
 |---|---|---|
 | Assignment/CV review | Complete | `docs/02-content-privacy.md`, `submission/01_Report.pdf` |
 | Requirements and wireframe review | Drafted by the implementation agent; teacher review not recorded | No teacher feedback was provided in the conversation. |
-| Implementation and internal checks | In progress until the final verification record is updated | `docs/05-testing.md` |
+| Implementation and internal checks | Complete: 29 structural checks and syntax checks pass; latest content update is pushed to GitHub | `docs/05-testing.md`, Git commit history |
 | External user test | Pending | No second tester supplied or interviewed. |
+| Owner-only preview refresh | Pending explicit authorization after automatic approval review rejected exporting the update to the separate Sites artifact repository | `submission/01_Report.md` |
 | Public deployment review | Pending | InfinityFree account/subdomain and public URL not supplied. |

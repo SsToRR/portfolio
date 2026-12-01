@@ -3,7 +3,7 @@
 **Student:** Miras Ibrayev  
 **Role shown on site:** Software Engineer  
 **Review date:** 1 December 2026 (Asia/Almaty)  
-**Status:** implementation, source checks, and owner-only preview complete; public InfinityFree deployment and some human reviews remain pending.
+**Status:** implementation, source checks, and GitHub push complete; private preview refresh, public InfinityFree deployment, and some human reviews remain pending.
 
 ## 1. Goal and scope
 
@@ -29,13 +29,13 @@ The source separates semantic content, styling, localization, and interaction in
 
 The dependency-free structural suite contains 29 checks. All passed on 1 December 2026. Checks cover encoding, title and role, landmarks, anchors, locale coverage, translated accessible labels, breakpoints, focus/reduced-motion rules, clipboard fallback, safe external links, project controls, shader lifecycle, privacy copy, source separation, CV-backed facts, the new education/coursework and community entries, unsupported-content/secret scans, submission archive integrity, and the AI evidence register. JavaScript syntax parsing also passed for `app.js` and `translations.js`.
 
-A manual Chrome pass inspected the desktop hero and grid, switched to Kazakh and Russian, confirmed translated document titles and selected language states, and copied the email with Russian feedback. That pass predates the latest content update. The new school, coursework, community, interests, and future-focus content passed the 29 structural checks and JavaScript syntax parse, but has not received a new browser walkthrough. Mobile viewport emulation, keyboard-only browser walkthrough, Safari/Firefox, reduced-motion runtime, the public InfinityFree URL, and a second-person usability test are not recorded as completed. `docs/05-testing.md` gives the full traceability and pending list.
+A manual Chrome pass inspected the earlier release’s desktop hero and grid, switched to Kazakh and Russian, confirmed translated document titles and selected language states, and copied the email with Russian feedback. That pass predates the latest content update. The new school, coursework, community, interests, and future-focus content passed the 29 structural checks and JavaScript syntax parse, but has not received a new browser walkthrough. The owner-only preview still shows the earlier release. Mobile viewport emulation, keyboard-only browser walkthrough, Safari/Firefox, reduced-motion runtime, the public InfinityFree URL, and a second-person usability test are not recorded as completed. `docs/05-testing.md` gives the full traceability and pending list.
 
 An independent AI code review found and prompted fixes for idle repainting, undersized touch targets, skip-link focus, and a missing ResizeObserver guard. The review was read-only; fixes were applied by the implementation agent. AI interaction summaries and the limits of the transcript evidence are recorded in `docs/04-ai-evidence.md`.
 
 ## 5. Deployment and limitations
 
-The owner-only preview is published at `https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site`. The assignment also specifies a public HTTPS site on a free InfinityFree subdomain. No InfinityFree account or chosen subdomain was available. The static upload package and demo instructions are prepared, but the public URL, upload verification, screenshots, release tag, and deployed-site tests remain pending. No password is included.
+The owner-only preview remains at `https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site` and shows the previous release. Automatic approval review rejected copying the updated source to the separate Sites artifact repository attached to that preview; refresh is pending Miras’s explicit authorization. The assignment also specifies a public HTTPS site on a free InfinityFree subdomain. No InfinityFree account or chosen subdomain was available. The current source and static upload package are pushed to GitHub, but the public URL, upload verification, screenshots, release tag, and deployed-site tests remain pending. No password is included.
 
 Kazakh and Russian text is machine-assisted and still needs native-speaker review. A second person should test navigation and content clarity before final submission. Public TikTok/Telegram links can be added if Miras supplies their URLs or handles. The AI evidence register summarizes actual prompts and outcomes; it is not a complete verbatim chat export.
 

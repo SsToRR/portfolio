@@ -134,11 +134,12 @@ slides = [
          "No analytics, contact form, backend, credentials, or unnecessary personal identifiers. Language preference is local to the visitor’s browser.",
          "Mobile runtime, Safari/Firefox, reduced-motion runtime, another-person usability test, and public URL are pending.",
      ]},
-    {"kicker": "Release + next steps", "title": "Private preview ready; public host awaits setup",
+    {"kicker": "Release + next steps", "title": "GitHub updated; deployments need follow-up",
      "body": [
-         "Source repository: github.com/SsToRR/portfolio (main branch). Owner-only preview: miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site.",
+         "Source repository: github.com/SsToRR/portfolio (main branch), with the updated site and assignment files.",
+         "The owner-only preview at miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site still shows the previous release. Automatic approval review rejected copying source to its separate Sites artifact repository; explicit authorization is needed to refresh it.",
          "Assignment host: InfinityFree free subdomain over HTTPS. No account or selected subdomain was available; no public URL is claimed.",
-         "To complete: upload the static archive; test public routes; collect screenshots; get a second-person review and native-speaker translation review.",
+         "To complete: set up InfinityFree, upload the static archive, test public routes, collect screenshots, and get a second-person and native-speaker review.",
          "TikTok and Telegram appear as text because no public profile URLs or handles were provided.",
      ]},
 ]

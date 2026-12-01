@@ -17,7 +17,7 @@
 | FR-07 / US-05: cursor shield and decryption | TC-09, TC-13, TC-21, TC-22, TC-25; Chrome rendered the grid/shield before final performance refinements | Partial: rendered once in Chrome; latest idle/visibility changes source-checked |
 | FR-08: privacy/contact behavior | TC-10, TC-14 | Pass by source inspection |
 | FR-09: personal-data minimization | TC-15, TC-16, TC-18 | Pass by source/content inspection |
-| FR-10: assignment records/package | TC-20, TC-26 and deliverable inventory | Pass for local artifacts and the owner-only preview; public InfinityFree evidence is pending |
+| FR-10: assignment records/package | TC-20, TC-26 and deliverable inventory | Pass for local artifacts; the owner-only preview still shows the prior release, and public InfinityFree evidence is pending |
 | NFR-01: responsive layout | TC-08, TC-24 | Source-checked; mobile runtime not tested |
 | NFR-02: keyboard/accessibility | TC-07, TC-09, TC-12, TC-23, TC-24 | Source-checked; keyboard-only walkthrough pending |
 | NFR-03: reduced motion | TC-09, TC-21 | Source-checked; runtime preference test pending |
@@ -72,12 +72,12 @@ JavaScriptCore reported syntax OK for both `app.js` and `translations.js`. The e
 ## Pending verification
 
 - Check the final version in mobile viewport sizes (320px and 390px) and a tablet width in a browser.
-- Revisit the owner-only preview after the latest coursework and profile update; the earlier Chrome pass predates this content change.
+- Revisit the owner-only preview after the latest coursework and profile update; the earlier Chrome pass predates this content change. Automatic approval review rejected copying the source to its separate Sites artifact repository; refresh needs explicit authorization.
 - Walk the full page with keyboard only and confirm the skip-link focus in the supported browsers.
 - Toggle the operating-system reduced-motion setting and verify the final animation state.
 - Check a second browser (Safari or Firefox) and the final public HTTPS URL.
 - Ask one other person to test whether the page and project responsibilities are clear.
 - Ask a fluent Kazakh and Russian reader to check the translations.
-- Upload the archive to the user’s InfinityFree free subdomain and test links, assets, languages, and mobile layout there. The owner-only preview is published; no InfinityFree account or selected subdomain is available yet.
+- Upload the archive to the user’s InfinityFree free subdomain and test links, assets, languages, and mobile layout there. No InfinityFree account or selected subdomain is available yet.
 
 These checks are not marked complete until evidence is recorded.
