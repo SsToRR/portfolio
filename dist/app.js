@@ -73,6 +73,17 @@
 
   const revealItems = document.querySelectorAll("[data-reveal]");
   if ("IntersectionObserver" in window && !reducedMotion.matches) {
+    const revealVisibleItems = () => {
+      const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+      revealItems.forEach((item) => {
+        if (item.classList.contains("is-revealed")) return;
+        const bounds = item.getBoundingClientRect();
+        if (bounds.top < viewportHeight + 120 && bounds.bottom > -80) {
+          item.classList.add("is-revealed");
+        }
+      });
+    };
+
     const revealObserver = new IntersectionObserver((entries, observer) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
@@ -85,6 +96,10 @@
       item.classList.add("will-reveal");
       revealObserver.observe(item);
     });
+
+    window.addEventListener("scroll", revealVisibleItems, { passive: true });
+    window.addEventListener("resize", revealVisibleItems);
+    requestAnimationFrame(revealVisibleItems);
   }
 
   const flowDiagram = document.querySelector("[data-dapmeet-flow]");

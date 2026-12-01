@@ -162,7 +162,6 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   grid-column: 1;
   max-width: 680px;
   padding-bottom: 15px;
-  animation: hero-enter 560ms cubic-bezier(0.2, 0, 0, 1) both;
 }
 
 .eyebrow {
@@ -415,11 +414,11 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
 .privacy-note p { max-width: 900px; margin: 0; color: var(--dim); font-size: 9px; line-height: 1.8; text-wrap: pretty; }
 .privacy-note strong { color: var(--muted); font-weight: 500; }
 
-[data-reveal].will-reveal { opacity: 0; transform: translateY(12px); }
-[data-reveal].will-reveal.is-revealed { opacity: 1; transform: translateY(0); transition: opacity 520ms cubic-bezier(0.2, 0, 0, 1), transform 520ms cubic-bezier(0.2, 0, 0, 1); }
+[data-reveal].will-reveal { opacity: 1; transform: none; }
+[data-reveal].will-reveal.is-revealed { animation: reveal-in 520ms cubic-bezier(0.2, 0, 0, 1) both; }
 
-@keyframes hero-enter {
-  from { opacity: 0; transform: translateY(12px); }
+@keyframes reveal-in {
+  from { opacity: 0.82; transform: translateY(10px); }
   to { opacity: 1; transform: translateY(0); }
 }
 

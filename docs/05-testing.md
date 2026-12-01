@@ -8,21 +8,21 @@
 
 | Requirement / story | Test coverage | Result |
 |---|---|---|
-| FR-01 / US-01: correct Software Engineer profile | TC-01, TC-02, TC-16; Chrome title/hero inspection | Pass |
-| FR-02 / US-02: project evidence and metrics | TC-12, TC-13, TC-17; Chrome content inspection | Pass |
-| FR-03 / US-03: current-first experience | TC-16; Chrome AX tree showed Arqa CC current role | Pass |
+| FR-01 / US-01: correct Software Engineer profile | TC-01, TC-02, TC-16; current Chrome desktop/mobile walkthrough | Pass: hero title and role visible at desktop, 390px, and 320px |
+| FR-02 / US-02: project evidence and metrics | TC-12, TC-13, TC-17; current Chrome Work section walkthrough | Pass: DapMeet section visible and flow control changes selected state |
+| FR-03 / US-03: current-first experience | TC-16; current Chrome desktop/mobile walkthrough | Pass: Arqa CC current role visible on desktop and at 320px |
 | FR-04: secondary/university education, course history, and applied learning | TC-17, TC-18, TC-28 | Pass |
-| FR-05 / US-04: three complete locales and language state | TC-05, TC-06, TC-07; Chrome Kazakh/Russian switches | Pass |
-| FR-06 / US-06: navigation, project flow, email/profile controls | TC-04, TC-10, TC-11, TC-12; Chrome email copy interaction | Partial: browser copy passed; anchor targets and safe links passed source checks |
-| FR-07 / US-05: cursor shield and decryption | TC-09, TC-13, TC-21, TC-22, TC-25; Chrome rendered the grid/shield before final performance refinements | Partial: rendered once in Chrome; latest idle/visibility changes source-checked |
+| FR-05 / US-04: three complete locales and language state | TC-05, TC-06, TC-07; current Chrome Russian switch, earlier Kazakh switch | Pass: Russian title and page copy updated in current build; Kazakh runtime and fluent-speaker review pending |
+| FR-06 / US-06: navigation, project flow, email/profile controls | TC-04, TC-10, TC-11, TC-12; current Chrome Work navigation and DapMeet flow; earlier email-copy interaction | Pass for Work navigation and flow; email-copy passed earlier; full-page interaction sweep pending |
+| FR-07 / US-05: cursor shield and decryption | TC-09, TC-13, TC-21, TC-22, TC-25; current Chrome hero and grid rendering | Pass: hero and grid render in current build; pointer displacement and decryption timing not measured in this walkthrough |
 | FR-08: privacy/contact behavior | TC-10, TC-14 | Pass by source inspection |
 | FR-09: personal-data minimization | TC-15, TC-16, TC-18 | Pass by source/content inspection |
 | FR-10: assignment records/package | TC-20, TC-26 and deliverable inventory | Pass for local artifacts; the owner-only preview still shows the prior release, and public InfinityFree evidence is pending |
-| NFR-01: responsive layout | TC-08, TC-24 | Source-checked; mobile runtime not tested |
+| NFR-01: responsive layout | TC-08, TC-24; current Chrome at 320px and 390px | Pass for tested mobile widths; tablet and broader responsive sweep pending |
 | NFR-02: keyboard/accessibility | TC-07, TC-09, TC-12, TC-23, TC-24 | Source-checked; keyboard-only walkthrough pending |
 | NFR-03: reduced motion | TC-09, TC-21 | Source-checked; runtime preference test pending |
 | NFR-04: maintainable static structure | TC-20 | Pass |
-| NFR-05: mobile performance/fallback | TC-13, TC-21, TC-22, TC-25 | Source-checked; latest performance fix not re-run in browser |
+| NFR-05: mobile performance/fallback | TC-13, TC-21, TC-22, TC-25 | Source-checked; mobile layout rendered; GPU performance/fallback behavior not profiled |
 | NFR-06: privacy/no secrets | TC-14, TC-15, TC-19 | Pass |
 | NFR-07: UTF-8 and language metadata | TC-01, TC-05 | Pass; Chrome title/lang behavior observed |
 | NFR-08: public InfinityFree HTTPS | — | Pending account, subdomain, upload, and deployed URL |
@@ -57,11 +57,13 @@
 24. Mobile language/social/footer tap-target minimums.
 25. CSS grid fallback when WebGL is unavailable.
 26. Required assignment PDFs, demo note, PowerPoint deck, and upload archive contents.
-27. Eight AI-interaction records and accepted/corrected/rejected suggestion log.
+27. Thirteen AI-interaction records with accepted, corrected, and rejected/withheld suggestion log; transcript-completeness limits are explicit.
 28. Four completed course terms through Spring 2026 and the separate in-progress Fall 2026 term.
 29. Telegram teaching, TikTok audience, interests, and future focus.
 
-JavaScriptCore reported syntax OK for both `app.js` and `translations.js`. The earlier browser pass was on Google Chrome for macOS using a local `file://` URL. The hero and cursor shield rendered, Kazakh and Russian changed the document title and accessible content, and email copy announced localized success. A source review then changed the grid idle lifecycle, observer fallback, skip-link target, and touch-target sizes. The latest update adds school, coursework, teaching/community, interests, and future-focus content. The 29 structural tests and syntax checks passed after these changes, but the updated page has not received a new Chrome walkthrough.
+JavaScriptCore reported syntax OK for both `app.js` and `translations.js`. A current Chrome walkthrough over `http://localhost:8000/` verified the desktop hero, Software Engineer title, current Arqa CC role, and grid background. Work navigation reached `#work`; selecting a DapMeet flow node changed its selected state. Switching to Russian changed the page copy and browser title. At 390px and 320px the hero and current role wrapped within the viewport. At 320px the mobile menu opened and its links stayed readable. Chrome showed zero console messages. An earlier walkthrough had also checked localized email-copy feedback and Kazakh switching. This does not establish a full interaction, pointer-response, keyboard, or cross-browser pass.
+
+The owner-only hosted preview remains on the previous release. The current local server was used for visual checks; the public InfinityFree URL has not been configured or tested. The source suite and JavaScript syntax checks cover the latest code. See the pending list below for the checks not yet performed.
 
 ## Defects found and corrected
 
@@ -71,8 +73,9 @@ JavaScriptCore reported syntax OK for both `app.js` and `translations.js`. The e
 
 ## Pending verification
 
-- Check the final version in mobile viewport sizes (320px and 390px) and a tablet width in a browser.
-- Revisit the owner-only preview after the latest coursework and profile update; the earlier Chrome pass predates this content change. Automatic approval review rejected copying the source to its separate Sites artifact repository; refresh needs explicit authorization.
+- Check the final version at a tablet width in a browser; 320px and 390px mobile widths were checked in Chrome.
+- Revisit the owner-only preview after the latest coursework and profile update; the hosted tab currently shows the previous release. Automatic approval review rejected copying the source to its separate Sites artifact repository; refresh needs explicit authorization and must not be routed around.
+- Complete a full-page interaction sweep on the current build; current checks covered Work, one DapMeet flow control, Russian switching, the mobile menu, and zero console messages.
 - Walk the full page with keyboard only and confirm the skip-link focus in the supported browsers.
 - Toggle the operating-system reduced-motion setting and verify the final animation state.
 - Check a second browser (Safari or Firefox) and the final public HTTPS URL.

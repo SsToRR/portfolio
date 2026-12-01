@@ -161,6 +161,7 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: reduce", APP)
         self.assertIn(":focus-visible", CSS)
         self.assertIn('href="#main"', HTML)
+        self.assertIn("[data-reveal].will-reveal { opacity: 1; transform: none; }", CSS)
 
     def test_10_email_copy_has_fallback_and_announced_status(self) -> None:
         self.assertIn('data-copy-email="miras.ibraev.10@mail.ru"', HTML)
@@ -226,9 +227,9 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('|| "en"', I18N)
 
     def test_20_page_content_and_interaction_sources_are_separated(self) -> None:
-        self.assertIn('href="styles.css?v=9"', HTML)
+        self.assertIn('href="styles.css?v=11"', HTML)
         self.assertIn('src="translations.js?v=2"', HTML)
-        self.assertIn('src="app.js?v=8"', HTML)
+        self.assertIn('src="app.js?v=9"', HTML)
 
     def test_21_webgl_animation_stops_when_idle_or_hero_is_hidden(self) -> None:
         self.assertIn("const stillAnimating", APP)
@@ -239,6 +240,7 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('if ("ResizeObserver" in window)', APP)
         self.assertIn('if (heroSection && "IntersectionObserver" in window)', APP)
         self.assertIn('window.addEventListener("resize"', APP)
+        self.assertIn('window.addEventListener("scroll", revealVisibleItems', APP)
 
     def test_23_skip_link_can_move_focus_to_main(self) -> None:
         self.assertIn('href="#main"', HTML)
@@ -262,13 +264,13 @@ class PortfolioChecks(unittest.TestCase):
             self.assertEqual({"index.html", "styles.css", "app.js", "translations.js", "favicon.svg"}, set(archive.namelist()))
         with ZipFile(submission / "05_Presentation.pptx") as archive:
             slides = [name for name in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)]
-            self.assertEqual(7, len(slides))
+            self.assertEqual(9, len(slides))
 
-    def test_27_ai_evidence_has_eight_interactions_and_decision_log(self) -> None:
+    def test_27_ai_evidence_has_thirteen_interactions_and_decision_log(self) -> None:
         evidence = (ROOT / "docs/04-ai-evidence.md").read_text(encoding="utf-8")
-        for number in range(1, 9):
+        for number in range(1, 14):
             self.assertIn(f"AI-{number:02}", evidence)
-        for decision in ("### Accepted", "### Corrected", "### Rejected", "Independent AI source review"):
+        for decision in ("### Accepted", "### Corrected", "### Rejected or withheld", "Independent AI source review"):
             self.assertIn(decision, evidence)
 
     def test_28_completed_and_current_coursework_are_distinguished(self) -> None:

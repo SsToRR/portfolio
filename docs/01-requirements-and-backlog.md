@@ -108,11 +108,18 @@
 
 ## Checkpoint log
 
-| Checkpoint | Result | Evidence |
+This is a self-audit, not teacher feedback. No teacher comments or checkpoint approvals were supplied or recorded.
+
+| Assignment checkpoint | Self-review result | Evidence / outstanding item |
 |---|---|---|
-| Assignment/CV review | Complete | `docs/02-content-privacy.md`, `submission/01_Report.pdf` |
-| Requirements and wireframe review | Drafted by the implementation agent; teacher review not recorded | No teacher feedback was provided in the conversation. |
-| Implementation and internal checks | Complete: 29 structural checks and syntax checks pass; latest content update is pushed to GitHub | `docs/05-testing.md`, Git commit history |
-| External user test | Pending | No second tester supplied or interviewed. |
-| Owner-only preview refresh | Pending explicit authorization after automatic approval review rejected exporting the update to the separate Sites artifact repository | `submission/01_Report.md` |
-| Public deployment review | Pending | InfinityFree account/subdomain and public URL not supplied. |
+| 1 — Requirements | Requirements, user stories, risks, and two-iteration backlog are documented. | This plan and `submission/01_Report.pdf`; teacher review not recorded. |
+| 2 — Design | Sitemap, desktop/mobile wireframes, language sequence, component diagram, architecture, and trade-offs are documented. | `docs/03-design-architecture.md`; teacher review not recorded. |
+| 3 — Prototype | Three-language static portfolio is implemented and pushed. | `dist/`; the latest visual rendering is not confirmed in Chrome. |
+| 4 — Quality | 29 structural checks and JavaScript syntax checks pass. The current build was also checked in Chrome at desktop, 390px, and 320px, including Work navigation, a DapMeet flow control, Russian switching, and the mobile menu. | `docs/05-testing.md`; keyboard-only, runtime reduced-motion, cross-browser, public-host, human-language, and external usability checks remain open. |
+| 5 — Launch | Static upload archive and demo checklist are prepared. | Public InfinityFree HTTPS deployment, live tests, screenshots, release tag, and teacher review are not complete. |
+
+Additional project-state records:
+
+- The owner-only preview still serves the previous release. Automatic approval review rejected exporting the updated source to the separate Sites artifact repository. This action must not be retried through another route without explicit authorization.
+- The assignment's named host is InfinityFree with its free HTTPS subdomain. GitHub is the source repository and does not, by itself, satisfy that hosting criterion.
+- No second-person usability result, teacher checkpoint feedback, or native-speaker review has been supplied.

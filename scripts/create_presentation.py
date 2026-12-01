@@ -74,10 +74,11 @@ def slide_xml(kicker: str, title: str, body: list[str], slide_number: int,
         card_w = int((10_800_000 - 2 * gap) / 3)
         for index, (heading, copy) in enumerate(callouts):
             x = 700_000 + index * (card_w + gap)
-            shapes.append(rect_shape(10 + index * 2, f"Card {index + 1}", x, 2_600_000, card_w, 2_650_000, "121510"))
-            shapes.append(text_shape(11 + index * 2, f"Card {index + 1} heading", x + 100_000, 2_820_000, card_w - 200_000, 650_000,
+            shape_id = 10 + index * 3
+            shapes.append(rect_shape(shape_id, f"Card {index + 1}", x, 2_600_000, card_w, 2_650_000, "121510"))
+            shapes.append(text_shape(shape_id + 1, f"Card {index + 1} heading", x + 100_000, 2_820_000, card_w - 200_000, 650_000,
                                      [heading], 1500, "C6FF4A", True, inset=0))
-            shapes.append(text_shape(12 + index * 2, f"Card {index + 1} copy", x + 100_000, 3_520_000, card_w - 200_000, 1_500_000,
+            shapes.append(text_shape(shape_id + 2, f"Card {index + 1} copy", x + 100_000, 3_520_000, card_w - 200_000, 1_500_000,
                                      [copy], 1400, "B3B7AE", False, inset=0))
     else:
         paragraphs = ["•  " + line for line in body]
@@ -127,12 +128,26 @@ slides = [
          ("DECRYPTING TITLE", "Name and role resolve from random characters on entry; reduced-motion preferences suppress the animation."),
          ("THREE LANGUAGES", "English, Kazakh, and Russian update page copy, metadata, labels, and document language."),
      ]},
+    {"kicker": "Development history", "title": "Development milestones",
+     "body": [
+         "1. I reviewed the assignment and CV, separated verified facts from missing details, and asked for the missing profile information.",
+         "2. I mapped requirements, user stories, privacy decisions, wireframes, architecture, and the two-iteration backlog.",
+         "3. I implemented the static portfolio, three locales, project evidence, coursework, community details, and hero interactions.",
+         "4. I ran 29 structural checks and JavaScript syntax checks, addressed independent review findings, and prepared the assignment package.",
+         "5. I pushed the source to GitHub. The assessed InfinityFree launch and teacher checkpoint reviews still need completion.",
+     ]},
+    {"kicker": "Challenges + decisions", "title": "Accuracy, motion, and evidence boundaries",
+     "callouts": [
+         ("MISSING CV DETAILS", "I supplied school, course, interest, teaching, and future-plan details separately. I omitted GPA and never invented profile URLs."),
+         ("MOTION + ACCESS", "I kept the grid decorative, added reduced-motion behavior, paused idle rendering, improved focus, and raised touch-target sizes."),
+         ("VERIFICATION + HOSTING", "I checked the current build in local Chrome at desktop, 390px, and 320px, including the mobile menu. The preview is stale; InfinityFree HTTPS and human reviews remain pending."),
+     ]},
     {"kicker": "Quality + privacy", "title": "Checked, documented, and honest about limits",
      "body": [
-         "29 structural checks passed; JavaScript syntax checks passed. Earlier Chrome smoke review covered the hero, Kazakh/Russian switching, and email-copy feedback; new content has not received a fresh browser walkthrough.",
+         "29 structural checks passed; JavaScript syntax checks passed. Current Chrome review covered the hero, current role, Work navigation, DapMeet flow selection, Russian switch, 320px/390px layout, mobile menu, and zero console messages.",
          "Independent review prompted fixes to idle rendering, 44px touch targets, skip-link focus, and ResizeObserver fallback.",
          "No analytics, contact form, backend, credentials, or unnecessary personal identifiers. Language preference is local to the visitor’s browser.",
-         "Mobile runtime, Safari/Firefox, reduced-motion runtime, another-person usability test, and public URL are pending.",
+         "Mobile performance, tablet width, Safari/Firefox, reduced-motion runtime, human usability review, and public URL are pending.",
      ]},
     {"kicker": "Release + next steps", "title": "GitHub updated; deployments need follow-up",
      "body": [
@@ -152,6 +167,7 @@ def main() -> None:
         '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>',
         '<Default Extension="xml" ContentType="application/xml"/>',
         '<Override PartName="/ppt/presentation.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presentation.main+xml"/>',
+        '<Override PartName="/ppt/presProps.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.presProps+xml"/>',
         '<Override PartName="/ppt/slideMasters/slideMaster1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideMaster+xml"/>',
         '<Override PartName="/ppt/slideLayouts/slideLayout1.xml" ContentType="application/vnd.openxmlformats-officedocument.presentationml.slideLayout+xml"/>',
         '<Override PartName="/ppt/theme/theme1.xml" ContentType="application/vnd.openxmlformats-officedocument.theme+xml"/>',
@@ -168,12 +184,13 @@ def main() -> None:
     )
     presentation_rels = ['<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">', '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="slideMasters/slideMaster1.xml"/>']
     presentation_rels.extend(f'<Relationship Id="rId{i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slide" Target="slides/slide{i}.xml"/>' for i in range(1, len(slides) + 1))
+    presentation_rels.append(f'<Relationship Id="rId{len(slides) + 2}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/presProps" Target="presProps.xml"/>')
     presentation_rels.append('</Relationships>')
     master = (
         '<p:sldMaster xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main">'
         '<p:cSld><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld>'
         '<p:clrMap accent1="accent1" accent2="accent2" accent3="accent3" accent4="accent4" accent5="accent5" accent6="accent6" bg1="lt1" bg2="lt2" folHlink="folHlink" hlink="hlink" dk1="dk1" dk2="dk2" lt1="lt1" lt2="lt2"/>'
-        '<p:sldLayoutIdLst><p:sldLayoutId id="1" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>'
+        '<p:sldLayoutIdLst><p:sldLayoutId id="2147483649" r:id="rId1"/></p:sldLayoutIdLst><p:txStyles><p:titleStyle/><p:bodyStyle/><p:otherStyle/></p:txStyles></p:sldMaster>'
     )
     master_rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideLayout" Target="../slideLayouts/slideLayout1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/theme" Target="../theme/theme1.xml"/></Relationships>'
     layout = '<p:sldLayout xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" type="blank" preserve="1"><p:cSld name="Blank"><p:spTree><p:nvGrpSpPr><p:cNvPr id="1" name=""/><p:cNvGrpSpPr/><p:nvPr/></p:nvGrpSpPr><p:grpSpPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="0" cy="0"/><a:chOff x="0" y="0"/><a:chExt cx="0" cy="0"/></a:xfrm></p:grpSpPr></p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sldLayout>'
@@ -181,7 +198,7 @@ def main() -> None:
     theme = '''<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Miras Portfolio"><a:themeElements><a:clrScheme name="Portfolio"><a:dk1><a:srgbClr val="0B0C0A"/></a:dk1><a:lt1><a:srgbClr val="F2F4EF"/></a:lt1><a:dk2><a:srgbClr val="10120F"/></a:dk2><a:lt2><a:srgbClr val="B3B7AE"/></a:lt2><a:accent1><a:srgbClr val="C6FF4A"/></a:accent1><a:accent2><a:srgbClr val="858A80"/></a:accent2><a:accent3><a:srgbClr val="272A23"/></a:accent3><a:accent4><a:srgbClr val="536B2B"/></a:accent4><a:accent5><a:srgbClr val="5D6652"/></a:accent5><a:accent6><a:srgbClr val="DCE2D4"/></a:accent6><a:hlink><a:srgbClr val="C6FF4A"/></a:hlink><a:folHlink><a:srgbClr val="A9D84A"/></a:folHlink></a:clrScheme><a:fontScheme name="Portfolio"><a:majorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Portfolio"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>'''
     root_rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>'
     core = '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Miras Ibrayev — Software Engineer Portfolio</dc:title><dc:creator>Miras Ibrayev</dc:creator><dc:subject>Software Engineering Assignment</dc:subject><dcterms:created xsi:type="dcterms:W3CDTF">2026-12-01T00:00:00Z</dcterms:created></cp:coreProperties>'
-    app = '<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>Microsoft PowerPoint</Application><PresentationFormat>Widescreen</PresentationFormat><Slides>6</Slides></Properties>'
+    app = f'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>Microsoft PowerPoint</Application><PresentationFormat>Widescreen</PresentationFormat><Slides>{len(slides)}</Slides></Properties>'
 
     with ZipFile(OUTPUT, "w", compression=ZIP_DEFLATED) as archive:
         archive.writestr("[Content_Types].xml", "".join(content_types))
@@ -189,6 +206,7 @@ def main() -> None:
         archive.writestr("docProps/core.xml", core)
         archive.writestr("docProps/app.xml", app)
         archive.writestr("ppt/presentation.xml", presentation)
+        archive.writestr("ppt/presProps.xml", '<p:presentationPr xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main"><p:clrMru/></p:presentationPr>')
         archive.writestr("ppt/_rels/presentation.xml.rels", "".join(presentation_rels))
         archive.writestr("ppt/slideMasters/slideMaster1.xml", master)
         archive.writestr("ppt/slideMasters/_rels/slideMaster1.xml.rels", master_rels)
