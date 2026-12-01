@@ -109,6 +109,25 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
 .primary-navigation .nav-contact { color: var(--white); border-bottom: 1px solid transparent; }
 .primary-navigation .nav-contact:hover { border-bottom-color: var(--signal); }
 .menu-toggle { display: none; }
+.language-control { display: flex; align-items: center; gap: 2px; padding-left: 12px; border-left: 1px solid var(--line-soft); }
+.language-control button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid transparent;
+  padding: 0 7px;
+  background: transparent;
+  color: var(--dim);
+  font-family: var(--font);
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease;
+}
+.language-control button:hover { color: var(--white); }
+.language-control button[aria-pressed="true"] { border-color: var(--line-soft); color: var(--signal); }
 
 .hero {
   position: relative;
@@ -130,6 +149,8 @@ button, a, summary { -webkit-tap-highlight-color: transparent; }
   height: 100%;
   opacity: 0.4;
   background: var(--ink);
+  background-image: linear-gradient(rgba(198, 255, 74, 0.055) 1px, transparent 1px), linear-gradient(90deg, rgba(198, 255, 74, 0.055) 1px, transparent 1px);
+  background-size: 48px 48px;
   pointer-events: none;
   -webkit-mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.12) 24%, #000 50%, #000 100%);
   mask-image: linear-gradient(90deg, transparent 0%, rgba(0, 0, 0, 0.12) 24%, #000 50%, #000 100%);
@@ -322,6 +343,12 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
 .timeline-content p { max-width: 720px; margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; text-wrap: pretty; }
 .timeline-location { justify-self: end; padding-top: 2px; color: var(--dim); font-size: 10px; text-align: right; }
 
+.learning-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.learning-card { min-width: 0; padding: 17px 0 0; border-top: 1px solid var(--line); }
+.learning-index { color: var(--dim); font-size: 9px; letter-spacing: 0.04em; }
+.learning-card h3 { margin: 20px 0 9px; font-size: 14px; font-weight: 500; line-height: 1.5; text-wrap: balance; }
+.learning-card p { margin: 0; color: var(--muted); font-size: 11px; line-height: 1.8; text-wrap: pretty; }
+
 .about-section { padding-bottom: 126px; }
 .about-section .section-heading { margin-bottom: 36px; }
 .about-layout { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(42px, 8vw, 112px); }
@@ -356,11 +383,14 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
 .contact-button { min-height: 46px; }
 .copy-email { min-height: 46px; cursor: pointer; }
 .social-links { display: flex; gap: 20px; margin-top: 13px; }
-.social-links a { min-height: 38px; color: var(--dim); font-size: 11px; }
+.social-links a { min-height: 44px; color: var(--dim); font-size: 11px; }
 
 .site-footer { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 95px; border-top: 1px solid var(--line-soft); }
 .site-footer p { margin: 0; color: var(--dim); font-size: 10px; }
 .site-footer > a:last-child { font-size: 10px; }
+.privacy-note { padding: 0 0 28px; }
+.privacy-note p { max-width: 900px; margin: 0; color: var(--dim); font-size: 9px; line-height: 1.8; text-wrap: pretty; }
+.privacy-note strong { color: var(--muted); font-weight: 500; }
 
 [data-reveal].will-reveal { opacity: 0; transform: translateY(12px); }
 [data-reveal].will-reveal.is-revealed { opacity: 1; transform: translateY(0); transition: opacity 520ms cubic-bezier(0.2, 0, 0, 1), transform 520ms cubic-bezier(0.2, 0, 0, 1); }
@@ -372,12 +402,15 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
 
 @media (max-width: 1020px) {
   .section-wrap { width: min(var(--page-width), calc(100% - 64px)); }
+  .primary-navigation { gap: 16px; }
+  .language-control { padding-left: 8px; }
   .hero { grid-template-columns: minmax(0, 1fr) minmax(0, 0.72fr); }
   .project-main { grid-template-columns: minmax(0, 1fr) minmax(250px, 0.8fr); gap: 28px; }
   .timeline-entry { grid-template-columns: 145px 14px minmax(0, 1fr); gap: 18px; }
   .timeline-location { grid-column: 3; justify-self: start; margin-top: 5px; text-align: left; }
   .recognition-row { grid-template-columns: 1fr 1fr; }
   .recognition-award { grid-column: 1 / -1; }
+  .learning-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
 @media (max-width: 740px) {
@@ -400,6 +433,8 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
     font-size: 11px;
   }
   .menu-toggle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: square; }
+  .language-control { gap: 0; padding-left: 5px; }
+  .language-control button { min-width: 44px; min-height: 44px; padding: 0 5px; }
   .primary-navigation {
     position: absolute;
     top: calc(100% + 1px);
@@ -487,11 +522,17 @@ h2 { margin: 0; font-size: clamp(2.15rem, 4.5vw, 3.85rem); font-weight: 500; let
   .contact-button { font-size: 10px; overflow-wrap: anywhere; }
   .site-footer { flex-wrap: wrap; justify-content: flex-start; gap: 4px 14px; padding-top: 17px; padding-bottom: 17px; }
   .site-footer p { width: calc(100% - 65px); align-self: center; text-align: right; }
-  .site-footer > a:last-child { min-height: 38px; }
+  .site-footer > a:last-child { min-height: 44px; }
+  .learning-grid { grid-template-columns: 1fr; gap: 18px; }
+  .learning-card { padding-top: 13px; }
+  .learning-card h3 { margin-top: 12px; font-size: 13px; }
+  .learning-card p { font-size: 10px; }
+  .privacy-note { padding-bottom: 20px; }
 }
 
 @media (max-width: 390px) {
   .section-wrap { width: calc(100% - 32px); }
+  .language-control button { min-width: 44px; min-height: 44px; padding-inline: 3px; font-size: 8px; }
   .hero-eyebrow { gap: 6px; font-size: 8px; }
   .hero-current { grid-template-columns: 78px minmax(0, 1fr); gap: 9px; }
   .project-topline { gap: 8px; font-size: 7px; }

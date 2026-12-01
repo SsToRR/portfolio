@@ -1,0 +1,6 @@
+Source repository: https://github.com/SsToRR/portfolio
+Remote: https://github.com/SsToRR/portfolio.git
+Branch: main
+Commit: use the commit recorded in Git history for this submission release
+
+The repository includes the static site in dist/, documentation in docs/, and the submission artifacts in submission/. No credentials or private CV identifiers are included.

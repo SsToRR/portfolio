@@ -1,0 +1,216 @@
+"""Dependency-free structural checks for the static portfolio."""
+
+from __future__ import annotations
+
+import re
+import unittest
+from html.parser import HTMLParser
+from pathlib import Path
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[1]
+HTML = (ROOT / "dist/index.html").read_text(encoding="utf-8")
+CSS = (ROOT / "dist/styles.css").read_text(encoding="utf-8")
+APP = (ROOT / "dist/app.js").read_text(encoding="utf-8")
+I18N = (ROOT / "dist/translations.js").read_text(encoding="utf-8")
+
+
+class SiteParser(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.tags: list[tuple[str, dict[str, str | None]]] = []
+        self.text: list[str] = []
+        self.skip_depth = 0
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.tags.append((tag, dict(attrs)))
+        if tag in {"script", "style"}:
+            self.skip_depth += 1
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag in {"script", "style"} and self.skip_depth:
+            self.skip_depth -= 1
+
+    def handle_data(self, data: str) -> None:
+        value = " ".join(data.split())
+        if value and not self.skip_depth:
+            self.text.append(value)
+
+
+PARSER = SiteParser()
+PARSER.feed(HTML)
+TRANSLATION_KEYS = set(re.findall(r'^\s*"(.+?)":', I18N, re.MULTILINE))
+BRAND_OR_DATA = {
+    "MI", ".", "EN", "ҚАЗ", "RU", "/", "DapMeet", "Python", "FastAPI",
+    "PostgreSQL", "Redis", "WebRTC", "MCP", "4,000+", "9.5M+", "~7 GB",
+    "Playwright", "27", "1,400+", "REST API", "OTP", "Flutter Web", "Interpay",
+    "Kaspi", "01 / ARQA CC", "02 / DAPMEET", "03 / AI + AUTOMATION", "04 / DELIVERY",
+    "ICPC", "650+", "Codeforces", "C1", "miras.ibraev.10@mail.ru", "GitHub", "LinkedIn",
+    "EN", "ҚАЗ", "RU", "500", "150", "MCP", "Vue", "Figma", "SQL", "JWT", "RAG",
+    "OpenAI", "Claude", "Gemini", "JavaScript", "React", "Next.js", "Django",
+    "Django REST Framework", "ClickHouse", "Docker", "CI/CD", "Redis", "Selenium",
+    "BeautifulSoup", "Swagger/OpenAPI", "GitHub Actions", "Zoom + Teams", "Zoom", "Teams",
+    "Arqa CC", "Robolabs AI Solutions", "AMORIX", "Kazakhtelecom", "BI Group / TOO BI Support",
+    "MCP", "WebRTC", "OpenCV", "OCR", "₸1,850,000", "ICPC · 2025", "Information Systems",
+}
+
+
+class PortfolioChecks(unittest.TestCase):
+    def test_01_utf8_and_document_title(self) -> None:
+        self.assertIn('<meta charset="utf-8"', HTML)
+        self.assertIn("Miras Ibrayev — Software Engineer", HTML)
+
+    def test_02_correct_role_and_no_full_stack_claim(self) -> None:
+        self.assertIn('aria-label="Software Engineer"', HTML)
+        self.assertNotRegex(HTML.lower(), r"full[ -]?stack")
+
+    def test_03_semantic_landmarks_exist(self) -> None:
+        tag_names = [tag for tag, _ in PARSER.tags]
+        self.assertIn("header", tag_names)
+        self.assertIn("nav", tag_names)
+        self.assertIn("main", tag_names)
+        self.assertIn("footer", tag_names)
+
+    def test_04_navigation_targets_exist(self) -> None:
+        ids = {attrs["id"] for _, attrs in PARSER.tags if attrs.get("id")}
+        fragments = [attrs["href"][1:] for _, attrs in PARSER.tags if attrs.get("href", "").startswith("#")]
+        self.assertTrue(fragments)
+        self.assertEqual([], [fragment for fragment in fragments if fragment not in ids])
+
+    def test_05_language_switcher_has_three_locales_and_pressed_state(self) -> None:
+        controls = [attrs for _, attrs in PARSER.tags if attrs.get("data-language")]
+        self.assertEqual({"en", "kk", "ru"}, {attrs["data-language"] for attrs in controls})
+        self.assertEqual("true", next(attrs["aria-pressed"] for attrs in controls if attrs["data-language"] == "en"))
+        self.assertIn("document.documentElement.lang = language", I18N)
+
+    def test_06_all_page_copy_is_translated_or_a_proper_name(self) -> None:
+        missing = sorted({value for value in PARSER.text if value not in TRANSLATION_KEYS and value not in BRAND_OR_DATA})
+        self.assertEqual([], missing, f"Untranslated text nodes: {missing}")
+
+    def test_07_accessible_labels_have_translations(self) -> None:
+        labels = [attrs["aria-label"] for _, attrs in PARSER.tags if attrs.get("aria-label")]
+        self.assertTrue(labels)
+        missing = sorted({label for label in labels if label not in TRANSLATION_KEYS})
+        self.assertEqual([], missing, f"Untranslated aria-label values: {missing}")
+
+    def test_08_breakpoints_cover_mobile_tablet_and_desktop(self) -> None:
+        for breakpoint in (390, 740, 1020):
+            self.assertIn(f"max-width: {breakpoint}px", CSS)
+        self.assertIn("min-width: 320px", CSS)
+
+    def test_09_motion_and_keyboard_accessibility(self) -> None:
+        self.assertIn("prefers-reduced-motion: reduce", CSS)
+        self.assertIn("prefers-reduced-motion: reduce", APP)
+        self.assertIn(":focus-visible", CSS)
+        self.assertIn('href="#main"', HTML)
+
+    def test_10_email_copy_has_fallback_and_announced_status(self) -> None:
+        self.assertIn('data-copy-email="miras.ibraev.10@mail.ru"', HTML)
+        self.assertIn('id="copy-email-status"', HTML)
+        self.assertIn('role="status"', HTML)
+        self.assertIn('document.execCommand("copy")', APP)
+
+    def test_11_external_profile_links_use_safe_rel(self) -> None:
+        external = [attrs for tag, attrs in PARSER.tags if tag == "a" and attrs.get("href", "").startswith("https://")]
+        self.assertEqual(2, len(external))
+        for attrs in external:
+            self.assertEqual("_blank", attrs.get("target"))
+            self.assertIn("noopener", attrs.get("rel", ""))
+            self.assertIn("noreferrer", attrs.get("rel", ""))
+
+    def test_12_project_disclosures_and_flow_are_keyboard_controls(self) -> None:
+        tag_names = [tag for tag, _ in PARSER.tags]
+        self.assertGreaterEqual(tag_names.count("details"), 3)
+        self.assertIn("data-dapmeet-flow", HTML)
+        self.assertIn('aria-pressed="false"', HTML)
+        self.assertIn('addEventListener("click"', APP)
+
+    def test_13_cursor_grid_has_motion_and_power_fallbacks(self) -> None:
+        self.assertIn('getContext("webgl"', APP)
+        self.assertIn('powerPreference: "low-power"', APP)
+        self.assertIn("u_pointer", APP)
+        self.assertIn("activeTarget = 1", APP)
+
+    def test_14_privacy_copy_matches_actual_static_behavior(self) -> None:
+        self.assertIn("Privacy &amp; assets.", HTML)
+        self.assertIn("localStorage.setItem", I18N)
+        self.assertNotIn("google-analytics", HTML.lower())
+        self.assertNotIn("<form", HTML.lower())
+
+    def test_15_no_server_secrets_or_unverified_personal_bio_fields(self) -> None:
+        self.assertNotRegex(HTML + APP + I18N, r"(?i)(api[_-]?key|secret|password)\s*[:=]")
+        self.assertNotRegex(HTML, r"(?i)(high school|hobbies|completed courses):")
+
+    def test_16_current_role_and_experience_match_cv(self) -> None:
+        self.assertIn("Software Engineer · Arqa CC", HTML)
+        self.assertIn("Oct 2026 — Present", HTML)
+        for employer in ("Robolabs AI Solutions", "AMORIX", "Kazakhtelecom", "BI Group / TOO BI Support"):
+            self.assertIn(employer, HTML)
+
+    def test_17_project_outcomes_and_applied_learning_are_present(self) -> None:
+        for evidence in ("4,000+", "9.5M+", "27", "1,400+", "₸1,850,000"):
+            self.assertIn(evidence, HTML)
+        self.assertIn('id="learning"', HTML)
+        self.assertIn("API design and data modeling", HTML)
+
+    def test_18_education_and_achievement_evidence_are_present(self) -> None:
+        self.assertIn("Kazakh-British Technical University", HTML)
+        self.assertIn("Information Systems · Bachelor’s degree · 2024–2028", HTML)
+        self.assertIn("ICPC", HTML)
+        self.assertIn("Codeforces", HTML)
+
+    def test_19_language_preference_failure_is_non_blocking(self) -> None:
+        self.assertIn("try { window.localStorage.setItem", I18N)
+        self.assertIn("catch {}", I18N)
+        self.assertIn('|| "en"', I18N)
+
+    def test_20_page_content_and_interaction_sources_are_separated(self) -> None:
+        self.assertIn('href="styles.css?v=8"', HTML)
+        self.assertIn('src="translations.js?v=1"', HTML)
+        self.assertIn('src="app.js?v=8"', HTML)
+
+    def test_21_webgl_animation_stops_when_idle_or_hero_is_hidden(self) -> None:
+        self.assertIn("const stillAnimating", APP)
+        self.assertIn("let heroVisible = true", APP)
+        self.assertIn("if (!heroVisible) return", APP)
+
+    def test_22_observer_apis_are_guarded_and_resize_fallback_exists(self) -> None:
+        self.assertIn('if ("ResizeObserver" in window)', APP)
+        self.assertIn('if (heroSection && "IntersectionObserver" in window)', APP)
+        self.assertIn('window.addEventListener("resize"', APP)
+
+    def test_23_skip_link_can_move_focus_to_main(self) -> None:
+        self.assertIn('href="#main"', HTML)
+        self.assertIn('<main id="main" tabindex="-1">', HTML)
+
+    def test_24_small_screen_controls_meet_touch_target_minimum(self) -> None:
+        self.assertIn(".language-control button { min-width: 44px; min-height: 44px", CSS)
+        self.assertIn(".social-links a { min-height: 44px", CSS)
+        self.assertIn(".site-footer > a:last-child { min-height: 44px", CSS)
+
+    def test_25_css_grid_remains_when_webgl_is_unavailable(self) -> None:
+        self.assertIn("background-image: linear-gradient", CSS)
+        self.assertIn("background-size: 48px 48px", CSS)
+
+    def test_26_assignment_deliverables_and_upload_archives_are_valid(self) -> None:
+        submission = ROOT / "submission"
+        for name in ("01_Report.pdf", "03_AI_Evidence.pdf"):
+            self.assertTrue((submission / name).read_bytes().startswith(b"%PDF-"))
+        self.assertTrue((submission / "04_Demo.txt").is_file())
+        with ZipFile(submission / "portfolio-static-upload.zip") as archive:
+            self.assertEqual({"index.html", "styles.css", "app.js", "translations.js", "favicon.svg"}, set(archive.namelist()))
+        with ZipFile(submission / "05_Presentation.pptx") as archive:
+            slides = [name for name in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)]
+            self.assertEqual(6, len(slides))
+
+    def test_27_ai_evidence_has_eight_interactions_and_decision_log(self) -> None:
+        evidence = (ROOT / "docs/04-ai-evidence.md").read_text(encoding="utf-8")
+        for number in range(1, 9):
+            self.assertIn(f"AI-{number:02}", evidence)
+        for decision in ("### Accepted", "### Corrected", "### Rejected", "Independent AI source review"):
+            self.assertIn(decision, evidence)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

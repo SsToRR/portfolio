@@ -1,0 +1,25 @@
+Miras Ibrayev — Software Engineer portfolio
+
+Local preview
+1. From the source repository root, run:
+   python3 -m http.server 8000 --directory dist
+2. Open http://localhost:8000 in a desktop browser.
+3. Use EN / ҚАЗ / RU in the header to switch languages.
+4. Open Work to inspect the DapMeet flow controls and the project implementation details.
+5. Open Learning and About for work-derived learning evidence, education, skills, and achievements.
+6. Open Contact and use the email link or Copy email button.
+
+Static host upload
+The archive portfolio-static-upload.zip contains the files with index.html at the archive root. Upload its contents to the InfinityFree account's public_html directory, enable the host's free HTTPS for the chosen free subdomain, and test the resulting public URL. Do not include any account password in the assignment.
+
+Deployment state
+An InfinityFree account and chosen free subdomain were not available during this implementation. No public URL is claimed, and the deployed-site check remains pending. The current Chrome review used the local HTML file; the static test run and JavaScript syntax check are recorded in docs/05-testing.md.
+
+Demo checklist for the final public URL
+- English, Kazakh, and Russian, including refreshed persistence and correct document language
+- Main navigation and all section links
+- DapMeet details, project disclosures, and flow buttons
+- Email link, email-copy feedback, GitHub, LinkedIn
+- Desktop, tablet, and 320px/390px mobile layouts
+- Keyboard navigation, skip-link focus, reduced motion, and no console/runtime errors
+- CSS, JS, translations, SVG favicon, and public HTTPS

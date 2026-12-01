@@ -1,0 +1,111 @@
+# Requirements and delivery plan
+
+## Product brief
+
+**Audience:** recruiters, engineering teams, collaborators, and the course assessor.  
+**Goal:** make Miras’s Software Engineer profile, current Arqa CC role, strongest evidence, and contact route understandable on the first screen, with supporting experience and education below.  
+**In scope:** public professional portfolio content, three languages, project evidence, contact and public profiles, responsive layout, accessible navigation, cursor-reactive grid, reduced-motion fallback, and assignment documentation.  
+**Out of scope:** account/login, analytics, a message form or backend, private CV details, invented coursework or biographical details, and paid hosting/domain purchase.
+
+## Constraints and risks
+
+- The only factual source available for biography is the supplied CV plus existing owner-approved portfolio content.
+- The assignment names InfinityFree and HTTPS. An account, selected free subdomain, upload, and public deployment are still required.
+- The CV does not name a previous high school, completed subjects, hobbies, or future study plans. Do not guess these.
+- External IBM Plex Mono font loading requires a network request to Google Fonts. Local monospace fallbacks remain available.
+- WebGL support and clipboard permissions vary by browser; neither is needed to read the content or use mail/social links.
+- No external/manual tester or teacher checkpoint has been supplied; those items remain pending.
+
+## Functional requirements
+
+| ID | Requirement | Priority | Acceptance evidence |
+|---|---|---:|---|
+| FR-01 | Identify Miras as a **Software Engineer** in the page title and hero. | Must | Hero and document title use the correct role in all languages. |
+| FR-02 | Present selected projects with role, implementation detail, technology, and available scale/outcomes. | Must | DapMeet, 2GIS automation, and Arqa project evidence appear without unsupported metrics. |
+| FR-03 | Show current and previous work chronologically, including Arqa CC as current. | Must | Timeline includes five CV-backed entries with dates and titles. |
+| FR-04 | Show KBTU program and dates, plus an applied-learning portfolio. | Must | Education and four work-based learning examples are visible; no guessed class list. |
+| FR-05 | Provide English, Kazakh, and Russian page versions and a keyboard-operable language switcher. | Must | Every visible content string, metadata title/description, and accessible label is translated; `<html lang>` changes. |
+| FR-06 | Provide working section navigation, mobile menu, email link/copy action, social links, and project-flow interaction. | Must | Links have valid targets; buttons expose state and feedback. |
+| FR-07 | Provide a cursor-reactive grid shield and an opening decryption title. | Should | WebGL interaction is decorative; reduced-motion and unsupported-WebGL paths preserve page content. |
+| FR-08 | Provide a privacy statement and contact without a message form. | Must | No analytics or form; privacy copy describes local language storage and external links. |
+| FR-09 | Use the supplied professional profile while omitting private address/phone fields. | Must | Public content inventory records the decision. |
+| FR-10 | Provide assignment source, design, privacy, AI, test, report, and demo records. | Must | Deliverables appear under `docs/` and `submission/`; incomplete evidence is labeled. |
+
+## Non-functional requirements
+
+| ID | Requirement | Acceptance evidence |
+|---|---|---|
+| NFR-01 | Responsive from 320px through desktop; no avoidable horizontal overflow. | Mobile/tablet/desktop viewport checks. |
+| NFR-02 | Semantic HTML, landmarks, heading order, keyboard access, visible focus, and descriptive names. | Static and manual accessibility checks. |
+| NFR-03 | Respect `prefers-reduced-motion`; motion never blocks content or navigation. | Reduced-motion code path review and browser check. |
+| NFR-04 | Maintainable source with content separated from presentation and locale strings separated from interaction logic. | HTML/CSS/JS/translation files separated; no build tooling. |
+| NFR-05 | Keep performance and failure behavior reasonable on mobile. | WebGL resolution capped; low-power context; page remains usable without it. |
+| NFR-06 | Protect privacy and avoid secrets, analytics, and unnecessary personal data. | Source/content scan and documented inventory. |
+| NFR-07 | Use UTF-8 and correct language metadata. | UTF-8 meta tag and language switch updates document language. |
+| NFR-08 | Public release must use the required free host and HTTPS; do not buy a domain/plan. | Pending until owner supplies InfinityFree account/subdomain and deployment is checked. |
+
+## User stories and acceptance criteria
+
+### US-01 — Understand the engineer’s profile
+
+**As a recruiter**, I want to know Miras’s role and focus immediately so that I can decide whether to review the work.
+
+- **Given** the home page has loaded, **when** I view the hero, **then** I see “Software Engineer”, location, a concise engineering summary, and a path to selected work.
+
+### US-02 — Inspect evidence
+
+**As an engineering lead**, I want to see project ownership, implementation, and scale so that I can assess relevant experience.
+
+- **Given** I open Selected work, **when** I scan the three projects, **then** each has a clear role and technical description, and only CV-backed scale figures are shown.
+
+### US-03 — Find current employment
+
+**As a visitor**, I want to distinguish the current job from past roles so that the timeline is clear.
+
+- **Given** I open Experience, **when** I read the first entry, **then** Arqa CC appears as Software Engineer from October 2026 to present.
+
+### US-04 — Choose a language
+
+**As a Kazakh- or Russian-speaking visitor**, I want to read the complete page in my language.
+
+- **Given** the page is in any supported language, **when** I activate ҚАЗ or RU by mouse or keyboard, **then** content, metadata, accessible labels, and `<html lang>` update and the selected state is announced.
+
+### US-05 — Use the page on a phone or without motion
+
+**As a visitor on a small screen or with reduced-motion preferences**, I want the content and controls to remain usable.
+
+- **Given** a 320px viewport or `prefers-reduced-motion: reduce`, **when** I navigate the page, **then** navigation, text, project details, and contact stay usable and unnecessary motion is suppressed.
+
+### US-06 — Contact Miras safely
+
+**As a recruiter**, I want a direct email and public professional links without submitting my data into a form.
+
+- **Given** I reach Contact, **when** I activate the email, copy button, GitHub, or LinkedIn, **then** the expected mail/copy/external destination is available with clear feedback and no form submission.
+
+## Prioritized backlog and iterations
+
+### Iteration 1 — Content and structure
+
+1. P0: inspect CV and assignment, define content/privacy boundaries.
+2. P0: build semantic sections for hero, work, experience, applied learning, education, achievements, and contact.
+3. P0: add three locale versions and language persistence.
+4. P1: implement mobile navigation, project details, and contact feedback.
+5. P1: document requirements, sitemap, design decisions, and privacy inventory.
+
+### Iteration 2 — Quality and handoff
+
+1. P0: review translation coverage, metadata, keyboard access, and reduced-motion handling.
+2. P0: execute and record the test matrix; fix observed defects.
+3. P0: create report, AI evidence register, demo instructions, source package, and slide deck.
+4. P1: push the reviewed source and create a static upload archive.
+5. P0 external: upload to InfinityFree, validate the public HTTPS URL on multiple devices, and attach screenshots.
+
+## Checkpoint log
+
+| Checkpoint | Result | Evidence |
+|---|---|---|
+| Assignment/CV review | Complete | `docs/02-content-privacy.md`, `submission/01_Report.pdf` |
+| Requirements and wireframe review | Drafted by the implementation agent; teacher review not recorded | No teacher feedback was provided in the conversation. |
+| Implementation and internal checks | In progress until the final verification record is updated | `docs/05-testing.md` |
+| External user test | Pending | No second tester supplied or interviewed. |
+| Public deployment review | Pending | InfinityFree account/subdomain and public URL not supplied. |

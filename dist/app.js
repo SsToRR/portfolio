@@ -26,6 +26,16 @@
   }
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const decodeFrames = new WeakMap();
+  window.addEventListener("portfolio:languagechange", () => {
+    document.querySelectorAll("[data-decrypt]").forEach((item) => {
+      const frame = decodeFrames.get(item);
+      if (frame) cancelAnimationFrame(frame);
+      decodeFrames.delete(item);
+      item.textContent = item.dataset.decrypt || item.textContent;
+    });
+  });
+
   if (!reducedMotion.matches) {
     const glyphs = "01<>/?#%+=-";
     const decodeItems = document.querySelectorAll("[data-decrypt]");
@@ -50,11 +60,14 @@
           previousStep = step;
         }
 
-        if (progress < 1) requestAnimationFrame(decodeFrame);
-        else item.textContent = finalText;
+        if (progress < 1) decodeFrames.set(item, requestAnimationFrame(decodeFrame));
+        else {
+          decodeFrames.delete(item);
+          item.textContent = finalText;
+        }
       };
 
-      requestAnimationFrame(decodeFrame);
+      decodeFrames.set(item, requestAnimationFrame(decodeFrame));
     });
   }
 
@@ -109,6 +122,19 @@
     const copyStatus = document.querySelector("#copy-email-status");
     const email = copyEmailButton.dataset.copyEmail;
     let restoreCopyState;
+    let copyState = "idle";
+    const translate = (message) => window.portfolioI18n?.translate(message) || message;
+    const updateCopyState = () => {
+      const labelByState = { idle: "Copy email", copied: "Copied", failed: "Copy failed" };
+      const statusByState = {
+        idle: "",
+        copied: "Email copied to clipboard.",
+        failed: "Copy failed. Use the email link to open a message.",
+      };
+      if (copyLabel) copyLabel.textContent = translate(labelByState[copyState]);
+      if (copyStatus) copyStatus.textContent = translate(statusByState[copyState]);
+    };
+    window.addEventListener("portfolio:languagechange", updateCopyState);
 
     const copyText = async (value) => {
       if (navigator.clipboard?.writeText) {
@@ -134,16 +160,15 @@
       window.clearTimeout(restoreCopyState);
       try {
         await copyText(email);
-        if (copyLabel) copyLabel.textContent = "Copied";
-        if (copyStatus) copyStatus.textContent = "Email copied to clipboard.";
+        copyState = "copied";
       } catch {
-        if (copyLabel) copyLabel.textContent = "Copy failed";
-        if (copyStatus) copyStatus.textContent = "Copy failed. Use the email link to open a message.";
+        copyState = "failed";
       }
+      updateCopyState();
 
       restoreCopyState = window.setTimeout(() => {
-        if (copyLabel) copyLabel.textContent = "Copy email";
-        if (copyStatus) copyStatus.textContent = "";
+        copyState = "idle";
+        updateCopyState();
       }, 1800);
     });
   }
@@ -259,6 +284,11 @@
   const start = performance.now();
   let frame = 0;
   let paused = document.hidden;
+  let heroVisible = true;
+
+  const requestRender = () => {
+    if (!paused && heroVisible && !frame) frame = requestAnimationFrame(render);
+  };
 
   const resize = () => {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.25) * 0.72;
@@ -271,9 +301,34 @@
     }
   };
 
-  window.addEventListener("resize", resize, { passive: true });
-  const canvasResizeObserver = new ResizeObserver(resize);
-  canvasResizeObserver.observe(canvas);
+  window.addEventListener("resize", () => {
+    resize();
+    requestRender();
+  }, { passive: true });
+  if ("ResizeObserver" in window) {
+    const canvasResizeObserver = new ResizeObserver(() => {
+      resize();
+      requestRender();
+    });
+    canvasResizeObserver.observe(canvas);
+  }
+  const heroSection = canvas.closest(".hero");
+  if (heroSection && "IntersectionObserver" in window) {
+    const heroVisibilityObserver = new IntersectionObserver(([entry]) => {
+      heroVisible = entry.isIntersecting;
+      if (!heroVisible) {
+        activeTarget = 0;
+        active = 0;
+        speedTarget = 0;
+        speed = 0;
+        if (frame) cancelAnimationFrame(frame);
+        frame = 0;
+        return;
+      }
+      requestRender();
+    });
+    heroVisibilityObserver.observe(heroSection);
+  }
   window.addEventListener("pointermove", (event) => {
     if (reducedMotion.matches || event.pointerType === "touch") return;
     const bounds = canvas.getBoundingClientRect();
@@ -281,6 +336,7 @@
       activeTarget = 0;
       speedTarget = 0;
       lastPointerAt = 0;
+      requestRender();
       return;
     }
     activeTarget = 1;
@@ -294,21 +350,23 @@
     pointerTarget.x = nextX;
     pointerTarget.y = nextY;
     lastPointerAt = now;
+    requestRender();
   }, { passive: true });
 
   window.addEventListener("pointerleave", () => {
     activeTarget = 0;
     speedTarget = 0;
     lastPointerAt = 0;
+    requestRender();
   }, { passive: true });
 
   document.addEventListener("visibilitychange", () => {
     paused = document.hidden;
-    if (!paused && !frame) frame = requestAnimationFrame(render);
+    requestRender();
   });
 
   reducedMotion.addEventListener("change", () => {
-    if (!reducedMotion.matches && !paused && !frame) frame = requestAnimationFrame(render);
+    if (!reducedMotion.matches) requestRender();
     if (reducedMotion.matches && frame) {
       cancelAnimationFrame(frame);
       frame = 0;
@@ -317,10 +375,11 @@
   });
 
   const render = (now) => {
+    frame = 0;
     if (paused) {
-      frame = 0;
       return;
     }
+    if (!heroVisible) return;
 
     resize();
     const motion = !reducedMotion.matches;
@@ -336,13 +395,10 @@
     gl.uniform1f(speedUniform, motion ? speed : 0.0);
     gl.drawArrays(gl.TRIANGLES, 0, 6);
 
-    if (reducedMotion.matches) {
-      frame = 0;
-      return;
-    }
-    frame = requestAnimationFrame(render);
+    const stillAnimating = !reducedMotion.matches && (activeTarget > 0.001 || active > 0.002 || speedTarget > 0.002 || speed > 0.002);
+    if (stillAnimating) frame = requestAnimationFrame(render);
   };
 
   resize();
-  frame = requestAnimationFrame(render);
+  requestRender();
 })();

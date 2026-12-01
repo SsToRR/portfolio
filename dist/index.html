@@ -14,8 +14,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=7" />
-    <script src="app.js?v=7" defer></script>
+    <link rel="stylesheet" href="styles.css?v=8" />
+    <script src="translations.js?v=1" defer></script>
+    <script src="app.js?v=8" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -30,12 +31,18 @@
         <nav class="primary-navigation" id="primary-navigation" aria-label="Main navigation">
           <a href="#work">Work</a>
           <a href="#experience">Experience</a>
+          <a href="#learning">Learning</a>
           <a href="#about">About</a>
           <a class="nav-contact" href="#contact">Contact</a>
         </nav>
+        <div class="language-control" role="group" aria-label="Select language">
+          <button type="button" data-language="en" aria-pressed="true">EN</button>
+          <button type="button" data-language="kk" aria-pressed="false">ҚАЗ</button>
+          <button type="button" data-language="ru" aria-pressed="false">RU</button>
+        </div>
       </header>
 
-      <main id="main">
+      <main id="main" tabindex="-1">
         <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
           <canvas class="depth-field" aria-hidden="true"></canvas>
           <div class="hero-copy">
@@ -216,6 +223,38 @@
           </div>
         </section>
 
+        <section class="learning-section section-wrap section-space" id="learning" aria-labelledby="learning-title">
+          <div class="section-heading" data-reveal>
+            <div>
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Applied learning</p>
+              <h2 id="learning-title">What the work<br /><span>has taught me.</span></h2>
+            </div>
+            <p class="section-intro">A learning portfolio drawn from shipped systems: architecture, data pipelines, AI integrations, and product delivery.</p>
+          </div>
+          <div class="learning-grid">
+            <article class="learning-card" data-reveal>
+              <span class="learning-index">01 / ARQA CC</span>
+              <h3>API design and data modeling</h3>
+              <p>Designed a FastAPI service and mobile REST API, including OTP authentication, token and session handling, and payment flows.</p>
+            </article>
+            <article class="learning-card" data-reveal>
+              <span class="learning-index">02 / DAPMEET</span>
+              <h3>Real-time data systems</h3>
+              <p>Worked with live captions, five-second transcript batches, PostgreSQL query tuning, and searchable meeting data at production scale.</p>
+            </article>
+            <article class="learning-card" data-reveal>
+              <span class="learning-index">03 / AI + AUTOMATION</span>
+              <h3>Applied AI and integrations</h3>
+              <p>Connected an MCP server to meeting data and built an AI review workflow used across 27 business locations.</p>
+            </article>
+            <article class="learning-card" data-reveal>
+              <span class="learning-index">04 / DELIVERY</span>
+              <h3>Shipping and operations</h3>
+              <p>Built admin tools, payment integrations, CI workflows, and production features; used logs to diagnose and resolve issues.</p>
+            </article>
+          </div>
+        </section>
+
         <section class="about-section section-wrap section-space" id="about" aria-labelledby="about-title">
           <div class="section-heading" data-reveal>
             <div>
@@ -276,6 +315,9 @@
         <p>Software Engineer · Almaty, Kazakhstan</p>
         <a href="mailto:miras.ibraev.10@mail.ru">miras.ibraev.10@mail.ru</a>
       </footer>
+      <div class="privacy-note section-wrap">
+        <p><strong>Privacy &amp; assets.</strong> This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, interaction, favicon, and interface visuals are original; IBM Plex Mono is loaded from Google Fonts.</p>
+      </div>
     </div>
   </body>
 </html>
