@@ -30,8 +30,21 @@ func parseMarkdown(_ markdown: String) -> [Block] {
         paragraph.removeAll(keepingCapacity: true)
     }
 
+    var inCode = false
     for rawLine in markdown.components(separatedBy: .newlines) {
         let line = rawLine.trimmingCharacters(in: .whitespaces)
+        // Fenced code (diagram sources, wireframes, prompts): one monospace block per line, spacing preserved.
+        if line.hasPrefix("```") {
+            flushParagraph()
+            inCode.toggle()
+            blocks.append(Block(text: " ", style: "codegap"))
+            continue
+        }
+        if inCode {
+            let raw = rawLine.replacingOccurrences(of: "\t", with: "    ")
+            blocks.append(Block(text: raw.isEmpty ? " " : raw, style: "code"))
+            continue
+        }
         if line.isEmpty {
             flushParagraph()
         } else if line == "<!-- pagebreak -->" {
@@ -39,10 +52,10 @@ func parseMarkdown(_ markdown: String) -> [Block] {
             blocks.append(Block(text: "", style: "pagebreak"))
         } else if line == "---" {
             flushParagraph()
-        } else if line.hasPrefix("# ") || line.hasPrefix("## ") || line.hasPrefix("### ") {
+        } else if line.hasPrefix("# ") || line.hasPrefix("## ") || line.hasPrefix("### ") || line.hasPrefix("#### ") || line.hasPrefix("##### ") {
             flushParagraph()
             let depth = line.prefix(while: { $0 == "#" }).count
-            blocks.append(Block(text: plainMarkdown(String(line.dropFirst(depth + 1))), style: "h\(depth)"))
+            blocks.append(Block(text: plainMarkdown(String(line.dropFirst(depth + 1))), style: "h\(min(depth, 3))"))
         } else if line.hasPrefix("|"), line.hasSuffix("|") {
             flushParagraph()
             if line.contains("---") { continue }
@@ -131,6 +144,8 @@ func metrics(for style: String) -> (font: String, size: CGFloat, color: CGColor,
     case "h3": return ("HelveticaNeue-Bold", 11, lime, 8, 3)
     case "bullet": return ("HelveticaNeue", 9.1, ink, 0, 2.5)
     case "table": return ("HelveticaNeue", 8, muted, 0, 4)
+    case "code": return ("Menlo-Regular", 6.6, muted, 0, 0)
+    case "codegap": return ("HelveticaNeue", 3, muted, 0, 0)
     default: return ("HelveticaNeue", 9.1, ink, 0, 5)
     }
 }

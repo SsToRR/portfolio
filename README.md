@@ -15,8 +15,10 @@ Open `http://localhost:8765` (add `?lang=kk` or `?lang=ru` to deep-link a langua
 ## Check
 
 ```sh
-python3 scripts/verify_site.py            # 25 structural checks, no dependencies
+python3 scripts/verify_site.py            # 34 structural checks, no dependencies
 python3 scripts/browser_check.py          # optional: Playwright + local Chrome, all 3 languages, desktop + mobile
+python3 scripts/browser_extra_check.py    # optional: keyboard, reduced motion, error handling, Chromium/Firefox/WebKit
+python3 scripts/build_pdfs.py             # report (with appendices) and AI-evidence PDFs
 python3 scripts/package_site.py           # builds the InfinityFree upload zip
 ```
 
@@ -25,7 +27,7 @@ python3 scripts/package_site.py           # builds the InfinityFree upload zip
 - `dist/index.html` — semantic structure and English source copy (`data-i18n` keys).
 - `dist/styles.css` — design tokens, layout, responsive breakpoints (1180 / 900 / 640px), reduced-motion path.
 - `dist/i18n.js` — Kazakh and Russian dictionaries, runtime UI strings, coursework data.
-- `dist/app.js` — independent modules: language switching, hero name weight, canvas field + BFS, cursor, magnetic buttons, card tilt, timeline, reveals, trace navigation, copy email, served time.
+- `dist/app.js` — independent modules: language switching, hero name weight, canvas field + BFS with a 429 rate limiter, service graph, chaos mode, work cards, cursor, timeline, reveals, trace navigation, spine, architecture x-ray, copy email, served time. `scripts/package_site.py` writes the commit hash into the footer build stamp.
 - `dist/favicon.svg` — original icon.
 - `docs/` — requirements and backlog, content/privacy inventory, design and UML, AI evidence, testing, reflection.
 - `submission/` — assignment deliverables.
@@ -37,3 +39,7 @@ Facts come from Miras's CV and details he supplied (see `docs/02-content-privacy
 ## Deployment
 
 Target: InfinityFree free subdomain over HTTPS — upload the contents of `dist/` to `htdocs`. Deployment evidence is recorded in `submission/04_Demo.txt` once done.
+
+## License
+
+All rights reserved for the portfolio code and content; fonts are SIL OFL 1.1. See `LICENSE.md`.

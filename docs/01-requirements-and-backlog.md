@@ -1,135 +1,123 @@
 # Requirements and delivery plan
 
+Current baseline: iteration 3.2 ("Trace"), 4 December 2026. Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
+
 ## Product brief
 
-**Audience:** recruiters, engineering teams, collaborators, and the course assessor.  
-**Goal:** make Miras’s Software Engineer profile, current Arqa CC role, strongest evidence, and contact route understandable on the first screen, with supporting experience and education below.  
-**In scope:** public professional portfolio content, three languages, project evidence, contact and public profiles, a Finder-inspired folder tree with a focused content pane, responsive folder drawer, accessible navigation, cursor-reactive grid, reduced-motion fallback, interactive engineering visualizations, and assignment documentation.
-**Out of scope:** account/login, analytics, a message form or backend, private CV details, invented coursework or biographical details, and paid hosting/domain purchase.
+**Audience:** recruiters, engineering teams, collaborators and the course assessor.
+**User goals:** understand within seconds who Miras is (a full-stack software engineer with backend depth); inspect real evidence (projects, roles, metrics); check education and coursework; read in Kazakh, Russian or English; contact him without a form.
+**Scope:** a dependency-free static site (HTML, CSS, JavaScript) in three languages: a service-graph home page, projects, experience timeline, education with coursework, achievements, interests and extracurricular activities, future plans, contact with a privacy note, and the assignment documentation.
+**Exclusions:** accounts or authentication, analytics, contact forms, a backend, paid hosting or domain, private identifiers (phone, address, GPA, grades, documents) and invented facts.
 
 ## Constraints and risks
 
-- The only factual source available for biography is the supplied CV plus existing owner-approved portfolio content.
-- The assignment names InfinityFree and HTTPS. An account, selected free subdomain, upload, and public deployment are still required.
-- The CV did not include high school, university course history, hobbies, teaching-channel reach, or future study focus. Miras supplied these details on 1 December 2026; course records are shown through Spring 2026 as completed and Fall 2026 as in progress.
-- IBM Plex Mono loads from Google Fonts and Medeo Pixel from the Medeo font CDN. Local monospace fallbacks remain available if either request fails. Medeo Pixel uses a square pixel shape and supports the page’s English, Russian, and Kazakh text.
-- WebGL support and clipboard permissions vary by browser; neither is needed to read the content or use mail/social links.
-- On 3 December 2026, the owner reported that a second-person usability test succeeded and that the Kazakh and Russian translations were judged good. Tester/reviewer identities, task script, and detailed notes were not recorded. Teacher checkpoint feedback remains pending.
+| ID | Constraint / risk | Mitigation |
+|---|---|---|
+| R-01 | The only factual sources are the CV and details Miras supplied (`docs/02-content-privacy.md`). | Tests 10–12 check CV facts; no metric appears without a CV source. |
+| R-02 | Hosting must be a free InfinityFree subdomain over HTTPS; nothing may be bought. | Static site with no server code; upload archive at `submission/portfolio-static-upload.zip`. |
+| R-03 | Similar sites from other students are failed. | An original concept (the site as a system architecture); damir.top was used only as a bar for originality. |
+| R-04 | Fonts come from Google Fonts and the Medeo CDN and can fail. | System fallbacks; test T3-31 blocks both CDNs. |
+| R-05 | Rich motion can hurt accessibility and slow devices. | Reduced-motion path, canvas renders only on demand, every module wrapped in `safe()`. |
+| R-06 | Machine translation can mislead. | Miras reviews KK/RU; course titles stay in official English. |
+| R-07 | AI-generated code or claims can be wrong. | Tests, screenshots and a recorded review of every AI change (`docs/04`). |
 
 ## Functional requirements
 
-| ID | Requirement | Priority | Acceptance evidence |
-|---|---|---:|---|
-| FR-01 | Identify Miras as a **Software Engineer** in the page title and hero. | Must | Hero and document title use the correct role in all languages. |
-| FR-02 | Present selected projects with role, implementation detail, technology, and available scale/outcomes. | Must | DapMeet, 2GIS automation, and Arqa project evidence appear without unsupported metrics. |
-| FR-03 | Show current and previous work chronologically, including Arqa CC as current and the two KTL entries from the supplied screenshot. | Must | Career folder includes five CV-backed positions and screenshot-backed KTL experience and coaching entries. |
-| FR-04 | Show secondary and university education, course history, and work-based applied learning. | Must | Oskemen Bilim Innovation School and KBTU dates appear; courses through Spring 2026 are listed, and Fall 2026 is marked in progress. |
-| FR-05 | Provide English, Kazakh, and Russian page versions and a keyboard-operable language switcher. | Must | Every visible content string, metadata title/description, and accessible label is translated; `<html lang>` changes. |
-| FR-06 | Provide working folder navigation, a compact mobile folder drawer, email link/copy action, social links, and project-flow interaction. | Must | Selecting a folder updates the content pane and breadcrumb; deep links, browser history, keyboard state, and contact feedback work. |
-| FR-07 | Provide a cursor-reactive grid shield and an opening decryption title. | Should | WebGL interaction is decorative; reduced-motion and unsupported-WebGL paths preserve page content. |
-| FR-08 | Provide a privacy statement and contact without a message form. | Must | No analytics or form; privacy copy describes local language storage and external links. |
-| FR-09 | Use the supplied professional profile while omitting private address/phone fields. | Must | Public content inventory records the decision. |
-| FR-10 | Provide assignment source, design, privacy, AI, test, report, and demo records. | Must | Deliverables appear under `docs/` and `submission/`; incomplete evidence is labeled. |
+| ID | Requirement | Priority |
+|---|---|---:|
+| FR-01 | The home page introduces Miras: name, role "Full-stack software engineer", a short summary, and a service graph whose eight nodes link to every section. | Must |
+| FR-02 | Projects show four production systems, each with route, organisation and dates, a short description, a data pipeline and CV-backed metrics. | Must |
+| FR-03 | Experience shows seven roles on a real timeline (Sep 2022 → present); selecting a role shows its details. Arqa CC is current. | Must |
+| FR-04 | Education shows KBTU (Information Systems, 2024–2028), the previous school, and completed coursework by semester, with Fall 2026 marked in progress. | Must |
+| FR-05 | Every screen offers a Kazakh / Russian / English switcher; the choice updates all content, title, meta description and accessible labels, sets `<html lang>`, persists locally and can be deep-linked with `?lang=`. | Must |
+| FR-06 | Navigation: graph nodes, a trace rail (desktop) or Menu sheet (mobile), a skip link and in-page anchors work with mouse, touch and keyboard. | Must |
+| FR-07 | Achievements, hobbies, extracurricular activities (teaching channel, TikTok) and spoken languages are presented. | Must |
+| FR-08 | Future study and career plans are presented. | Must |
+| FR-09 | Contact offers email (with copy and feedback), GitHub and LinkedIn, plus a short privacy statement, and no form. | Must |
+| FR-10 | Decorative engineering interactions (BFS background with a 429 rate limiter, chaos mode, architecture x-ray, spine, "request completed") never block content and have reduced-motion and no-JavaScript fallbacks. | Should |
+| FR-11 | The footer shows real data only: page load time from Navigation Timing and the commit hash of the packaged build. | Should |
+| FR-12 | Assignment records (requirements, privacy, design, AI evidence, tests, reflection, report, demo, slides) are kept in `docs/` and `submission/`. | Must |
 
 ## Non-functional requirements
 
-| ID | Requirement | Acceptance evidence |
+| ID | Category | Requirement |
 |---|---|---|
-| NFR-01 | Responsive from 320px through desktop; no avoidable horizontal overflow. | Mobile/tablet/desktop viewport checks. |
-| NFR-02 | Semantic HTML, landmarks, heading order, keyboard access, visible focus, and descriptive names. | Static and manual accessibility checks. |
-| NFR-03 | Respect `prefers-reduced-motion`; motion never blocks content or navigation. | Reduced-motion code path review and browser check. |
-| NFR-04 | Maintainable source with content separated from presentation and locale strings separated from interaction logic. | HTML/CSS/JS/translation files separated; no build tooling. |
-| NFR-05 | Keep performance and failure behavior reasonable on mobile. | WebGL resolution capped; low-power context; page remains usable without it. |
-| NFR-06 | Protect privacy and avoid secrets, analytics, and unnecessary personal data. | Source/content scan and documented inventory. |
-| NFR-07 | Use UTF-8 and correct language metadata. | UTF-8 meta tag and language switch updates document language. |
-| NFR-08 | Public release must use the required free host and HTTPS; do not buy a domain/plan. | Pending until owner supplies InfinityFree account/subdomain and deployment is checked. |
+| NFR-01 | Responsiveness | Usable from 320px to wide desktop with no horizontal overflow. |
+| NFR-02 | Accessibility | Semantic landmarks, one `h1`, keyboard operation, visible focus, 44px touch targets, decorative layers hidden from assistive technology. |
+| NFR-03 | Motion | `prefers-reduced-motion` removes non-essential motion; content never depends on animation. |
+| NFR-04 | Maintainability | Content (HTML + `i18n.js`) separate from presentation (CSS) and behaviour (independent `app.js` modules); no build step or dependencies. |
+| NFR-05 | Performance | No framework; canvas draws only while something moves; works when third-party fonts fail. |
+| NFR-06 | Privacy and security | No analytics, cookies, forms, secrets or private identifiers; external links use `noopener noreferrer`; only the language choice is stored locally. |
+| NFR-07 | Internationalisation | UTF-8; correct `lang`; Kazakh letters render in every font used. |
+| NFR-08 | Hosting | Published on a free InfinityFree subdomain over HTTPS. |
+| NFR-09 | Usability | A first-time visitor can see who Miras is and how to reach every section without scrolling or instructions. |
+| NFR-10 | Compatibility | Works in current Chromium, Firefox and WebKit (Safari) engines. |
 
 ## User stories and acceptance criteria
 
-### US-01 — Understand the engineer’s profile
+**US-01 — Understand the profile (recruiter).** As a recruiter, I want to see who Miras is immediately, so I can decide whether to read further.
+- **AC-01** — *Given* the home page loads at 1440×900 or 390×844, *when* I look at the first screen, *then* I see the name, the role "Full-stack software engineer", a summary, and links to every section.
 
-**As a recruiter**, I want to know Miras’s role and focus immediately so that I can decide whether to review the work.
+**US-02 — Inspect evidence (engineering lead).** As an engineering lead, I want to see real systems with scale, so I can assess relevant experience.
+- **AC-02** — *Given* I open Projects, *when* I scan the four cards, *then* each shows a description, a data pipeline and CV-backed numbers without needing hover.
 
-- **Given** the home page has loaded, **when** I view the hero, **then** I see “Software Engineer”, location, a concise engineering summary, and a path to selected work.
+**US-03 — See the current job (visitor).** As a visitor, I want to tell the current role from past ones.
+- **AC-03** — *Given* I open Experience, *when* it loads, *then* Arqa CC (Oct 2026 — present) is selected first, and selecting another role by click or arrow key shows exactly one detail card.
 
-### US-02 — Inspect evidence
+**US-04 — Read in my language (Kazakh- or Russian-speaking visitor).** As a Kazakh- or Russian-speaking visitor, I want the whole site in my language.
+- **AC-04** — *Given* any page state, *when* I press ҚАЗ, РУС or ENG, *then* content, title, meta description, accessible labels and `<html lang>` change, and the choice is kept after reload.
+- **AC-05** — *Given* a link with `?lang=kk` or `?lang=ru`, *when* I open it, *then* the site opens in that language.
 
-**As an engineering lead**, I want to see project ownership, implementation, and scale so that I can assess relevant experience.
+**US-05 — Review coursework (assessor).** As an assessor, I want to tell completed courses from the current semester.
+- **AC-06** — *Given* the Education console, *when* I change the semester with a click or the arrow keys, *then* the table and the SQL query show that term, and Fall 2026 is marked in progress.
 
-- **Given** I open Selected work, **when** I scan the three projects, **then** each has a clear role and technical description, and only CV-backed scale figures are shown.
+**US-06 — Use a phone or reduced motion (visitor).** As a visitor on a phone or with reduced motion, I want everything to stay usable.
+- **AC-07** — *Given* a 390px screen, *when* I browse every section and open the Menu, *then* there is no horizontal overflow, and the Menu closes with Escape.
+- **AC-08** — *Given* `prefers-reduced-motion: reduce`, *when* the page loads, *then* packets and the custom cursor are off and all content is visible.
 
-### US-03 — Find current employment
+**US-07 — Contact safely (recruiter).** As a recruiter, I want to reach Miras without submitting data into a form.
+- **AC-09** — *Given* Contact, *when* I press copy, *then* the address is copied with feedback in my language; GitHub and LinkedIn open safely in a new tab; there is no form.
 
-**As a visitor**, I want to distinguish the current job from past roles so that the timeline is clear.
+**US-08 — Verify the engineering (assessor).** As an assessor, I want to see how the site is built.
+- **AC-10** — *Given* any screen, *when* I press X or the x-ray button, *then* the main components are outlined and labelled with the real file and function that implement them.
+- **AC-11** — *Given* the packaged release, *when* I read the footer, *then* it shows the commit hash the release was built from.
 
-- **Given** I open Experience, **when** I read the first entry, **then** Arqa CC appears as Software Engineer from October 2026 to present.
+**US-09 — Trust the privacy (visitor).** As a visitor, I want to know what the site does with my data.
+- **AC-12** — *Given* the privacy note, *when* I read it, *then* it states local language storage and both font sources, and the site contains no phone, address, grades or documents.
 
-### US-04 — Choose a language
-
-**As a Kazakh- or Russian-speaking visitor**, I want to read the complete page in my language.
-
-- **Given** the page is in any supported language, **when** I activate ҚАЗ or RU by mouse or keyboard, **then** content, metadata, accessible labels, and `<html lang>` update and the selected state is announced.
-
-### US-05 — Review education and learning evidence
-
-**As an assessor or recruiter**, I want to distinguish completed coursework from the current semester so that the academic record is clear.
-
-- **Given** I open Learning, **when** I scan the semester groups, **then** completed terms run through Spring 2026 and Fall 2026 is explicitly marked in progress.
-
-### US-06 — Use the page on a phone or without motion
-
-**As a visitor on a small screen or with reduced-motion preferences**, I want the content and controls to remain usable.
-
-- **Given** a 320px viewport or `prefers-reduced-motion: reduce`, **when** I navigate the page, **then** navigation, text, project details, and contact stay usable and unnecessary motion is suppressed.
-
-### US-07 — Contact Miras safely
-
-**As a recruiter**, I want a direct email and public professional links without submitting my data into a form.
-
-- **Given** I reach Contact, **when** I activate the email, copy button, GitHub, or LinkedIn, **then** the expected mail/copy/external destination is available with clear feedback and no form submission.
+**US-10 — Open the public site (anyone).** As anyone, I want to open the public site securely.
+- **AC-13** — *Given* the InfinityFree HTTPS URL, *when* I open it on desktop and phone, *then* every language, section and asset loads with no broken links.
+- **AC-14** — *Given* the site, *when* the font CDNs fail or JavaScript is disabled, *then* the content is still readable.
 
 ## Prioritized backlog and iterations
 
-### Iteration 1 — Content and structure
+| Iteration | Date | Goal | Status |
+|---|---|---|---|
+| 1 | Nov 2026 | Content and structure: single page, CV-backed evidence, three languages | Done (history) |
+| 2 | 1–3 Dec 2026 | Folder-explorer redesign, pixel typography, supplied school/coursework details, first test suite | Done; saved as `5cb5ca8` |
+| 3 | 4 Dec 2026 | "Trace" redesign for originality: trace navigation, timeline, SQL console, service-graph home | Done (`0166a2f`, `c90025f`) |
+| 3.1 | 4 Dec 2026 | Spine, chaos mode, 429 limiter, x-ray, build stamp, pixel accents; fixed the BFS click bug | Done |
+| 3.2 | 4 Dec 2026 | First-visitor design audit, 11 items (`docs/07-design-audit.md`); assignment compliance pass | Done |
+| 4 | by 6 Dec 2026 | Launch: InfinityFree deploy, live checks, screenshots, release tag, second-person test | Pending (Miras) |
 
-1. P0: inspect CV and assignment, define content/privacy boundaries.
-2. P0: build semantic sections for hero, work, experience, applied learning, education, achievements, and contact.
-3. P0: add three locale versions and language persistence.
-4. P1: implement mobile navigation, project details, and contact feedback.
-5. P1: document requirements, sitemap, design decisions, and privacy inventory.
-
-### Iteration 2 — Quality and handoff
-
-1. P0: review translation coverage, metadata, keyboard access, and reduced-motion handling.
-2. P0: execute and record the test matrix; fix observed defects.
-3. P0: create report, AI evidence register, demo instructions, source package, and slide deck.
-4. P1: push the reviewed source and create a static upload archive.
-5. P0 external: upload to InfinityFree, validate the public HTTPS URL on multiple devices, and attach screenshots.
-
-### Iteration 3 — "Trace" redesign (4 Dec 2026)
-
-- [x] Commit iteration 2 before the redesign (`5cb5ca8`).
-- [x] New concept and visual system; role title updated to "Full-stack software engineer" per the current CV.
-- [x] Trace-waterfall navigation, timeline waterfall, coursework console, endpoint cards.
-- [x] KK / RU / EN for every visible string, title and meta description.
-- [x] Structural test suite rewritten (`scripts/verify_site.py`, 25 checks) and browser check script added.
-- [ ] Owner review of Kazakh/Russian wording.
-- [ ] Manual test with another person; InfinityFree deployment; regenerate report PDF and presentation.
+Open backlog (priority order):
+1. P0 — Deploy to InfinityFree over HTTPS; run the live checks for AC-13; take screenshots; tag `v1.0`; fill in `submission/04_Demo.txt`.
+2. P0 — Manual test with another person on iteration 3.2; record it in `docs/05-testing.md`.
+3. P0 — Miras reviews the Kazakh and Russian wording added in iterations 3.1–3.2.
+4. P1 — A printable one-page CV view generated from the same content (next improvement).
 
 ## Checkpoint log
 
-This is a self-audit, not teacher feedback. No teacher comments or checkpoint approvals were supplied or recorded.
+No teacher comments or checkpoint approvals have been supplied, so none are recorded; this is a self-audit. What changed at each step is listed above and in the git history.
 
-| Assignment checkpoint | Self-review result | Evidence / outstanding item |
+| Checkpoint | Self-review result | Outstanding |
 |---|---|---|
-| 1 — Requirements | Requirements, user stories, risks, and two-iteration backlog are documented. | This plan and `submission/01_Report.pdf`; teacher review not recorded. |
-| 2 — Design | Sitemap, desktop/mobile wireframes, language sequence, component diagram, architecture, and trade-offs are documented. | `docs/03-design-architecture.md`; teacher review not recorded. |
-| 3 — Prototype | Three-language static portfolio uses a desktop folder tree, a content pane, and a mobile folder drawer. | `dist/`; visual review of the current redesign still needs a supported browser session. |
-| 4 — Quality | Structural checks cover folder selection, deep links, translations, touch targets, and reduced-motion states. | `docs/05-testing.md`; keyboard-only, browser layout, runtime reduced-motion, cross-browser, and public-host checks are recorded accurately as complete or pending. |
-| 5 — Launch | Static upload archive and demo checklist are prepared. | Public InfinityFree HTTPS deployment, live tests, screenshots, release tag, and teacher review are not complete. |
+| 1 — Requirements | Brief, 12 FR, 10 NFR, 10 user stories with AC-01…AC-14, risks, backlog | Teacher approval not recorded |
+| 2 — Design | Sitemap, desktop and mobile wireframes, sequence and component diagrams, decisions (`docs/03`) | Teacher approval not recorded |
+| 3 — Prototype | Iteration 3.2 running locally; repository structure; risks R-01…R-07 | Public deploy pending |
+| 4 — Quality | Traceability for every AC; 34 structural checks plus browser checks in 3 engines; AI review with accepted, corrected and rejected findings | Second-person test of 3.2 pending |
+| 5 — Launch | Upload archive and demo script ready | InfinityFree URL, live checks, screenshots, tag |
 
-Additional project-state records:
+## History: iterations 1–2
 
-- The owner-only preview still serves the previous release. Automatic approval review rejected exporting the updated source to the separate Sites artifact repository. This action must not be retried through another route without explicit authorization.
-- The assignment's named host is InfinityFree with its free HTTPS subdomain. GitHub is the source repository and does not, by itself, satisfy that hosting criterion.
-- The owner reports a successful second-person usability test and good Kazakh/Russian translation feedback. The tester/reviewer identities and detailed evidence were not supplied. Teacher checkpoint feedback has not been supplied.
+Iteration 2 required a folder-tree explorer with a WebGL "energy shield" grid, a decryption title and the role "Software Engineer". On 4 December 2026 Miras approved the title "Full-stack software engineer", matching his current CV, and chose a full redesign for originality. The iteration 2 requirements are preserved in git (`5cb5ca8:docs/01-requirements-and-backlog.md`). On 3 December 2026 Miras reported that a second-person usability test of iteration 2 succeeded and that the Kazakh and Russian translations were judged good; tester identities and notes were not recorded.

@@ -87,6 +87,16 @@
     };
     window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     document.addEventListener("pointerleave", () => { px = py = -1e4; if (!raf) raf = requestAnimationFrame(update); });
+    // Hovering the name renders it "low-res" in the pixel face for a moment, then it snaps back to sharp.
+    let cool = 0;
+    nameEl.addEventListener("pointerenter", () => {
+      const now = performance.now();
+      if (now < cool) return;
+      cool = now + 1600;
+      nameEl.classList.add("lowres");
+      setTimeout(() => nameEl.classList.add("lowres-2"), 170);
+      setTimeout(() => nameEl.classList.remove("lowres", "lowres-2"), 380);
+    });
   }
 
   /* ---------------- Hero lede: live-caption stream ---------------- */
@@ -141,6 +151,7 @@
     $$(".lang [data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     try { localStorage.setItem(STORE_KEY, lang); } catch (_) { /* storage blocked: still works */ }
     renderCourses();
+    renderDone();
   }
   function initLanguage() {
     captureSource();
@@ -250,9 +261,27 @@
       window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; lastMove = performance.now(); kick(); }, { passive: true });
       document.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
     }
+    // Rate limiter: a fixed window of 6 searches per 3 s; past that, 429 for 5 s.
+    const WINDOW = 3000, LIMIT = 6, PENALTY = 5000;
+    let hits = [], blockedUntil = 0, countdown = 0;
+    const limited = (now) => {
+      if (now < blockedUntil) return true;
+      hits = hits.filter((h) => now - h < WINDOW);
+      if (hits.length < LIMIT) { hits.push(now); return false; }
+      blockedUntil = now + PENALTY; hits = [];
+      clearInterval(countdown);
+      const tick = () => {
+        const left = Math.ceil((blockedUntil - performance.now()) / 1000);
+        if (left <= 0) { clearInterval(countdown); return; }
+        toast(t("rate.limit").replace("{s}", left), 1100, "err");
+      };
+      tick(); countdown = setInterval(tick, 1000);
+      return true;
+    };
     document.addEventListener("click", (e) => {
       if (reduceMotion) return;
-      if (e.target.closest("a, button, input, [tabindex], .endpoint, .trace, .topbar, .console, .timeline, .response")) return;
+      if (e.target.closest("a, button, input, [tabindex]:not(#main), .endpoint, .trace, .topbar, .console, .timeline, .response, .hero-foot, .hero-top")) return;
+      if (limited(performance.now())) return;
       const sx = Math.min(cols - 1, Math.max(0, Math.round(e.clientX / GAP)));
       const sy = Math.min(rows - 1, Math.max(0, Math.round(e.clientY / GAP)));
       bfs(sx, sy); kick();
@@ -271,9 +300,9 @@
     window.addEventListener("pointermove", (e) => {
       x = e.clientX; y = e.clientY;
       dot.style.transform = `translate(${x}px, ${y}px)`;
-      const target = e.target.closest("[data-cursor], a, button, [data-tilt], .row");
+      const target = e.target.closest("[data-cursor], a, button, [data-card], .row");
       if (target) {
-        const kind = target.dataset.cursor || (target.matches("[data-tilt]") ? "inspect" : target.matches(".row, .terms button") ? "select" : "open");
+        const kind = target.dataset.cursor || (target.matches("[data-card]") ? "inspect" : target.matches(".row, .terms button") ? "select" : "open");
         label.textContent = ICON[kind] || "↗";
         root.classList.add("is-active");
         root.classList.toggle("is-soft", kind === "inspect" || kind === "select");
@@ -298,6 +327,7 @@
     const nodes = $$(".g-node", graph);
     const NS = "http://www.w3.org/2000/svg";
     const mobile = () => window.matchMedia("(max-width: 900px)").matches;
+    const packets = [];
     const edges = nodes.map((node, i) => {
       const path = document.createElementNS(NS, "path");
       path.setAttribute("class", "edge");
@@ -327,6 +357,7 @@
         move.appendChild(mpath);
         packet.appendChild(move);
         svg.appendChild(packet);
+        packets[i] = packet;
       }
       node.style.setProperty("--d", `${0.25 + i * 0.07}s`);
       node.addEventListener("pointerenter", () => hot(i, true));
@@ -415,23 +446,82 @@
     }
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
     layout();
+    graphApi = { edges: edges.map((e, i) => Object.assign(e, { packet: packets[i] || null })) };
   }
 
-  /* ---------------- Card tilt ---------------- */
-  function initTilt() {
-    $$("[data-tilt]").forEach((el) => {
+  /* ---------------- Request completed: the GET from the hero gets its 200 at the contact ---------------- */
+  let doneMs = 0;
+  function renderDone() {
+    const el = $("#reqDone");
+    if (!el || !doneMs) return;
+    const total = Math.round(doneMs / 1000), m = Math.floor(total / 60), s = total % 60;
+    const time = m ? t("t.min").replace("{m}", m).replace("{s}", s) : t("t.sec").replace("{s}", Math.max(1, s));
+    el.textContent = t("done").replace("{t}", time);
+  }
+  function completeRequest() {
+    if (doneMs) return;
+    doneMs = performance.now();  // real time since the page started loading
+    renderDone();
+    const box = $(".response");
+    if (box && !reduceMotion) { box.classList.add("arrived"); setTimeout(() => box.classList.remove("arrived"), 1600); }
+  }
+
+  /* ---------------- Chaos mode: take a service down, watch it recover ---------------- */
+  let graphApi = null;
+  function initChaos() {
+    const btn = $("[data-chaos]"), out = $("#incident");
+    if (!btn || !out || !graphApi) return;
+    const down = new Set();
+    const svc = (e) => `/${e.node.dataset.node}`;
+    const fill = (key, vars) => Object.keys(vars).reduce((s, k) => s.replace(`{${k}}`, vars[k]), t(key));
+    let clearTimer = 0;
+    const say = (key, vars, state) => {
+      clearTimeout(clearTimer);
+      out.textContent = fill(key, vars);
+      out.dataset.state = state;
+    };
+    function kill(i) {
+      const e = graphApi.edges[i];
+      if (!e || down.has(i)) return;
+      down.add(i);
+      const id = Math.floor(Math.random() * 0xffff).toString(16).padStart(4, "0");
+      const t0 = performance.now();
+      const vars = { id, svc: svc(e) };
+      [e.node, e.path, e.label, e.packet].forEach((el) => el && el.classList.add("down"));
+      say("chaos.down", vars, "down");
+      setTimeout(() => { if (down.has(i)) say("chaos.reroute", vars, "down"); }, 900);
+      setTimeout(() => {
+        down.delete(i);
+        [e.node, e.path, e.label, e.packet].forEach((el) => el && el.classList.remove("down"));
+        e.node.classList.add("recovered");
+        setTimeout(() => e.node.classList.remove("recovered"), 1200);
+        say("chaos.ok", { ...vars, t: ((performance.now() - t0) / 1000).toFixed(1) }, "ok");
+        clearTimer = setTimeout(() => { out.textContent = ""; out.dataset.state = ""; }, 6000);
+      }, 2300 + Math.random() * 1500);
+    }
+    btn.addEventListener("click", () => {
+      const alive = graphApi.edges.map((_, i) => i).filter((i) => !down.has(i));
+      if (alive.length) kill(alive[(Math.random() * alive.length) | 0]);
+    });
+    graphApi.edges.forEach((e, i) => {
+      e.node.addEventListener("click", (ev) => {
+        if (!down.has(i)) return;
+        ev.preventDefault();
+        toast(fill("chaos.click", { svc: svc(e) }), 2200, "err");
+      });
+    });
+  }
+
+  /* ---------------- Work cards: pointer spotlight ---------------- */
+  function initCards() {
+    $$("[data-card]").forEach((el) => {
       if (finePointer && !reduceMotion) {
         el.addEventListener("pointermove", (e) => {
           const r = el.getBoundingClientRect();
-          const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
-          el.style.setProperty("--mx", `${nx * 100}%`);
-          el.style.setProperty("--my", `${ny * 100}%`);
-          el.style.transform = `rotateX(${(0.5 - ny) * 5}deg) rotateY(${(nx - 0.5) * 6}deg)`;
+          el.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+          el.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
         });
-        el.addEventListener("pointerleave", () => { el.style.transform = ""; });
       }
-      el.addEventListener("click", () => el.classList.toggle("open"));
-      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.classList.toggle("open"); } });
     });
   }
 
@@ -583,6 +673,8 @@
         a.classList.toggle("is-current", i === current);
         if (i === current) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
       });
+      doc.classList.toggle("at-hero", layout.length > 0 && y < layout[0].h * 0.55);
+      doc.classList.toggle("scrolled", y > 8);
       const max = Math.max(1, doc.scrollHeight - vh);
       if (depth) depth.textContent = `${Math.round((y / max) * 100)}%`;
     };
@@ -603,13 +695,14 @@
   }
 
   /* ---------------- Copy email + toast ---------------- */
-  function toast(msg) {
+  function toast(msg, ms = 2200, tone = "") {
     const el = $("#toast");
     if (!el) return;
     el.textContent = msg;
+    el.dataset.tone = tone;
     el.classList.add("show");
     clearTimeout(toast.timer);
-    toast.timer = setTimeout(() => el.classList.remove("show"), 2200);
+    toast.timer = setTimeout(() => el.classList.remove("show"), ms);
   }
   function initCopy() {
     $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
@@ -624,6 +717,94 @@
       }
       toast(ok ? t("toast.copied") : t("toast.fail"));
     }));
+  }
+
+  /* ---------------- Spine: the request continues down the page ---------------- */
+  function initSpine() {
+    const spine = $(".spine"), main = $("main"), first = $("#about");
+    const heads = $$(".section .sec-head");
+    if (!spine || !main || !first || !heads.length) return;
+    let top = 0, height = 0, marks = [], ticking = false;
+    const docY = (el) => el.getBoundingClientRect().top + window.scrollY;
+    const measure = () => {
+      const base = docY(main);
+      top = docY(first) - base;
+      marks = heads.map((h) => { const r = $(".route", h) || h; return docY(r) + r.offsetHeight / 2 - base - top; });
+      height = Math.max(0, marks[marks.length - 1]);
+      spine.style.top = `${top}px`;
+      spine.style.height = `${height}px`;
+      update();
+    };
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY + window.innerHeight * 0.55 - docY(main) - top;
+      const fill = Math.max(0, Math.min(height, y));
+      spine.style.setProperty("--fill", `${fill.toFixed(0)}px`);
+      spine.classList.toggle("live", fill > 0 && fill < height);
+      heads.forEach((h, i) => h.classList.toggle("lit", marks[i] <= fill + 1));
+      if (height > 0 && fill >= height - 1) completeRequest();
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    if ("ResizeObserver" in window) new ResizeObserver(measure).observe(main);
+    measure();
+  }
+
+  /* ---------------- Architecture X-ray: every component labelled with its source ---------------- */
+  function initXray() {
+    const btn = $("[data-xray-toggle]");
+    const targets = $$("[data-src]");
+    if (!targets.length) return;
+    const layer = document.createElement("div");
+    layer.className = "xray-layer";
+    layer.setAttribute("aria-hidden", "true");
+    document.body.appendChild(layer);
+    let on = false, raf = 0;
+    const place = () => {
+      raf = 0;
+      layer.textContent = "";
+      if (!on) return;
+      targets.forEach((el) => {
+        const cs = getComputedStyle(el);
+        if (cs.display === "none" || cs.visibility === "hidden" || Number(cs.opacity) === 0) return;
+        const fixed = !!el.closest(".topbar, .trace, .field");
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        const tag = document.createElement("span");
+        tag.className = "xray-tag";
+        const cls = (el.getAttribute("class") || "").split(" ")[0];
+        const sel = el.tagName.toLowerCase() + (el.id ? `#${el.id}` : cls ? `.${cls}` : "");
+        const b = document.createElement("b");
+        b.textContent = sel;
+        tag.append(b, ` ${el.dataset.src}`);
+        if (el.matches("canvas")) { tag.style.position = "fixed"; tag.style.left = "16px"; tag.style.bottom = "16px"; }
+        else if (fixed) { tag.style.position = "fixed"; tag.classList.add("below"); tag.style.left = `${r.left}px`; tag.style.top = `${r.bottom + 6}px`; }
+        else { tag.style.left = `${r.left + window.scrollX}px`; tag.style.top = `${r.top + window.scrollY}px`; }
+        layer.appendChild(tag);
+        // Keep every tag inside the viewport horizontally.
+        const over = tag.getBoundingClientRect().right - (document.documentElement.clientWidth - 8);
+        if (over > 0) tag.style.left = `${Math.max(8, parseFloat(tag.style.left) - over)}px`;
+      });
+    };
+    const schedule = () => { if (on && !raf) raf = requestAnimationFrame(place); };
+    const set = (next, announce = true) => {
+      on = next;
+      doc.classList.toggle("xray", on);
+      if (btn) btn.setAttribute("aria-pressed", String(on));
+      requestAnimationFrame(place);
+      if (announce) toast(on ? t("xray.on").replace("{n}", targets.length) : t("xray.off"), on ? 3200 : 1400);
+    };
+    if (btn) btn.addEventListener("click", () => set(!on));
+    document.addEventListener("keydown", (e) => {
+      if (e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+      if (e.target.closest && e.target.closest("input, textarea, select, [contenteditable]")) return;
+      if (e.key === "x" || e.key === "X" || e.key === "ч" || e.key === "Ч") set(!on);
+      else if (e.key === "Escape" && on) set(false);
+    });
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
   }
 
   /* ---------------- Real served time ---------------- */
@@ -644,10 +825,13 @@
   safe("field", initField);
   safe("graph", initGraph);
   safe("cursor", initCursor);
-  safe("tilt", initTilt);
+  safe("chaos", initChaos);
+  safe("cards", initCards);
   safe("timeline", initTimeline);
   safe("reveal", initReveal);
   safe("trace", initTrace);
+  safe("spine", initSpine);
+  safe("xray", initXray);
   safe("copy", initCopy);
   safe("served", initServed);
 })();

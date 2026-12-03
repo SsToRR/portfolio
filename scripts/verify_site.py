@@ -180,6 +180,61 @@ class TraceSiteChecks(unittest.TestCase):
             self.assertIn(ref, HTML)
             self.assertTrue((DIST / ref).is_file(), ref)
 
+    # --- Iteration 3.1: chaos, rate limiter, x-ray, spine, build stamp -----
+    def test_26_bfs_click_filter_does_not_swallow_main(self) -> None:
+        # main has tabindex=-1 for the skip link; a bare [tabindex] filter blocked every BFS click.
+        self.assertIn("[tabindex]:not(#main)", APP)
+
+    def test_27_rate_limiter_and_chaos_mode(self) -> None:
+        self.assertIn("const WINDOW = 3000, LIMIT = 6, PENALTY = 5000;", APP)
+        self.assertIn('safe("chaos", initChaos)', APP)
+        self.assertIn("data-chaos", HTML)
+        self.assertIn('role="status" aria-live="polite"', HTML)
+        for key in ("chaos.down", "chaos.reroute", "chaos.ok", "chaos.click", "rate.limit", "xray.on", "xray.off"):
+            self.assertEqual(3, I18N.count(f'"{key}":'), key)
+
+    def test_28_xray_maps_components_to_real_functions(self) -> None:
+        srcs = re.findall(r'data-src="([^"]+)"', HTML)
+        self.assertGreaterEqual(len(srcs), 12)
+        for src in srcs:
+            for fn in re.findall(r"app\.js › (\w+)", src):
+                self.assertRegex(APP, rf"function {fn}\(", f"x-ray points at missing function {fn}")
+        self.assertIn('aria-keyshortcuts="x"', HTML)
+
+    def test_29_spine_and_trace_hidden_on_hero(self) -> None:
+        self.assertIn('class="spine" aria-hidden="true"', HTML)
+        self.assertIn('safe("spine", initSpine)', APP)
+        self.assertIn(".at-hero .trace", CSS)
+
+    def test_30_build_stamp_placeholder_and_no_tilt(self) -> None:
+        self.assertEqual(1, HTML.count('<code class="build" data-build>dev</code>'))
+        pkg = (ROOT / "scripts/package_site.py").read_text(encoding="utf-8")
+        self.assertIn("rev-parse", pkg)
+        self.assertNotIn("rotateX", APP)
+    # --- Iteration 3.2: design audit (docs/07-design-audit.md) -------------
+    def test_31_topbar_backdrop_and_chaos_above_the_fold(self) -> None:
+        self.assertIn(".scrolled .topbar", CSS)
+        self.assertIn('doc.classList.toggle("scrolled"', APP)
+        top = HTML.split('<div class="hero-top">', 1)[1].split("</div>", 1)[0]
+        self.assertIn("data-chaos", top)
+
+    def test_32_touch_hint_and_calmer_cards(self) -> None:
+        self.assertIn('data-i18n="hero.hintTouch"', HTML)
+        self.assertNotIn('class="chips', HTML)
+        self.assertNotIn("max-height: 0; opacity: 0", CSS)  # headers no longer hover-only
+        self.assertIn("flex-wrap: nowrap", CSS)
+
+    def test_33_rail_headlines_and_orange_discipline(self) -> None:
+        self.assertIn("--rail-w: 56px", CSS)
+        self.assertIn("font-size: clamp(30px, 3.7vw, 52px)", CSS)
+        self.assertNotIn(".resp dt { color: var(--acc)", CSS)
+        self.assertNotIn('class="pid"', HTML)
+
+    def test_34_request_completed_uses_real_time(self) -> None:
+        self.assertIn('id="reqDone"', HTML)
+        self.assertIn("doneMs = performance.now()", APP)
+        for key in ("done", "t.min", "t.sec"):
+            self.assertEqual(3, I18N.count(f'"{key}":'), key)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

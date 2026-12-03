@@ -4,3 +4,7 @@ Branch: main
 The latest commit on main contains the submitted site and assignment package. Git history records its development and review revisions.
 
 The repository includes the static site in dist/, documentation in docs/, and the submission artifacts in submission/. No credentials or private CV identifiers are included.
+
+License: LICENSE.md in the repository root (all rights reserved for the portfolio code and content; the three runtime fonts are SIL OFL 1.1 and are not redistributed).
+Build: python3 scripts/package_site.py (upload zip + build stamp), python3 scripts/build_pdfs.py (report and AI evidence PDFs), python3 scripts/create_presentation.py (slides).
+Tests: python3 scripts/verify_site.py; python3 scripts/browser_check.py; python3 scripts/browser_extra_check.py (Playwright).

@@ -1,101 +1,107 @@
-# Test plan, traceability, and results
+# Test plan, traceability and results
 
-**Run date:** 3 December 2026 (Asia/Almaty)
+**Current release under test:** iteration 3.2 ("Trace"), local build, 4 December 2026 (Asia/Almaty).
+**Who ran the tests:** Claude Code (Opus 5.5), driving Chrome, Firefox and WebKit through Playwright; results checked by Miras.
+**Commands:**
+- `python3 scripts/verify_site.py`: 34 structural checks (V-01 … V-34)
+- `python3 scripts/browser_check.py`: 3 languages × desktop/mobile
+- `python3 scripts/browser_extra_check.py`: keyboard, reduced motion, copy, error handling, cross-browser (T3-26 … T3-33)
 
-**Static test command:** `python3 scripts/verify_site.py`
-
-**Result:** 35 passed, 0 failed.
-
-**Browser/runtime status:** The current folder-explorer revision was not visually verified. `cua_repl` reported no available browser and `Browsers: Error: The browser access host is unavailable`. No JavaScript runtime (`node`, `jsc`, `bun`, `qjs`, or `js`) is installed in this execution environment, so JavaScript parsing and runtime interaction checks could not be run here. Earlier Chrome results refer to the previous single-page design and do not verify the current layout.
+**Summary:** 34/34 structural checks pass; every executed browser check passes. Not yet done: the deployed-site checks (AC-13) and a manual test of iteration 3.2 with another person; both are listed under "Pending" below and are not claimed.
 
 ## Acceptance-criteria traceability
 
-| Requirement / story | Source checks | Current result |
-|---|---|---|
-| FR-01: correct Software Engineer profile | TC-01, TC-02, TC-16 | Pass by source inspection. |
-| FR-02: project evidence and metrics | TC-12, TC-13, TC-17, TC-31 | Pass by source inspection; project interactions need a browser run. |
-| FR-03: current and previous roles, including KTL | TC-16, TC-30 | CV and screenshot-backed entries are present with supplied dates and details. |
-| FR-04: education, coursework, and applied learning | TC-17, TC-18, TC-28 | Pass by source inspection. |
-| FR-05: complete English, Kazakh, and Russian states | TC-05, TC-06, TC-07, TC-33, TC-34 | Static copy and label coverage passes; runtime switching in the current revision is pending. |
-| FR-06: folder selection, deep links, browser history, contact, and project controls | TC-04, TC-10, TC-11, TC-12, TC-30, TC-31 | Markup, targets, and handlers are source-checked; browser interaction is pending. |
-| FR-07: cursor shield and decryption | TC-09, TC-13, TC-21, TC-22, TC-25 | Code paths and fallbacks are source-checked; current rendering is pending. |
-| FR-08: privacy/contact behavior | TC-10, TC-14 | Pass by source inspection. |
-| FR-09: personal-data minimization | TC-15, TC-16, TC-18 | Pass by source inspection. |
-| FR-10: assignment records and package | TC-20, TC-26, TC-27 | Source records and package contents are checked locally. Public launch and teacher review remain pending. |
-| NFR-01: responsive layout | TC-08, TC-24, TC-35 | Breakpoints and control sizes are source-checked; desktop/tablet/mobile rendering of this redesign is pending. |
-| NFR-02: keyboard/accessibility | TC-07, TC-09, TC-12, TC-23, TC-24, TC-30 | Landmarks, labels, focus styles, tap targets, and navigation state are source-checked; keyboard-only walkthrough is pending. |
-| NFR-03: reduced motion | TC-09, TC-21 | Reduced-motion rules are source-checked; runtime preference test is pending. |
-| NFR-04: maintainable static structure | TC-20 | Pass by source inspection. |
-| NFR-05: mobile performance/fallback | TC-13, TC-21, TC-22, TC-25 | Source paths are checked; GPU/mobile behavior is not profiled. |
-| NFR-06: privacy/no secrets | TC-14, TC-15, TC-19 | Pass by source inspection. |
-| NFR-07: UTF-8 and language metadata | TC-01, TC-05 | Pass by source inspection. |
-| NFR-08: public HTTPS hosting | — | Pending account, subdomain, upload, and deployed URL. |
+Every acceptance criterion from `docs/01-requirements-and-backlog.md` maps to at least one executed test. V-xx = `verify_site.py` test number; T3-xx = browser test listed below.
 
-## Executed structural checks
+| AC | Requirement(s) | Tests | Result |
+|---|---|---|---|
+| AC-01 First screen shows name, role, summary, links to every section | FR-01, FR-06, NFR-09 | V-01, V-04, V-17, T3-08, T3-09, T3-21 | Pass |
+| AC-02 Four projects with description, pipeline, CV numbers without hover | FR-02 | V-11, V-32, T3-06, T3-22 | Pass |
+| AC-03 Arqa CC current; exactly one role card by click or arrow key | FR-03 | V-10, T3-05, T3-27b, `browser_check` | Pass |
+| AC-04 Language switch updates content, title, description, labels, lang; persists | FR-05, NFR-07 | V-05, V-06, V-07, V-08, V-09, T3-03, T3-04, T3-15, T3-24, T3-34 | Pass |
+| AC-05 `?lang=` deep links | FR-05 | V-08, T3-03, `browser_check` | Pass |
+| AC-06 Semester tabs by click or arrows; Fall 2026 in progress | FR-04 | V-12, V-15, T3-27 | Pass |
+| AC-07 390px: no overflow; Menu opens and closes with Escape | NFR-01, FR-06 | V-24, T3-02, T3-09, T3-25, T3-28, T3-33 | Pass |
+| AC-08 Reduced motion: no packets or custom cursor, all content visible | NFR-03 | V-13, V-16, T3-29 | Pass |
+| AC-09 Copy email with localised feedback; safe external links; no form | FR-09, NFR-06 | V-18, V-19, T3-30 | Pass |
+| AC-10 X-ray labels components with real functions | FR-10 | V-28, T3-17 | Pass |
+| AC-11 Packaged footer shows the commit hash | FR-11 | V-30, T3-35 | Pass |
+| AC-12 Privacy note accurate; no phone, address, grades or documents | FR-09, NFR-06 | V-19, V-20 | Pass |
+| AC-13 Public HTTPS URL: all languages, sections and assets load | NFR-08 | — | **Pending deployment** |
+| AC-14 Readable when font CDNs fail or JavaScript is off | NFR-05, FR-10 | V-21, T3-31, T3-32 | Pass |
+| Compatibility across engines | NFR-10 | T3-33 (Chromium, Firefox, WebKit) | Pass |
+| Maintainability: separated content, style and behaviour | NFR-04 | V-21, V-25 | Pass |
 
-`python3 scripts/verify_site.py` ran 35 independent checks. **35 passed, 0 failed.** The suite covers:
+Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-26, T3-28); three-language switching (V-05…V-09, T3-03, T3-04, T3-34); responsive layouts (V-24, T3-02, T3-09, T3-33); links (V-03, V-18); forms (none exist by design, V-19 asserts that); accessibility (V-13…V-17, T3-26…T3-29); browser compatibility (T3-33); error handling (V-21, T3-31, T3-32); deployed-site checks (AC-13, pending).
 
-1. UTF-8 and document title.
-2. Correct Software Engineer role and no full-stack claim.
-3. Semantic header, navigation, main, and footer landmarks.
-4. Valid in-page navigation targets.
-5. English, Kazakh, and Russian controls and selected state.
-6. Translation coverage for visible copy, excluding proper names and technical names.
-7. Translations for accessible labels.
-8. Mobile, tablet, and desktop breakpoints.
-9. Keyboard focus and reduced-motion code paths.
-10. Email-copy path, fallback, and live status.
-11. Safe external profile links.
-12. Keyboard-accessible project disclosures and flow controls.
-13. WebGL cursor interaction and low-power context.
-14. Privacy statement, no form, and no analytics.
-15. No secrets or unsupported private profile data.
-16. Current role, CV experience, and both screenshot-backed KTL entries.
-17. Project outcomes and applied-learning section.
-18. School/university dates and achievement evidence.
-19. Non-blocking local-storage failure.
-20. Separate HTML, CSS, locale, and interaction sources with current cache versions.
-21. WebGL loop stops when idle or the hero view is hidden.
-22. Guarded observer APIs and resize fallback.
-23. Skip link targets the focusable main landmark.
-24. Mobile language, social, and footer tap-target minimums.
-25. CSS grid fallback without WebGL.
-26. Assignment PDFs, demo, PowerPoint, and static upload archive.
-27. Sixteen AI interaction records and decision log.
-28. Completed and current coursework are distinguished.
-29. Teaching, TikTok, interests, and future-focus details.
-30. Folder explorer links, six content views, deep items, breadcrumb, and browser-history handler.
-31. DapMeet data flow, architecture, and 2GIS stages.
-32. Breadth-first-search implementation and reduced-motion path.
-33. Medeo Pixel heading source and language transition.
-34. Kazakh and Russian translations for added folder and KTL copy.
-35. Locale-specific headline sizes for long Kazakh and Russian text.
+## Structural checks (V-01 … V-34)
 
-The source check caught two small issues during this redesign: missing locale copy for the new snapshot description and a skip-link assertion that still expected the old `<main>` markup. I added the translations and updated the assertion to recognize the explorer main element; the final run then passed all 35 checks.
+`python3 scripts/verify_site.py` → **34 passed, 0 failed** (4 Dec 2026).
 
-## Previous browser evidence and current limits
+| V | Check | V | Check |
+|---|---|---|---|
+| 01 | UTF-8, `lang`, title, description | 18 | External links use `noopener noreferrer` |
+| 02 | Semantic landmarks, one `h1` | 19 | No forms, trackers, secrets or phone number |
+| 03 | Every fragment link has a target | 20 | Privacy statement present |
+| 04 | All required TSIS sections exist | 21 | Modules fail independently; no-JS fallback |
+| 05 | Switcher offers KK / RU / EN | 22 | Canvas renders on demand |
+| 06 | Every text key has KK and RU | 23 | BFS is a real breadth-first search |
+| 07 | Runtime UI strings in all locales | 24 | Responsive breakpoints |
+| 08 | Language persists; storage failure tolerated; `?lang=` | 25 | Referenced assets exist |
+| 09 | Title and description localised | 26 | BFS click filter does not swallow `main` |
+| 10 | Experience matches CV dates | 27 | Rate limiter and chaos mode, strings in 3 languages |
+| 11 | Project metrics match CV | 28 | X-ray labels point at real functions |
+| 12 | Education and coursework | 29 | Spine; trace hidden on hero |
+| 13 | Skip link, focus, reduced motion | 30 | Build stamp placeholder; no card tilt |
+| 14 | Decorative layers hidden from assistive tech | 31 | Top-bar backdrop; chaos above the fold |
+| 15 | Keyboard-operable widgets | 32 | Touch hint; calmer project cards |
+| 16 | Touch targets; cursor only for fine pointers | 33 | Rail, headline scale, orange discipline |
+| 17 | Split hero name keeps its accessible label | 34 | "Request completed" uses real time |
 
-Earlier local Chrome checks on the previous layout confirmed Kazakh/Russian switching, DapMeet's architecture disclosure, BFS completion (56 cells visited; 13 steps), and 2GIS processing state. They are not evidence for the current folder explorer. The browser provider is unavailable in this session, so I could not inspect the redesigned desktop/mobile view, test folder switching or history behavior in a live browser, or confirm the current font rendering. JavaScript execution is also pending because this environment has no installed JavaScript runtime.
+## Iteration 3.2 compliance run (4 Dec 2026, `scripts/browser_extra_check.py` and runtime scan)
 
-The owner reports that a second-person usability test succeeded and Kazakh/Russian copy was judged good; identities, tasks, and detailed notes were not retained. The owner-only hosted preview still shows the previous release. Public InfinityFree hosting, keyboard-only checks, a reduced-motion runtime test, cross-browser review, and teacher checkpoint feedback remain open.
+| ID | Check | Method | Result |
+|---|---|---|---|
+| T3-26 | Skip link is the first tab stop and focuses `main` | Playwright keyboard | Pass |
+| T3-27 | Course tabs: ArrowLeft moves selection, focus and the SQL query | Playwright keyboard | Pass |
+| T3-27b | Timeline rows: ArrowDown selects the next role, one card visible | Playwright keyboard | Pass |
+| T3-28 | Mobile Menu opens; Escape closes it and returns focus (Russian) | Playwright, 390×844 touch | Pass |
+| T3-29 | Reduced motion: 0 packets, no custom cursor, 0 hidden reveals (Kazakh) | Playwright `reduced_motion=reduce` | Pass |
+| T3-30 | Copy email: clipboard holds the address; toast "Email скопирован" | Playwright with clipboard permission | Pass |
+| T3-31 | Google Fonts and Medeo CDN blocked: Kazakh page renders, no JS errors | Playwright request blocking | Pass |
+| T3-32 | JavaScript disabled: all 9 sections present and visible | Playwright `java_script_enabled=False` | Pass |
+| T3-33 | Chromium, Firefox and WebKit: load, switch to Kazakh, no overflow or errors at 1280 and 390 | Playwright, 3 engines | Pass |
+| T3-34 | Runtime scan: no human-language string left untranslated in KK/RU (labels, metadata, `aria-label`) | Playwright DOM diff EN vs KK vs RU | Fail (10 strings: brand label, `og:` metadata, "now", header values, pipeline words, "Almaty", TRACE, ops) → translated → Pass. Remaining identical strings are code (routes, `x-` headers, SQL, tech names) or official course titles. |
+| T3-35 | `package_site.py` writes the git commit into the footer of the zip (`-dirty` while uncommitted) | Run the script; read `index.html` from the zip | Pass (`ca12b2e-dirty` before commit; clean hash after commit) |
 
-## Pending verification
+## Security and dependability review
 
-- Open the current source in a supported browser and review desktop, tablet, 390px, and 320px layouts.
-- Select every folder and nested role/project link; confirm the breadcrumb, URL, browser back/forward, and scroll position update correctly.
-- Test mobile folder drawer, Escape behavior, keyboard focus order, skip-link focus, and reduced-motion preference.
-- Run browser-console/runtime checks for JavaScript errors, language switching, project controls, clipboard feedback, and WebGL fallback.
-- Review Kazakh and Russian typography in the current explorer layout.
-- Refresh the owner-only preview only through its approved source workflow; the preview remains on an older release.
-- Upload the archive to the required InfinityFree free subdomain and verify its public HTTPS URL.
-- Record teacher checkpoint feedback and the second-person user-test details if they are needed for assessment.
+| Area | Finding |
+|---|---|
+| HTTPS | Required on InfinityFree; pending deployment (AC-13). The site loads its fonts only over `https://`. |
+| Input validation | The site accepts no user input: no forms, no query parameters except `?lang=`, which is checked against an allow-list (`SITE.languages.includes`). |
+| Secret handling | No keys, tokens or passwords in the source (V-19); the demo file contains none. |
+| Authentication | None, by design; no private content exists. |
+| Injection | Dynamic text is set with `textContent`, never `innerHTML` (V-19 asserts `innerhtml` is absent). |
+| Graceful failure | Each module runs inside `safe()`; blocked CDNs (T3-31), disabled JavaScript (T3-32) and blocked localStorage (V-08) still leave a usable page. |
+| Third parties | Google Fonts and the Medeo CDN only; no analytics or cookies; external links use `noopener noreferrer`. |
+| Backup of source | Git history on GitHub (`SsToRR/portfolio`) plus the release zip in `submission/`. |
 
+## Pending
+
+- **AC-13 deployed-site checks:** after upload to InfinityFree, open the HTTPS URL on desktop and phone, check each language, section and asset, and take screenshots.
+- **Manual test with another person** on iteration 3.2: record the tester's role (not name), the tasks, what was confusing and what was fixed.
+- Teacher checkpoint feedback: not supplied.
+
+## History: iteration 2 (folder explorer)
+
+On 3 December 2026 a 35-check structural suite passed against the folder-explorer design, but browser checks of that version could not run (no browser in that environment). Miras reported a successful second-person usability test and good KK/RU feedback; tester identities and notes were not kept. These results do not cover the current design. The full iteration 2 record is in git (`5cb5ca8:docs/05-testing.md`).
 
 ## Iteration 3 results (4 Dec 2026, run by Claude Code on the local build)
 
 | ID | Check | Method | Result |
 |---|---|---|---|
-| T3-01 | 25 structural checks (semantics, fragment links, KK/RU key coverage, CV facts, safe external links, no forms/trackers/secrets, reduced motion, breakpoints) | `python3 scripts/verify_site.py` | Pass (25/25) |
+| T3-01 | 25 structural checks (at that time) (semantics, fragment links, KK/RU key coverage, CV facts, safe external links, no forms/trackers/secrets, reduced motion, breakpoints) | `python3 scripts/verify_site.py` | Pass (25/25) |
 | T3-02 | No JS errors, no horizontal overflow at 1440×900 and 390×844 | `scripts/browser_check.py` (Playwright + Chrome) | Pass |
 | T3-03 | `?lang=kk` sets `<html lang="kk">`, Kazakh title/description, Kazakh course table headers | Headless Chrome DOM dump | Pass |
 | T3-04 | Language button switches to Kazakh and persists in localStorage | Playwright click | Pass |
@@ -107,4 +113,30 @@ The owner reports that a second-person usability test succeeded and Kazakh/Russi
 | T3-09 | Graph at 390px becomes a 2-column tree with no overflow (Kazakh) | Playwright screenshot | Pass |
 | T3-10 | Edge labels clipped into boxes on short edges | Screenshot review | Fail → replaced with numbered badges → Pass |
 
-Not yet done: manual test with another person, real phone test, deployed-site checks on InfinityFree over HTTPS.
+
+## Iteration 3.1 results (4 Dec 2026, run by Claude Code on the local build)
+
+| ID | Check | Method | Result |
+|---|---|---|---|
+| T3-11 | 30 structural checks (adds BFS click filter, chaos/rate-limit/x-ray strings in 3 languages, x-ray labels point at real functions, spine, build stamp, no tilt) | `python3 scripts/verify_site.py` | Pass (30/30) |
+| T3-12 | Background click runs BFS inside `main` | Playwright click + DOM probe | Fail (filter matched `main[tabindex]`, bug present since iteration 3) → fixed → Pass |
+| T3-13 | 8 rapid background clicks show `429 Too Many Requests · retry in 5s` | Playwright | Pass |
+| T3-14 | "Inject a failure" marks a node 503, incident line goes detecting → rerouting → recovered with a measured MTTR (2.8–3.7 s seen) | Playwright + screenshots | Fail (downed node invisible) → fixed → Pass |
+| T3-15 | Kazakh incident text appears in Kazakh | Playwright `?lang=kk` | Pass |
+| T3-16 | Trace panel hidden while the hero is on screen, shown after scrolling; spine nodes light as sections pass | Playwright class checks + screenshot | Pass |
+| T3-17 | X-ray via key X labels components; no overflow at 390px with x-ray on | Playwright + screenshots | Fail (labels overlapped topbar / off-screen) → fixed → Pass |
+| T3-18 | No JS errors or console warnings; no horizontal overflow; 3 languages × desktop/mobile | `scripts/browser_check.py` + feature script | Pass |
+
+
+## Iteration 3.2 results: design audit (4 Dec 2026, Claude Code, local build)
+
+| ID | Check | Method | Result |
+|---|---|---|---|
+| T3-19 | 34 structural checks (adds tests 31–34 for the audit items) | `python3 scripts/verify_site.py` | Pass (34/34) |
+| T3-20 | Top bar gets a solid surface on scroll; nothing shows through the controls | Screenshots at 1440 and 390 | Pass |
+| T3-21 | "Inject a failure" visible without scrolling at 1440×900 and 1280×720 | Screenshots | Fail at 1280×720 with a shrunken graph → moved to the top row → Pass |
+| T3-22 | Project pipelines never wrap; metrics visible without hover | Screenshots desktop + mobile | Pass |
+| T3-23 | Trace rail collapsed by default, expands on hover (Kazakh) | Playwright hover + screenshots | Pass |
+| T3-24 | "Request completed in N s" appears at contact and follows language switches (EN/KK/RU) | Playwright | Pass |
+| T3-25 | 3 languages × desktop/mobile: no JS errors, no overflow | `scripts/browser_check.py` | Pass |
+

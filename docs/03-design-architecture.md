@@ -1,81 +1,95 @@
 # Design and architecture
 
-## Information architecture
+Current design: iteration 3.2 ("Trace"), 4 December 2026. The iteration 2 folder-explorer design is preserved in git (`5cb5ca8:docs/03-design-architecture.md`).
+
+**Concept.** The site is Miras's system architecture, and reading it follows one request through that system. The first screen is a service diagram: Miras is the central service and the eight sections are connected services. Below it, a "spine" carries the request down the page, and the contact section returns the final `200 OK`.
+
+## Sitemap
+
+One page with hash routes, so every section is deep-linkable and the language switcher in the fixed top bar is reachable from every screen.
 
 ```mermaid
 flowchart TD
-  Root[Ibrayev Miras / Software Engineer] --> Overview[Overview]
-  Root --> AboutMe[About me]
-  Root --> Projects[Projects]
-  Projects --> DapMeet[DapMeet]
-  Projects --> Reviews[2GIS reviews]
-  Projects --> Arqa[Mobile backend]
-  Root --> Career[Career]
-  Career --> Current[Arqa CC]
-  Career --> Previous[Robolabs / AMORIX / internships]
-  Career --> KTL[School safety AI / KTL]
-  Career --> Coach[Olympiad coaching / KTL]
-  Root --> Education[Education]
-  Education --> School[Bilim Innovation School]
-  Education --> University[KBTU and coursework]
-  Education --> LearningLab[Learning lab / BFS]
-  Root --> Skills[Skills]
-  Root --> Interests[Interests and community]
-  Root --> Contact[Contact]
-  Sidebar[Folder tree] -->|selects one folder| View[Active content pane]
-  View --> Learning[Learning cards and BFS playground]
-  View --> About[Education, skills, awards, and interests]
+  Home["/ (hero: service graph)"] --> About["/about: how I work + tech stack"]
+  Home --> Work["/work: 4 projects as endpoints"]
+  Home --> Exp["/experience: 7 roles on a timeline"]
+  Home --> Edu["/education: KBTU, school, SQL coursework console"]
+  Home --> Ach["/achievements: ICPC, Codeforces, exhibition, olympiad"]
+  Home --> Beyond["/beyond: teaching, TikTok, hobbies, languages"]
+  Home --> Next["/next: future plans as queued jobs"]
+  Home --> Contact["200 OK: contact + privacy.txt"]
+  Exp -. "project details" .-> Work
+  Chrome["Top bar on every screen: brand · status · x-ray · ҚАЗ / РУС / ENG · Menu (mobile)"] -.-> Home
+  Rail["Trace rail (desktop) / Menu sheet (mobile): jump to any section"] -.-> Home
 ```
-
-The left folder tree selects one view on the right. Nested links open a specific project, job, education block, skill group, or interest section. The breadcrumb shows the selected folder; URL fragments allow direct links and browser back/forward navigation. With JavaScript unavailable, sidebar links work as normal in-page anchors and the document shows every section in order. Contact actions open a `mailto:` link, copy the email, or visit public profiles.
 
 ## Low-fidelity wireframes
 
-### Desktop
+### Desktop (≥1181px)
 
 ```text
-┌────────────────────────────────────────────────────────────────────────┐
-│ MI. / Ibrayev Miras                                      EN ҚАЗ RU      │
-├───────────────────┬────────────────────────────────────────────────────┤
-│ Ibrayev Miras     │ Ibrayev Miras / Overview                            │
-│ Software Engineer│                                                    │
-│                   │ Software Engineer                                   │
-│ Overview          │ Cursor-reactive grid + decrypting title             │
-│ About me          │ Profile, skills, and interests                        │
-│ Projects          │ Production engineering summary                       │
-│   DapMeet         │ [Selected work] [Contact]                            │
-│   2GIS reviews    │                                                    │
-│   Mobile backend  │ Profile snapshot / current Arqa CC role              │
-│ Career            │                                                    │
-│   Arqa CC         │                                                    │
-│   Robolabs        │ Only the selected folder's content appears here     │
-│   KTL / coaching  │                                                    │
-│ Education         │                                                    │
-│   Coursework      │                                                    │
-│   Learning lab    │                                                    │
-│ Skills            │                                                    │
-│ Interests         │                                                    │
-│ Contact           │                                                    │
-└───────────────────┴────────────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ ■ miras.ibrayev                 ● status   [X x-ray]   [ҚАЗ | РУС | ENG]       │  fixed top bar
+├──────────────────────────────────────────────────────────────────────────────┤
+│ GET /miras HTTP/2 → 200 · Almaty · UTC+5      (incident line)  [↯ inject failure]│
+│   ┌/about┐            ┌/work┐             ┌/experience┐                      │
+│        ╲   ①            │②             ③  ╱                                  │
+│ ┌/education┐④── ┌─────────────────────┐ ──⑤┌/achievements┐                   │
+│               │ M miras-ibrayev ● online │                                    │
+│               │ MIRAS IBRAYEV            │   hero = service graph             │
+│               │ [Full-stack engineer]    │   (nodes draggable, packets move)  │
+│               │ summary…                 │                                    │
+│        ╱   ⑥  └─────────────────────┘ ⑧ ╲                                    │
+│ ┌/beyond┐            ┌▤ /next┐            ┌200 OK contact┐                   │
+│ ↳ hint: drag · click to open · click grid for BFS                             │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ │                                                                     ┌──┐    │
+│ ■── (/about)  Section headline                                      │▬▬│ rail│
+│ │   content (text + list, stack table)                              │▬▬│    │
+│ ◆ packet rides the spine                                            │▬ │    │
+│ ■── (/work)   Systems running in production.                        │  │    │
+│ │   [card][card]  route · title · 1–2 lines · pipeline · x-headers   └──┘    │
+│ │   [card][card]                                                             │
+│ ■── (/experience) timeline: label │ bars on a year axis → one detail card    │
+│ ■── (/education) 2 school cards + SQL console with semester tabs            │
+│ ■── (/achievements) 4 pixel-numeral tiles                                   │
+│ ■── (/beyond) 4 even rows   ■── (/next) 3 queued jobs                       │
+│ ■── (200 OK) headline + response block (x-email copy, GitHub, LinkedIn)     │
+│        "· request completed in N s"   + privacy.txt                         │
+├──────────────────────────────────────────────────────────────────────────────┤
+│ served in N ms · build <hash> · © 2026 · built with Claude Code             │
+└──────────────────────────────────────────────────────────────────────────────┘
 ```
 
-### Mobile
+### Mobile (≤640px)
 
 ```text
 ┌──────────────────────────────┐
-│ MI.   Ibrayev Miras   EN ҚАЗ RU│
+│ ■ [x-ray] [ҚАЗ|РУС|ENG] [Menu]│  fixed; Menu opens the trace sheet
 ├──────────────────────────────┤
-│ Ibrayev Miras / Overview     │
-│ Software Engineer            │
-│ short role summary            │
-│ [Selected work]               │
-│ profile snapshot              │
-│ [Browse folders ▾]            │
-│                               │
-│ The folder drawer opens as a  │
-│ two-column list. Selecting a  │
-│ folder closes it and opens    │
-│ that content below.           │
+│ GET /miras … → 200            │
+│ [↯ inject a failure]          │
+│ ┌──────────────────────────┐ │
+│ │ M miras-ibrayev ● online │ │
+│ │ MIRAS                    │ │
+│ │ IBRAYEV                  │ │
+│ │ [Full-stack engineer]    │ │
+│ │ summary…                 │ │
+│ └────────────┬─────────────┘ │
+│   ①──────────┼──────────②    │  tree routing down the
+│ [/about]     │     [/work]   │  centre gutter
+│   ③──────────┼──────────④    │
+│ [/experience]│ [/education]  │
+│   …          │     …         │
+│ ↳ tap a service · tap grid    │
+├──────────────────────────────┤
+│▌■ (/about) headline           │  spine on the left edge
+│▌  text, stack rows stacked    │
+│▌■ (/work) cards one per row,  │
+│▌  pipeline scrolls sideways   │
+│▌■ timeline: label above bar   │
+│▌  …                           │
+│▌■ 200 OK · response block     │
 └──────────────────────────────┘
 ```
 
@@ -83,62 +97,85 @@ The left folder tree selects one view on the right. Nested links open a specific
 
 ```mermaid
 sequenceDiagram
-  actor Visitor
-  participant Button as Language button
-  participant I18N as translations.js
+  actor V as Visitor
+  participant B as Language button (top bar)
+  participant A as app.js applyLanguage()
+  participant D as i18n.js (SITE.dict / SITE.ui)
   participant DOM as Document
-  participant Storage as localStorage
-  Visitor->>Button: Activate kk or ru
-  Button->>I18N: applyLanguage(locale)
-  I18N->>DOM: replace text, labels, title, metadata
-  I18N->>DOM: set html lang and pressed state
-  I18N->>Storage: save locale (best effort)
-  I18N-->>DOM: dispatch languagechange event
-  DOM-->>Visitor: updated readable page
+  participant LS as localStorage
+  V->>B: click / Enter on ҚАЗ, РУС or ENG
+  B->>A: applyLanguage(lang, animate)
+  A->>D: look up every data-i18n key (English captured from HTML at load)
+  A->>DOM: set html lang, title, meta and og: description, aria-labels
+  A->>DOM: replace text (short strings scramble, long ones swap)
+  A->>DOM: re-render course table, incident and "request completed" lines
+  A->>LS: save "miras-trace-lang" (failure ignored)
+  DOM-->>V: same page and position, new language
 ```
 
-## Component / file diagram
+## Component diagram
 
 ```mermaid
 flowchart LR
-  HTML[dist/index.html<br/>content and folder links]
-  CSS[dist/styles.css<br/>layout, focus, responsive, reduced motion]
-  I18N[dist/translations.js<br/>locales, labels, metadata, local preference]
-  APP[dist/app.js<br/>folder navigation, project flows, BFS, copy, WebGL]
-  Browser[Browser DOM / WebGL / Clipboard]
-  Store[localStorage<br/>language only]
-  External[Google Fonts / Medeo CDN / mail app / GitHub / LinkedIn]
+  subgraph Content
+    HTML["index.html<br/>semantic structure + English copy<br/>data-i18n keys, data-src tags"]
+    I18N["i18n.js<br/>KK/RU dictionaries, runtime UI strings,<br/>coursework data"]
+  end
+  subgraph Presentation
+    CSS["styles.css<br/>tokens, layout, rail, spine,<br/>responsive, reduced motion"]
+  end
+  subgraph Behaviour["app.js: independent modules, each in safe()"]
+    L[initLanguage] --- N[initNameWeight]
+    F["initField<br/>BFS + 429 limiter"] --- G[initGraph] --- C[initChaos]
+    K[initCards] --- T[initTimeline] --- R[renderCourses]
+    TR[initTrace] --- SP["initSpine<br/>request completed"] --- X[initXray]
+    CP[initCopy] --- SV[initServed]
+  end
+  PKG["scripts/package_site.py<br/>zip + build stamp"]
+  Store[("localStorage<br/>language only")]
+  Ext["Google Fonts · Medeo CDN<br/>mailto · GitHub · LinkedIn"]
   HTML --> CSS
-  HTML --> I18N
-  HTML --> APP
-  I18N <--> Browser
-  APP <--> Browser
-  I18N <--> Store
-  CSS --> External
-  HTML --> External
+  HTML --> I18N --> L
+  HTML --> Behaviour
+  L --> Store
+  HTML --> Ext
+  PKG --> HTML
 ```
 
-## Architecture and content storage
+## Architecture, navigation and storage
 
-This is a static, dependency-free site. HTML contains semantic content and anchor targets. CSS owns the two-pane layout, responsive folder drawer, focus states, view transitions, and reduced-motion behavior. `translations.js` owns locale strings, metadata, accessible labels, and best-effort local language persistence. `app.js` handles folder selection, URL fragments, project controls, copy feedback, and the cursor shield. There is no server API or database. The only persisted value is the language code in browser local storage.
+- **Architecture.** A static, dependency-free site: there is no server, API or database. `index.html` holds the structure and the English copy, so the page is complete without JavaScript (the `.no-js` class shows every section). `i18n.js` holds the Kazakh and Russian text and the coursework. `styles.css` holds presentation. `app.js` holds 14 independent modules, each wrapped in `safe()` so that one failure cannot break the rest.
+- **Navigation.** On the first screen, the graph nodes are ordinary links to `#sections`. While reading, the trace rail (desktop) or Menu sheet (under 1180px) offers every section, and the spine shows progress. A skip link jumps to the content. Hash routes make sections deep-linkable.
+- **Language switching.** See the sequence above. Priority: `?lang=` → saved choice → browser language → English.
+- **Storage.** Only the language code, in `localStorage` under `miras-trace-lang`. No cookies.
+- **Build.** `scripts/package_site.py` zips the five files for InfinityFree and writes the commit hash into the footer.
 
 ## Design decisions and trade-offs
 
-1. **Use a folder tree as the main navigation.** Recruiters and assessors can scan a familiar hierarchy, then open one focused content pane. Deep links point directly to a project or role. The sidebar stays available while desktop content scrolls; on phones the folder list becomes a compact two-column drawer.
-2. **Keep the existing technical identity calm.** Warm black, warm white, a restrained lime accent, subtle borders, and rounded panels support the explorer metaphor without imitating a complete operating system. The cursor-reactive grid and decryption remain the main visual moment.
-3. **Use pixel type as a small accent.** Medeo Pixel gives the hero role title its square-pixel character. IBM Plex Mono handles section headings, paragraphs, project titles, controls, and labels for legibility. Medeo’s documentation lists Kazakh and Russian alphabet coverage; the font is distributed under SIL Open Font License 1.1.
-4. **Keep content evidence-led.** Projects retain their concrete workflow diagrams and outcome figures. The career view includes the CV roles plus the two KTL roles shown in the supplied screenshot. Education, skills, coursework, achievements, and interests stay grouped in their own views or subfolders.
-5. **Respect motion and fallback behavior.** Folder transitions are brief and disappear under `prefers-reduced-motion`. With JavaScript unavailable, all content remains in document order and the folder links act as regular anchors. The WebGL shader stays decorative and falls back to the CSS grid.
-6. **Keep the site static.** There is no account, analytics, contact form, or backend. HTML, CSS, translations, and interaction logic remain separate so the site can be packaged for a static host.
+1. **The site as a system diagram, not a classic navbar.** It is original and true to a backend engineer. Trade-off: it is less familiar, so every node and span also carries a plain translated label, and on phones the graph becomes a tree.
+2. **A 2D canvas instead of WebGL** (iteration 2 used a WebGL shader). It is simpler, draws only while something moves, and cannot fail on GPUs without WebGL. Trade-off: no 3D depth.
+3. **A real breadth-first search, not a fake ripple.** Clicking the background runs BFS over the dot grid (an ICPC nod), rate-limited to 6 searches per 3 seconds. Trade-off: slightly more code.
+4. **Course titles stay in official English.** Trade-off: some English on KK/RU pages, so a translated note explains it and every surrounding label is translated.
+5. **Pixel type only where it is large.** Medeo Pixel reads as pixels only from about 40px, so it is used for the benchmark numerals and the name's hover. Trade-off: a third font request, with a fallback.
+6. **A visible chaos button instead of a hidden gesture.** It is discoverable and works with touch and keyboard. Trade-off: less of an easter egg.
+7. **A slim rail instead of a side panel (iteration 3.2 audit).** The content gets about 200px back. Trade-off: labels appear only on hover or focus, and the Menu sheet stays the explicit option on smaller screens.
+8. **Orange means "live".** Only the moving request, the current state and hover are orange. Trade-off: fewer colour accents on static labels.
 
+## Reuse and licences
 
-## Iteration 3 — "Trace" redesign (4 Dec 2026)
+No code library is reused; all layout, effects and the favicon are original code. Reused assets are fonts only: Inter Tight and JetBrains Mono (Google Fonts, SIL OFL 1.1) and Medeo Pixel (Medeo CDN, SIL OFL 1.1). The asset inventory with sources is in `docs/02-content-privacy.md`; the project licence is in `LICENSE.md`.
+
+**Originality note.** damir.top was studied only as an example of a site with one strong idea. Its terminal framing, shell-command contact links, `// 01` headers, bracketed nav and uptime counter were deliberately not used.
+
+## Iteration notes
+
+### Iteration 3 — "Trace" redesign (4 Dec 2026)
 
 **Concept.** The visitor's scroll is a request travelling through Miras's system. Navigation is a distributed-trace waterfall: each section is a span whose bar is proportional to its real height on the page and fills as you read. The contact section is the final `200 OK` response.
 
 **Sitemap (single page, hash routes).** `/` hero → `/about` → `/work` (4 endpoint cards) → `/experience` (timeline waterfall) → `/education` (schools + SQL-console coursework) → `/achievements` → `/beyond` (teaching, creator, hobbies, languages) → `/next` (future plans) → `200 OK` contact + privacy.
 
-**Files.** `index.html` (semantic structure + English copy), `styles.css` (tokens, layout, responsive, reduced motion), `i18n.js` (Kazakh and Russian dictionaries, runtime UI strings, coursework data), `app.js` (independent modules wrapped in `safe()`: language, name weight, field/BFS, cursor, magnetic, tilt, timeline, reveal, trace nav, copy, served-time).
+**Files.** `index.html` (semantic structure + English copy), `styles.css` (tokens, layout, responsive, reduced motion), `i18n.js` (Kazakh and Russian dictionaries, runtime UI strings, coursework data), `app.js` (independent modules wrapped in `safe()`: language, name weight, field/BFS + rate limiter, graph, chaos, cards, cursor, timeline, reveal, trace nav, spine, x-ray, copy, served-time).
 
 ```mermaid
 flowchart LR
@@ -153,15 +190,8 @@ flowchart LR
 
 **Language switching.** English is captured from the HTML at load, so the page is complete without JavaScript. `applyLanguage` sets `<html lang>`, the title, the meta description and every `data-i18n` node; short strings use a scramble "re-transcription" animation, long paragraphs swap instantly. Priority: `?lang=` URL parameter → saved choice → browser language → English.
 
-**Design decisions and trade-offs.**
+**Iteration 3.1 layout.** On desktop the trace panel slides away while the hero graph is visible, so the graph uses the full width. Below the hero, a "spine" continues the graph's edge down the page: every section header is a node on it, the line fills as you read and a packet rides its tip. The architecture X-ray (key X or the top-bar button) outlines 16 components and labels each with the `app.js` function or file that implements it; test 28 fails if a label names a function that does not exist. The footer build stamp is written by `scripts/package_site.py` from `git rev-parse --short HEAD` (with `-dirty` for uncommitted changes), so the deployed page states which commit it came from.
 
-1. *Trace waterfall instead of a classic navbar.* Unique and on-theme for a backend engineer; trade-off: less familiar, so every span also shows a plain translated label, and on screens under 1180px it collapses into a normal "Menu" sheet.
-2. *2D canvas instead of WebGL.* The previous iteration used a WebGL shader. A 2D dot grid is simpler to reason about, renders only while the pointer moves or a BFS wave is running, and cannot fail on GPUs without WebGL; trade-off: no 3D depth.
-3. *Real BFS, not a fake ripple.* Clicking the background runs breadth-first search over the dot grid with random walls (an ICPC nod); trade-off: slightly more code, kept under 30 lines.
-4. *Course titles stay in official English.* Avoids inventing unofficial translations; surrounding labels are translated and a note explains it.
-5. *Typography.* Inter Tight (variable weight, enables the cursor-proximity weight effect) + JetBrains Mono, both SIL OFL via Google Fonts, both with Cyrillic-ext coverage for Kazakh letters.
-
-**Originality note.** damir.top was studied only as an example of a site with a single strong idea. Its terminal framing, shell-command contact links, `// 01` headers, bracketed nav and uptime counter were deliberately not used.
 
 
 ### Iteration 3b — Service-graph home (4 Dec 2026)
@@ -185,3 +215,7 @@ sequenceDiagram
   G->>S: follow #fragment link
   S-->>V: section scrolls into view, trace span becomes current
 ```
+
+### Iteration 3.2 — design audit
+
+Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.

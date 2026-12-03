@@ -12,7 +12,7 @@ Written 4 Dec 2026 at the end of a Claude Code session (Opus 5.5) so a new sessi
 - **Git repo: `/Users/miras/Projects/portfolio website/.sites-checkout/`** (remote `https://github.com/SsToRR/portfolio.git`, branch `main`). The outer folder also has a stale `dist/` copy from an older tool; ignore it.
 - The site is in `.sites-checkout/dist/`: `index.html`, `styles.css`, `i18n.js`, `app.js`, `favicon.svg`.
 - Docs: `.sites-checkout/docs/` (01 requirements+backlog, 02 content/privacy, 03 design+UML, 04 AI evidence, 05 testing, 06 reflection).
-- Submission: `.sites-checkout/submission/` (`01_Report.md/.pdf`, `02_Source.txt`, `03_AI_Evidence.pdf`, `04_Demo.txt`, `05_Presentation.pptx`, `portfolio-static-upload.zip`).
+- Submission: `.sites-checkout/submission/` (`01_Report.md/.pdf`, `02_Source.txt`, `03_AI_Evidence.pdf`, `04_Demo.txt`, `05_presentation.pptx`, `portfolio-static-upload.zip`).
 - Source documents:
   - CV: `~/Downloads/Ibrayev Miras Full-stack.pdf` (Russian)
   - Assignment: `~/Downloads/Telegram Desktop/Lesson 14 - Software Engineering - TSIS 01.pdf`
@@ -171,7 +171,18 @@ From the CV plus details Miras supplied earlier (see `docs/02-content-privacy.md
    - Niche touch: on hover the name briefly renders "low-res" in pixels, then snaps back to sharp.
    - Medeo Pixel (CDN `https://cdn.prtner.ai/1.1.0/medeo.css`, OFL, supports Kazakh) was the font used before. Record any font in `docs/02-content-privacy.md`.
 
-## 7. Proposed next work (awaiting Miras's choice; he was asked "all four or some?")
+## 7. Iteration 3.1 — BUILT (4 Dec 2026, later session), not yet committed
+
+All four items below were built and tested (30/30 structural, browser_check pass, T3-11…T3-18, AI-20 written, report and PDFs regenerated). Deviations from the plan:
+- Chaos is a visible "inject a failure" button, not double-click (nodes are links, so a double-click navigates first).
+- Pixel font: only the achievement numerals plus the name's low-res hover. Medeo Pixel reads as pixels only from about 40px, so small labels stay JetBrains Mono. Loaded from `cdn.prtner.ai/1.1.0/pixel.css`; the privacy text (3 languages) now mentions the Medeo CDN.
+- Fixed a pre-existing bug: BFS never ran because the click filter `[tabindex]` matched `<main tabindex=-1>`.
+- Mobile hero gap fixed (≤900px: no min-height).
+Next steps: Miras reviews it, then commit, then re-run `scripts/package_site.py` so the build stamp is a clean hash, then commit the zip.
+
+**Iteration 3.2 (same day):** a first-visitor design audit with 11 items, all ✅, tracked with a decision under each in `docs/07-design-audit.md`. 34/34 tests pass; AI-21 and T3-19…T3-25 are recorded. Still uncommitted.
+
+### Original plan (for reference)
 
 Priority order:
 1. **Layout coherence.**
@@ -195,8 +206,9 @@ Other ideas offered:
 3. **InfinityFree:**
    - Miras creates the account and free subdomain, then uploads the contents of `submission/portfolio-static-upload.zip` to `htdocs` and uses the HTTPS address.
    - Then: test every language, route and asset live; take screenshots; tag the release (`git tag v1.0`); write the URL, final commit and date into `submission/04_Demo.txt`; re-render the PDFs; push.
-4. `05_Presentation.pptx` has not been visually checked (no PowerPoint or LibreOffice here). Miras should open it once.
-5. After any new feature, update `docs/04-ai-evidence.md` (next entry is **AI-20**), `docs/05-testing.md` (next row **T3-11**), `docs/03-design-architecture.md` and `submission/01_Report.md`, then regenerate the outputs.
+4. Name the iteration 1–2 AI tool in `submission/01_Report.md` ("Vibe-coding platform" line); full AI transcripts could not be exported automatically (permission check), so attach a conversation export if the assessor requires one.
+5. `05_presentation.pptx` has not been visually checked (no PowerPoint or LibreOffice here). Miras should open it once.
+6. After any new feature, update `docs/04-ai-evidence.md` (next entry is **AI-23**), `docs/05-testing.md` (next row **T3-36**), the traceability table in `docs/05`, `docs/03-design-architecture.md` and `submission/01_Report.md`, then regenerate the outputs.
 
 ---
 
@@ -205,12 +217,12 @@ Other ideas offered:
 ```sh
 cd "/Users/miras/Projects/portfolio website/.sites-checkout"
 python3 -m http.server 8765 --directory dist        # preview: http://localhost:8765  (?lang=kk / ?lang=ru)
-python3 scripts/verify_site.py                       # 25 structural checks (must stay green; update when markup changes)
+python3 scripts/verify_site.py                       # 34 structural checks (must stay green; update when markup changes)
 python3 scripts/browser_check.py http://localhost:8765/   # Playwright: 3 langs × desktop/mobile, JS errors, overflow, timeline
 python3 scripts/package_site.py                      # rebuilds submission/portfolio-static-upload.zip (index.html, styles.css, app.js, i18n.js, favicon.svg)
-python3 scripts/create_presentation.py               # rebuilds 05_Presentation.pptx (slide text lives in the `slides` list)
-swift scripts/render_markdown_pdf.swift submission/01_Report.md submission/01_Report.pdf
-swift scripts/render_markdown_pdf.swift docs/04-ai-evidence.md submission/03_AI_Evidence.pdf
+python3 scripts/create_presentation.py               # rebuilds 05_presentation.pptx (slide text lives in the `slides` list)
+python3 scripts/browser_extra_check.py               # Playwright: keyboard, reduced motion, copy, blocked CDNs, no-JS, Chromium/Firefox/WebKit (needs `playwright install firefox webkit`)
+python3 scripts/build_pdfs.py                        # 01_Report.pdf (report + appendices A–E from docs) and 03_AI_Evidence.pdf
 ```
 
 ### Environment gotchas

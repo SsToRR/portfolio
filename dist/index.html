@@ -7,26 +7,28 @@
   <title data-i18n="meta.title">Miras Ibrayev — Full-Stack Software Engineer</title>
   <meta name="description" data-i18n-attr="content:meta.description" content="Miras Ibrayev — full-stack software engineer from Almaty. Backends, data and AI systems in production. KBTU Information Systems student, ICPC quarterfinalist." />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Miras Ibrayev — Full-Stack Software Engineer" />
-  <meta property="og:description" content="Backends, data and AI systems in production. Almaty, Kazakhstan." />
+  <meta property="og:title" data-i18n-attr="content:meta.title" content="Miras Ibrayev — Full-Stack Software Engineer" />
+  <meta property="og:description" data-i18n-attr="content:meta.ogdesc" content="Backends, data and AI systems in production. Almaty, Kazakhstan." />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.prtner.ai" crossorigin />
+  <link rel="stylesheet" href="https://cdn.prtner.ai/1.1.0/pixel.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&family=JetBrains+Mono:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=20" />
-  <script src="i18n.js?v=20" defer></script>
-  <script src="app.js?v=20" defer></script>
+  <link rel="stylesheet" href="styles.css?v=21" />
+  <script src="i18n.js?v=21" defer></script>
+  <script src="app.js?v=21" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
 
   <!-- Decorative layers -->
-  <canvas class="field" id="field" aria-hidden="true"></canvas>
+  <canvas class="field" id="field" aria-hidden="true" data-src="app.js › initField · BFS + rate limiter"></canvas>
   <div class="grain" aria-hidden="true"></div>
   <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><span class="cursor-label"></span></span></div>
 
-  <header class="topbar">
-    <a class="brand" href="#top" data-cursor="home" aria-label="Miras Ibrayev — home">
+  <header class="topbar" data-src="index.html › header.topbar">
+    <a class="brand" href="#top" data-cursor="home" aria-label="Miras Ibrayev — home" data-i18n-attr="aria-label:ui.home">
       <span class="brand-packet" aria-hidden="true"></span>
       <span class="brand-text">miras<span class="dim">.</span>ibrayev</span>
     </a>
@@ -36,7 +38,9 @@
       <span data-i18n="ui.status">Building at Arqa CC</span>
     </p>
 
-    <div class="lang" role="group" aria-label="Language" data-i18n-attr="aria-label:ui.language">
+    <button class="xray-btn" type="button" aria-pressed="false" aria-keyshortcuts="x" data-xray-toggle title="X"><span class="xray-key" aria-hidden="true">X</span><span data-i18n="xray.btn">x-ray</span></button>
+
+    <div class="lang" data-src="app.js › initLanguage · i18n.js" role="group" aria-label="Language" data-i18n-attr="aria-label:ui.language">
       <button type="button" data-lang="kk" aria-pressed="false" lang="kk">ҚАЗ</button>
       <button type="button" data-lang="ru" aria-pressed="false" lang="ru">РУС</button>
       <button type="button" data-lang="en" aria-pressed="true" lang="en">ENG</button>
@@ -46,8 +50,8 @@
   </header>
 
   <!-- Navigation: the trace waterfall -->
-  <nav class="trace" id="trace" aria-label="Sections" data-i18n-attr="aria-label:ui.sections">
-    <p class="trace-head"><span>TRACE</span><span class="trace-id" id="traceId">—</span></p>
+  <nav class="trace" id="trace" data-src="app.js › initTrace" aria-label="Sections" data-i18n-attr="aria-label:ui.sections">
+    <p class="trace-head"><span data-i18n="ui.trace">TRACE</span><span class="trace-id" id="traceId">—</span></p>
     <ol class="spans">
       <li><a href="#top" data-span="top"><code>GET /</code><span class="span-name" data-i18n="nav.home">Home</span><i class="bar"><b></b></i></a></li>
       <li><a href="#about" data-span="about"><code>/about</code><span class="span-name" data-i18n="nav.about">About</span><i class="bar"><b></b></i></a></li>
@@ -66,12 +70,16 @@
 
     <!-- ============ HERO ============ -->
     <section class="hero" id="top" data-section="top" aria-labelledby="hero-name">
-      <p class="reqline mono" aria-hidden="true">
-        <span class="method">GET</span> /miras <span class="dim">HTTP/2</span>
-        <span class="ok">→ 200</span> <span class="dim">· Almaty · UTC+5</span>
-      </p>
+      <div class="hero-top">
+        <p class="reqline mono" aria-hidden="true">
+          <span class="method">GET</span> /miras <span class="dim">HTTP/2</span>
+          <span class="ok">→ 200</span> <span class="dim">· <span data-i18n="loc.almaty">Almaty</span> · UTC+5</span>
+        </p>
+        <p class="incident mono" id="incident" role="status" aria-live="polite"></p>
+        <button class="chaos-btn mono" type="button" data-chaos data-src="app.js › initChaos"><span aria-hidden="true">↯</span> <span data-i18n="chaos.btn">inject a failure</span></button>
+      </div>
 
-      <div class="graph" data-graph>
+      <div class="graph" data-graph data-src="app.js › initGraph · initChaos">
         <svg class="graph-edges" aria-hidden="true">
           <defs>
             <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker>
@@ -84,7 +92,6 @@
           <h1 class="name" id="hero-name" data-i18n="hero.name" data-weight>Miras Ibrayev</h1>
           <p class="role mono"><span class="tag" data-i18n="hero.role">Full-stack software engineer</span></p>
           <p class="lede" data-i18n="hero.lede" data-caption>I design backends, data models and APIs — and take them all the way to production. Python and FastAPI on the server, React and Next.js on the screen, PostgreSQL underneath.</p>
-          <p class="g-core-foot mono dim"><span>region: almaty · utc+5</span><span data-i18n="ui.status">Building at Arqa CC</span></p>
         </div>
 
         <a class="g-node" href="#about" data-node="about" data-edge="1. GET /about" style="--x:13%;--y:15%">
@@ -121,8 +128,13 @@
         </a>
       </div>
 
-      <p class="hint mono" aria-hidden="true"><span data-i18n="hero.hint">drag the services · click one to open it · click empty grid to run a breadth-first search</span></p>
+      <div class="hero-foot">
+        <p class="hint mono" aria-hidden="true"><span class="hint-fine" data-i18n="hero.hint">drag the services · click one to open it · click empty grid to run a breadth-first search</span><span class="hint-touch" data-i18n="hero.hintTouch">tap a service to open it · tap the empty grid to run a breadth-first search</span></p>
+      </div>
     </section>
+
+    <!-- The spine: the request keeps travelling down the page. Every section header is a node on it. -->
+    <div class="spine" aria-hidden="true" data-src="app.js › initSpine"><i class="spine-fill"></i><b class="spine-packet"></b></div>
 
     <!-- ============ ABOUT ============ -->
     <section class="section" id="about" data-section="about" aria-labelledby="about-title">
@@ -139,7 +151,7 @@
           <li><span class="mono dim">04</span><span data-i18n="about.b4">LLMs only where they truly help the product</span></li>
         </ul>
       </div>
-      <div class="stack reveal" aria-label="Tech stack" data-i18n-attr="aria-label:about.stack">
+      <div class="stack reveal" data-src="index.html › #about .stack" aria-label="Tech stack" data-i18n-attr="aria-label:about.stack">
         <div class="stack-row"><span class="stack-key mono" data-i18n="about.k1">server</span><p>Python · FastAPI · Django · DRF · REST · JWT / OTP · background workers</p></div>
         <div class="stack-row"><span class="stack-key mono" data-i18n="about.k2">client</span><p>React · Next.js · Vue · JavaScript · HTML / CSS · Flutter Web · Figma</p></div>
         <div class="stack-row"><span class="stack-key mono" data-i18n="about.k3">data</span><p>PostgreSQL · Redis · ClickHouse · SQL tuning · indexes · data modeling</p></div>
@@ -153,60 +165,56 @@
       <header class="sec-head reveal">
         <code class="route">/work</code>
         <h2 id="work-title" data-i18n="work.title">Systems running in production.</h2>
-        <p class="sec-sub" data-i18n="work.sub">Hover or focus a card to read its response headers.</p>
+        <p class="sec-sub" data-i18n="work.sub">Each project as an endpoint: what flows through it and what it returned.</p>
       </header>
 
-      <div class="endpoints">
-        <article class="endpoint reveal" tabindex="0" data-tilt>
+      <div class="endpoints" data-src="app.js › initCards · styles.css .flow">
+        <article class="endpoint reveal" data-card>
           <div class="ep-top mono"><span class="verb v-stream">STREAM</span><span>/dapmeet/captions</span><span class="ep-org dim">Robolabs AI · 2026</span></div>
           <h3 data-i18n="w1.title">DapMeet — meeting intelligence</h3>
-          <p data-i18n="w1.desc">Real-time captions from Zoom and Microsoft Teams through browser extensions. I moved ingestion from one request per segment to 5-second batches — server crashes under heavy load stopped. Tuned PostgreSQL queries and indexes on 9.5M+ transcript segments, and built an MCP server so Claude can answer questions about any meeting.</p>
-          <div class="flow mono" aria-hidden="true"><span>Zoom/Teams</span><i></i><span>batch 5s</span><i></i><span>PostgreSQL</span><i></i><span>MCP</span><i></i><span>Claude</span></div>
+          <p data-i18n="w1.desc">Real-time captions from Zoom and Teams. Moving ingestion from one request per segment to 5-second batches stopped the server crashes; an MCP server lets Claude answer questions about any meeting.</p>
+          <div class="flow mono" aria-hidden="true"><span>Zoom/Teams</span><i></i><span data-i18n="f.batch">batch 5s</span><i></i><span>PostgreSQL</span><i></i><span>MCP</span><i></i><span>Claude</span></div>
           <dl class="headers mono">
             <div><dt>x-meetings</dt><dd>4,000+</dd></div>
             <div><dt>x-segments</dt><dd>9.5M+</dd></div>
             <div><dt>x-data</dt><dd>~7 GB</dd></div>
             <div><dt>x-users</dt><dd>~500 · 150 MAU</dd></div>
           </dl>
-          <p class="chips mono">Python · FastAPI · PostgreSQL · Redis · Next.js · WebRTC · MCP</p>
         </article>
 
-        <article class="endpoint reveal" tabindex="0" data-tilt>
+        <article class="endpoint reveal" data-card>
           <div class="ep-top mono"><span class="verb v-queue">QUEUE</span><span>/2gis/reviews</span><span class="ep-org dim">Robolabs AI · 2026</span></div>
           <h3 data-i18n="w2.title">2GIS review automation</h3>
-          <p data-i18n="w2.desc">An AI platform that answers customer reviews on 2GIS. I designed, built, tested and deployed it alone: Playwright automation, Redis background workers, PostgreSQL, third-party integrations and CI/CD.</p>
-          <div class="flow mono" aria-hidden="true"><span>2GIS</span><i></i><span>Playwright</span><i></i><span>Redis queue</span><i></i><span>LLM</span><i></i><span>reply</span></div>
+          <p data-i18n="w2.desc">An AI platform that replies to customer reviews on 2GIS — designed, built, tested and deployed by me alone.</p>
+          <div class="flow mono" aria-hidden="true"><span>2GIS</span><i></i><span>Playwright</span><i></i><span data-i18n="f.queue">Redis queue</span><i></i><span>LLM</span><i></i><span data-i18n="f.reply">reply</span></div>
           <dl class="headers mono">
             <div><dt>x-locations</dt><dd>27</dd></div>
             <div><dt>x-reviews</dt><dd>1,400+</dd></div>
-            <div><dt>x-owner</dt><dd>solo · end-to-end</dd></div>
+            <div><dt>x-owner</dt><dd data-i18n="w2.owner">solo · end-to-end</dd></div>
           </dl>
-          <p class="chips mono">Python · Playwright · Redis · PostgreSQL · CI/CD</p>
         </article>
 
-        <article class="endpoint reveal" tabindex="0" data-tilt>
-          <div class="ep-top mono"><span class="verb v-auth">AUTH</span><span>/arqa/mobile</span><span class="ep-org dim">Arqa CC · 2026 → now</span></div>
+        <article class="endpoint reveal" data-card>
+          <div class="ep-top mono"><span class="verb v-auth">AUTH</span><span>/arqa/mobile</span><span class="ep-org dim">Arqa CC · <span data-i18n="w3.when">2026 → now</span></span></div>
           <h3 data-i18n="w3.title">Mobile app backend</h3>
-          <p data-i18n="w3.desc">I alone own the architecture and backend of a mobile app: system structure, data model and REST API on FastAPI. Registration and sign-in with OTP verification, tokens and sessions, an admin panel connected to Flutter Web, and Interpay and Kaspi payment flows.</p>
-          <div class="flow mono" aria-hidden="true"><span>mobile</span><i></i><span>OTP</span><i></i><span>FastAPI</span><i></i><span>Interpay · Kaspi</span></div>
+          <p data-i18n="w3.desc">Sole owner of a mobile app's architecture and FastAPI backend: data model, OTP sign-in with tokens and sessions, a Flutter Web admin panel and Kaspi / Interpay payments.</p>
+          <div class="flow mono" aria-hidden="true"><span data-i18n="f.mobile">mobile</span><i></i><span>OTP</span><i></i><span>FastAPI</span><i></i><span>Interpay · Kaspi</span></div>
           <dl class="headers mono">
-            <div><dt>x-role</dt><dd>sole backend owner</dd></div>
-            <div><dt>x-auth</dt><dd>OTP · tokens · sessions</dd></div>
+            <div><dt>x-role</dt><dd data-i18n="w3.role">sole backend owner</dd></div>
+            <div><dt>x-auth</dt><dd data-i18n="w3.auth">OTP · tokens · sessions</dd></div>
             <div><dt>x-payments</dt><dd>Interpay · Kaspi</dd></div>
           </dl>
-          <p class="chips mono">FastAPI · REST · OTP · Flutter Web · HTML/CSS admin</p>
         </article>
 
-        <article class="endpoint reveal" tabindex="0" data-tilt>
+        <article class="endpoint reveal" data-card>
           <div class="ep-top mono"><span class="verb v-vision">VISION</span><span>/school/gate</span><span class="ep-org dim">KTL Oskemen · 2023–24</span></div>
           <h3 data-i18n="w4.title">School safety AI</h3>
-          <p data-i18n="w4.desc">A face-recognition entry system for my school: it let students, teachers and staff in and flagged unregistered people and vehicles. Won 1st place at the regional IT-startup exhibition and a ₸1,850,000 grant.</p>
-          <div class="flow mono" aria-hidden="true"><span>camera</span><i></i><span>OpenCV</span><i></i><span>face / OCR</span><i></i><span>allow · flag</span></div>
+          <p data-i18n="w4.desc">A face-recognition entry system for my school: it let students and staff in and flagged unregistered people and vehicles.</p>
+          <div class="flow mono" aria-hidden="true"><span data-i18n="f.camera">camera</span><i></i><span>OpenCV</span><i></i><span data-i18n="f.face">face / OCR</span><i></i><span data-i18n="f.allow">allow · flag</span></div>
           <dl class="headers mono">
             <div><dt>x-award</dt><dd data-i18n="w4.award">1st place · regional</dd></div>
             <div><dt>x-grant</dt><dd>₸1,850,000</dd></div>
           </dl>
-          <p class="chips mono">Python · NumPy · OpenCV · face recognition · OCR · CMake</p>
         </article>
       </div>
     </section>
@@ -219,7 +227,7 @@
         <p class="sec-sub" data-i18n="exp.sub">Each bar is a role on a real timeline. Select one to open the span.</p>
       </header>
 
-      <div class="timeline reveal" data-from="2022-09" data-to="2026-12">
+      <div class="timeline reveal" data-src="app.js › initTimeline" data-from="2022-09" data-to="2026-12">
         <div class="axis mono" aria-hidden="true"><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
         <ol class="rows" role="list">
           <li><button type="button" class="row" data-start="2026-10" data-end="now" aria-controls="exp-detail" aria-pressed="true" data-target="e-arqa">
@@ -242,7 +250,8 @@
           <article id="e-arqa" class="span-card">
             <p class="mono dim"><span data-i18n="e1.when">Oct 2026 — present</span> · <span data-i18n="loc.kz">Kazakhstan</span></p>
             <h3>Arqa CC — <span data-i18n="e1.role">Software Engineer</span></h3>
-            <p data-i18n="e1.desc">Sole owner of a mobile app's architecture and backend: system design, data model, REST API on FastAPI, OTP registration and sign-in, an HTML/CSS admin panel integrated with Flutter Web, and Interpay and Kaspi payments.</p>
+            <p data-i18n="e1.desc">I own the architecture and backend of a mobile app end to end — from the data model to payments.</p>
+            <a class="see mono" href="#work"><span data-i18n="exp.see">project details</span> → /work</a>
           </article>
           <article id="e-amorix" class="span-card" hidden>
             <p class="mono dim"><span data-i18n="e2.when">Apr 2026 — present</span> · <span data-i18n="loc.remote">Remote · freelance</span></p>
@@ -253,6 +262,7 @@
             <p class="mono dim"><span data-i18n="e3.when">Apr 2026 — Oct 2026</span> · <span data-i18n="loc.almaty">Almaty</span></p>
             <h3>Robolabs AI Solutions — <span data-i18n="e3.role">Software Engineer · Backend / Full-stack</span></h3>
             <p data-i18n="e3.desc">Full-stack features for DapMeet; the 2GIS review platform built solo; PostgreSQL tuning on 9.5M+ segments; real-time captions for Zoom and Teams; an MCP server for Claude; CI/CD on GitHub Actions during the GitLab → GitHub migration.</p>
+            <a class="see mono" href="#work"><span data-i18n="exp.see">project details</span> → /work</a>
           </article>
           <article id="e-kt" class="span-card" hidden>
             <p class="mono dim"><span data-i18n="e4.when">Nov 2025 — Jan 2026</span> · <span data-i18n="loc.almaty">Almaty</span></p>
@@ -267,7 +277,8 @@
           <article id="e-ktl2" class="span-card" hidden>
             <p class="mono dim"><span data-i18n="e6.when">Sep 2023 — May 2024</span> · <span data-i18n="loc.oskemen">Oskemen</span></p>
             <h3><span data-i18n="e6.org">KTL, Oskemen</span> — <span data-i18n="e6.role">School safety AI · self-employed</span></h3>
-            <p data-i18n="e6.desc">Built an AI face-recognition safety system for the school. 1st place at the regional exhibition, ₸1,850,000 in investment, and a place at the republican exhibition.</p>
+            <p data-i18n="e6.desc">Built the school's AI face-recognition safety system on my own. After the regional win it also reached the republican exhibition.</p>
+            <a class="see mono" href="#work"><span data-i18n="exp.see">project details</span> → /work</a>
           </article>
           <article id="e-ktl1" class="span-card" hidden>
             <p class="mono dim"><span data-i18n="e7.when">Sep 2022 — May 2023</span> · <span data-i18n="loc.oskemen">Oskemen</span></p>
@@ -298,7 +309,7 @@
         </article>
       </div>
 
-      <div class="console reveal" data-courses>
+      <div class="console reveal" data-courses data-src="app.js › renderCourses · i18n.js courses">
         <div class="console-bar mono">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span>kbtu.courses</span>
@@ -316,7 +327,7 @@
         <code class="route">/achievements</code>
         <h2 id="ach-title" data-i18n="ach.title">Benchmarks.</h2>
       </header>
-      <div class="bench">
+      <div class="bench" data-src="app.js › countUp">
         <article class="metric reveal"><p class="num">2025</p><h3 data-i18n="ach.icpc">ICPC quarterfinalist</h3><p class="dim" data-i18n="ach.icpcNote">International Collegiate Programming Contest</p></article>
         <article class="metric reveal"><p class="num"><span data-count="650">650</span>+</p><h3 data-i18n="ach.cf">problems solved</h3><p class="dim">Codeforces</p></article>
         <article class="metric reveal"><p class="num">#1</p><h3 data-i18n="ach.expo">Regional IT-startup exhibition</h3><p class="dim" data-i18n="ach.expoNote">School safety AI · ₸1,850,000 grant</p></article>
@@ -331,32 +342,36 @@
         <h2 id="beyond-title" data-i18n="beyond.title">Background processes.</h2>
         <p class="sec-sub" data-i18n="beyond.sub">What keeps running when I close the editor.</p>
       </header>
-      <div class="procs">
+      <div class="procs" data-src="index.html › #beyond .procs">
         <article class="proc reveal">
-          <p class="mono"><span class="pid">pid 01</span> <span class="ok">● running</span></p>
           <h3 data-i18n="beyond.teachT">Teaching for free</h3>
-          <p data-i18n="beyond.teach">A free Telegram channel on programming, algorithms and data structures — 800+ subscribers at its peak.</p>
+          <div class="proc-body">
+            <p data-i18n="beyond.teach">A free Telegram channel on programming, algorithms and data structures — 800+ subscribers at its peak.</p>
+          </div>
         </article>
         <article class="proc reveal">
-          <p class="mono"><span class="pid">pid 02</span> <span class="ok">● running</span></p>
           <h3 data-i18n="beyond.tiktokT">Creating</h3>
-          <p data-i18n="beyond.tiktok">A TikTok account with 1,300+ followers.</p>
+          <div class="proc-body">
+            <p data-i18n="beyond.tiktok">A TikTok account with 1,300+ followers.</p>
+          </div>
         </article>
         <article class="proc reveal">
-          <p class="mono"><span class="pid">pid 03</span> <span class="ok">● running</span></p>
           <h3 data-i18n="beyond.hobbyT">Moving</h3>
-          <ul class="tags" aria-label="Hobbies" data-i18n-attr="aria-label:beyond.hobbyT">
-            <li data-i18n="h.basketball">basketball</li><li data-i18n="h.snowboard">snowboarding</li><li data-i18n="h.volleyball">volleyball</li><li data-i18n="h.mma">MMA</li><li data-i18n="h.gym">gym</li><li data-i18n="h.vibe">vibe coding</li>
-          </ul>
+          <div class="proc-body">
+            <ul class="tags" aria-label="Hobbies" data-i18n-attr="aria-label:beyond.hobbyT">
+              <li data-i18n="h.basketball">basketball</li><li data-i18n="h.snowboard">snowboarding</li><li data-i18n="h.volleyball">volleyball</li><li data-i18n="h.mma">MMA</li><li data-i18n="h.gym">gym</li><li data-i18n="h.vibe">vibe coding</li>
+            </ul>
+          </div>
         </article>
         <article class="proc reveal">
-          <p class="mono"><span class="pid">pid 04</span> <span class="ok">● running</span></p>
           <h3 data-i18n="beyond.langT">Languages</h3>
-          <ul class="langs">
-            <li><span data-i18n="l.kk">Kazakh</span><b data-i18n="l.native">native</b></li>
-            <li><span data-i18n="l.en">English</span><b>C1</b></li>
-            <li><span data-i18n="l.ru">Russian</span><b>C1</b></li>
-          </ul>
+          <div class="proc-body">
+            <ul class="langs">
+              <li><span data-i18n="l.kk">Kazakh</span><b data-i18n="l.native">native</b></li>
+              <li><span data-i18n="l.en">English</span><b>C1</b></li>
+              <li><span data-i18n="l.ru">Russian</span><b>C1</b></li>
+            </ul>
+          </div>
         </article>
       </div>
     </section>
@@ -367,7 +382,7 @@
         <code class="route">/next</code>
         <h2 id="next-title" data-i18n="next.title">Queued jobs.</h2>
       </header>
-      <ol class="queue">
+      <ol class="queue" data-src="index.html › #next .queue">
         <li class="job reveal"><span class="mono job-state run" data-i18n="next.s1">in progress</span><p data-i18n="next.j1">Grow deep expertise in backend engineering, AI systems and system design.</p></li>
         <li class="job reveal"><span class="mono job-state run" data-i18n="next.s1">in progress</span><p data-i18n="next.j2">Finish my Information Systems degree at KBTU — class of 2028.</p></li>
         <li class="job reveal"><span class="mono job-state wait" data-i18n="next.s2">open</span><p data-i18n="next.j3">Remote and international engineering roles where reliability matters.</p></li>
@@ -381,8 +396,8 @@
         <h2 id="contact-title" class="contact-title" data-i18n="contact.title">Let's build something that holds up in production.</h2>
       </header>
 
-      <div class="response reveal">
-        <p class="mono resp-line"><span class="dim">HTTP/2</span> <span class="ok">200 OK</span></p>
+      <div class="response reveal" data-src="app.js › initCopy">
+        <p class="mono resp-line"><span class="dim">HTTP/2</span> <span class="ok">200 OK</span> <span class="req-done" id="reqDone" aria-live="polite"></span></p>
         <dl class="resp mono">
           <div><dt>x-email</dt><dd><a href="mailto:miras.ibraev.10@mail.ru" data-cursor="mail">miras.ibraev.10@mail.ru</a> <button type="button" class="mini" data-copy="miras.ibraev.10@mail.ru" data-cursor="copy" data-i18n="ui.copy">copy</button></dd></div>
           <div><dt>x-github</dt><dd><a href="https://github.com/SsToRR" target="_blank" rel="noopener noreferrer" data-cursor="open">github.com/SsToRR ↗</a></dd></div>
@@ -394,13 +409,14 @@
 
       <aside class="privacy reveal" aria-labelledby="privacy-title">
         <h3 id="privacy-title" class="mono" data-i18n="privacy.title">privacy.txt</h3>
-        <p data-i18n="privacy.body">This is a static site: no analytics, no cookies, no forms. Your language choice is saved only in this browser (localStorage). Fonts load from Google Fonts. I publish no phone number, address, grades or documents. All visuals are original code.</p>
+        <p data-i18n="privacy.body">This is a static site: no analytics, no cookies, no forms. Your language choice is saved only in this browser (localStorage). Fonts load from Google Fonts and the Medeo font CDN. I publish no phone number, address, grades or documents. All visuals are original code.</p>
       </aside>
     </section>
   </main>
 
-  <footer class="footer mono">
+  <footer class="footer mono" data-src="app.js › initServed · scripts/package_site.py">
     <span><span data-i18n="foot.served">served in</span> <output id="served">— ms</output></span>
+    <span><span data-i18n="foot.build">build</span> <code class="build" data-build>dev</code></span>
     <span>© 2026 Miras Ibrayev</span>
     <span data-i18n="foot.made">designed & built with Claude Code · reviewed by me</span>
   </footer>

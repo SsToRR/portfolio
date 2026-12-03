@@ -160,6 +160,36 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted the design. Report wording to be checked by me before submission.
 
+### AI-20 - Design critique and iteration 3.1 (Claude Code, Opus 5.5, 4 Dec 2026)
+
+**My prompt:** “How else can we make it more unique and original? What features can we add that look niche? What would world's best UX/UI designer would say about our design? What do you think about layout? Maybe we should change font into some pixelated?” I then asked the agent to build its four proposals.
+
+**Outcome summary:** The agent's critique: two navigations competed on the hero, the concept faded below the hero, there were too many effects, and the type had no personality. It built: (1) the trace panel slides away while the graph is on screen, and a "spine" carries the graph's edge down the page with every section header as a node; (2) chaos mode ("inject a failure" takes a random service down with a 503, an incident line and a measured MTTR, then it recovers) and a 429 rate limiter on the BFS background; (3) an architecture X-ray (key X or the topbar button) that labels 16 components with the real `app.js` function that drives them, plus a footer build stamp filled with the commit hash at packaging time; (4) Medeo Pixel accents, a "low-res" pixel flash when hovering the name, and the card tilt removed.
+
+**Defects the agent found while testing:** the background BFS never ran, because the click filter `[tabindex]` also matched `<main tabindex="-1">` (fixed and covered by test 26); a downed node became invisible because a new animation replaced its entrance animation (fixed); X-ray labels overlapped the top bar and ran off the screen edge (fixed).
+
+**My evaluation:** Pending my own look at the new features and the KK/RU wording of the new strings.
+
+### AI-21 - First-visitor design audit and fixes (Claude Code, Opus 5.5, 4 Dec 2026)
+
+**My prompts:** “act as if you are seeing my website for the first time. Do a design audit. What should we change? How can we make website more aesthetic or original? Maybe some pages are overwhelming?” and then “write all of the things in some file. Then, fix them one by one and mark it in that file.”
+
+**Outcome summary:** The agent screenshotted every screen and listed 11 findings by priority in `docs/07-design-audit.md` (P0 looks broken, P1 overwhelming/taste, P2 originality), then fixed them one at a time, writing the decision under each. Main changes: a top-bar surface on scroll, the chaos button moved above the fold, a touch-specific hint, project cards cut from six layers to four, duplicate facts removed, the trace panel turned into a slim rail, calmer headlines, orange reserved for live states, Beyond as one even list, and a real "request completed in N s" stamp at the contact.
+
+**Corrected during the work:** squeezing the graph to fit the viewport broke the layout at 1280×720, so the agent changed the plan and moved the control instead (A2 in the audit file).
+
+**My evaluation:** Pending my own review of the new texts in Kazakh and Russian.
+
+### AI-22 - Assignment compliance check (Claude Code, Opus 5.5, 4 Dec 2026)
+
+**My prompt:** “check the project with assignment, fix if something is off, then commit”
+
+**Outcome summary:** The agent compared the project with the TSIS #01 brief and found these gaps: requirement, test and design documents still described iteration 2 (folder explorer, WebGL); acceptance criteria had no IDs and no traceability to tests; ten strings were still English on the KK/RU pages (`og:` metadata, a brand label, pipeline words, "Almaty", header values); the report PDF did not contain the required appendices; the slides file name differed from `05_presentation.pptx`; there was no licence information; the demo script was outdated; and keyboard, reduced-motion, error-handling and cross-browser tests had not been executed. It rewrote docs 01, 03 and 05 (FR/NFR/US with AC-01…AC-14, a traceability table, current sitemap and wireframes), translated the strings, added `scripts/browser_extra_check.py` (11/11 pass in Chromium, Firefox and WebKit), built the report PDF with appendices A–E, renamed and updated the slides, and added `LICENSE.md` and a new demo script.
+
+**Not done:** complete prompt-and-response transcripts. Exporting them from the local Claude Code session logs was blocked by the tool's permission check, so this log still has outcome summaries rather than full replies (see the method note above).
+
+**My evaluation:** Pending my review of the rewritten documents and the vibe-coding platform line in the report.
+
 ## Decisions on AI suggestions
 
 ### Accepted
@@ -177,6 +207,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 ### Corrected (iteration 3)
 
 - An AI-written test asserted `role="tab"` in `app.js`, but the code sets it with `setAttribute("role", "tab")`. The test was wrong, not the code; I corrected the assertion.
+
+### Corrected (iteration 3.1)
+
+- The agent first applied the pixel font to every small system label. Its own zoomed screenshots showed Medeo Pixel only looks pixelated from about 40px, so at 11–13px it was just a third unrelated typeface. It reverted the labels to JetBrains Mono and kept pixels for the large achievement numerals and the name's hover.
+
+### Rejected (iteration 3.1)
+
+- "Double-click a node to break it" was dropped: nodes are links, so the first click of a double-click already navigates. A visible "inject a failure" button replaced it, which also works on touch screens and with a keyboard.
 
 ### Rejected (iteration 3)
 

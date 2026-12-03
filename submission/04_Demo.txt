@@ -1,27 +1,32 @@
-Miras Ibrayev — portfolio (TSIS #01, iteration 3 "Trace")
+Miras Ibrayev — portfolio (TSIS #01, iteration 3.2 "Trace")
 
 Public HTTPS URL: PENDING — InfinityFree free subdomain not yet created.
-Final commit: see `git log -1` on main at https://github.com/SsToRR/portfolio
-Login / test credentials: none — the site has no login.
+Launch date: PENDING
+Final commit / release tag: see `git log -1` on main at https://github.com/SsToRR/portfolio (tag v1.0 after launch)
+Login / test credentials: none — the site has no login, accounts or forms.
 
 Local preview
 1. From the repository root: python3 -m http.server 8765 --directory dist
 2. Open http://localhost:8765  (deep links: ?lang=kk, ?lang=ru)
 
-Demo script
-1. Home: the service graph. Hover a node (its edge lights up), drag a node (edges follow), click a node to open its section. Click empty grid to run a breadth-first search.
-2. Switch ҚАЗ / РУС / ENG in the header: text re-transcribes, page title and <html lang> change, the choice persists after reload.
-3. Trace panel (right, desktop) or Menu (mobile): bars fill while scrolling; click a span to jump.
-4. Projects: hover or focus a card to see its response headers and data-flow.
-5. Experience: click a bar or use arrow keys to open each role.
-6. Education: switch semester tabs (arrow keys work); current term is marked in progress.
-7. Contact: copy email, GitHub, LinkedIn; read the privacy note.
+Demo script (about 3 minutes)
+1. Home = service graph. Hover a node (its edge and number light up), drag a node (edges follow), click a node to open its section. Click the empty grid to run a real breadth-first search; click it fast more than 6 times in 3 s to hit the "429 Too Many Requests" rate limiter.
+2. Press "inject a failure" (top row): one service goes down (503), traffic reroutes, it recovers; the incident line shows the real measured MTTR.
+3. Switch ҚАЗ / РУС / ENG in the top bar: text re-transcribes, the page title and <html lang> change, the choice persists after reload.
+4. Scroll: the spine carries the request down the page, each section header lights up as it is reached. On desktop the slim trace rail on the right expands on hover; on mobile use Menu (Escape closes it).
+5. Press X (or the x-ray button): every component is outlined and labelled with the file and function that implement it. Press X again or Escape to close.
+6. Projects: four endpoints with pipeline and response headers (numbers from the CV).
+7. Experience: click a bar or use the arrow keys to open each role; "project details → /work" links back.
+8. Education: switch semester tabs (arrow keys work); the SQL query follows; Fall 2026 is marked in progress.
+9. Contact: the response line says "request completed in N s" (your real reading time). Copy the email (feedback toast in your language), open GitHub or LinkedIn, read privacy.txt.
+10. Footer: real page load time and the build commit hash.
 
 Upload
 Upload the contents of submission/portfolio-static-upload.zip (index.html at the root) into htdocs on InfinityFree, then open the HTTPS version of the subdomain.
 
 Known limitations
-- Not yet deployed; deployed-site checks pending.
-- Fonts load from Google Fonts (system fallbacks exist).
+- Not yet deployed; deployed-site checks (AC-13) and screenshots pending.
+- Fonts load from Google Fonts and the Medeo CDN (cdn.prtner.ai); system fallbacks exist and were tested with both blocked.
+- Course titles stay in official English on KK/RU pages (a translated note says so).
 - TikTok and Telegram are mentioned as text; handles are not published.
-- No account passwords are included in this submission.
+- No account passwords, FTP details or tokens are included in this submission.

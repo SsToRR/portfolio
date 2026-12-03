@@ -10,7 +10,7 @@ import html
 
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT / "submission/05_Presentation.pptx"
+OUTPUT = ROOT / "submission/05_presentation.pptx"
 SLIDE_W = 12_192_000
 SLIDE_H = 6_858_000
 
@@ -106,8 +106,8 @@ slides = [
     {"kicker": "Concept", "title": "The site is my system architecture",
      "callouts": [
          ("HOME = SERVICE GRAPH", "I am the central service. Eight numbered edges connect me to the sections; packets flow along them, nodes can be dragged, clicking opens a section."),
-         ("NAVIGATION = TRACE", "A trace waterfall: each section is a span sized to its real length that fills as you read."),
-         ("EVERY EFFECT IS REAL WORK", "Contact is the final 200 OK, plans are a queue, the background grid runs a real BFS (ICPC nod)."),
+         ("THE REQUEST TRAVELS DOWN", "A spine carries the request through every section; contact returns 200 OK with the real time you spent reading."),
+         ("EVERY EFFECT IS REAL WORK", "Real BFS on the grid with a 429 rate limiter, chaos mode with measured MTTR, an x-ray that names the real functions."),
      ]},
     {"kicker": "Evidence", "title": "Engineering work in production",
      "callouts": [
@@ -122,12 +122,12 @@ slides = [
          "Achievements: ICPC quarterfinalist (2025), 650+ Codeforces problems, regional startup exhibition 1st place, Republican Informatics Olympiad participant.",
          "Beyond code: free Telegram teaching channel (800+ at peak), TikTok (1,300+), sport, languages. Future plans and contact with a privacy statement.",
      ]},
-    {"kicker": "Development history", "title": "Three iterations",
+    {"kicker": "Development history", "title": "Iterations",
      "body": [
          "1. Requirements, privacy inventory, design and UML; first static three-language page.",
          "2. Folder-explorer redesign with WebGL grid; added school, coursework, KTL roles and interests.",
-         "3. Trace redesign for originality: service-graph home, trace navigation, timeline waterfall, SQL coursework, BFS field.",
-         "Each iteration is preserved in git history; documents record what changed and why.",
+         "3. Trace redesign for originality: service-graph home, timeline, SQL coursework, BFS field.",
+         "3.1 Spine, chaos mode, rate limiter, x-ray, build stamp.  3.2 First-visitor design audit: 11 fixes.",
      ]},
     {"kicker": "Architecture", "title": "Static, dependency-free, resilient",
      "callouts": [
@@ -139,14 +139,14 @@ slides = [
      "callouts": [
          ("ORIGINALITY", "Being memorable without copying the site I admired: I avoided its terminal framing and all its signature details."),
          ("THREE LANGUAGES", "Every label, button, title and description needs KK/RU; official course titles stay in English."),
-         ("VERIFYING AI OUTPUT", "Browser review found 4 real defects; I also caught one wrong AI-written test assertion."),
+         ("VERIFYING AI OUTPUT", "Tests caught a click filter that silently disabled the BFS, and a runtime scan found 10 untranslated strings."),
      ]},
     {"kicker": "Quality", "title": "Tested, with limits stated",
      "body": [
-         "25 structural checks pass (scripts/verify_site.py).",
-         "Browser checks in EN/KK/RU at desktop and mobile: no JS errors, no horizontal overflow, correct page language.",
+         "Every acceptance criterion traced to tests; 34 structural checks pass (scripts/verify_site.py).",
+         "Browser checks in Chromium, Firefox and WebKit: 3 languages, desktop and mobile, keyboard, reduced motion, blocked CDNs, no JavaScript.",
          "No forms, analytics, cookies or secrets; only the language choice is stored locally.",
-         "Pending: my review of KK/RU wording for iteration 3, a manual test with another person, deployed-site checks.",
+         "Pending: my review of new KK/RU wording, a manual test with another person, deployed-site checks.",
      ]},
     {"kicker": "Release", "title": "Launch and next steps",
      "body": [

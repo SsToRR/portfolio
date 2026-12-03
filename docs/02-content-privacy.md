@@ -4,19 +4,20 @@
 
 | Section | English | Қазақша | Русский | Source / status |
 |---|---|---|---|---|
-| Home | Software Engineer, Almaty, engineering focus, current-role line | Full translated copy; English employer/product names retained | Full translated copy; English employer/product names retained | CV + existing portfolio career-availability statement |
+| Home (service graph) | Name, "Full-stack software engineer", summary, eight section nodes, hints (mouse and touch), status line | Translated; routes such as `/about` kept as code | Translated; routes kept as code | CV (title approved by Miras on 4 Dec 2026) |
+| About | Working approach, four principles, tech stack by layer | Translated; technology names retained | Translated; technology names retained | CV |
 | Work | DapMeet, 2GIS review automation, Arqa mobile backend, implementation details and metrics | Translated summaries and labels; product/technology names retained | Translated summaries and labels; product/technology names retained | CV project/work entries |
 | Experience | Current and previous CV roles plus the two KTL entries shown in the supplied screenshot | Translated role, date, and description copy | Translated role, date, and description copy | Five positions from the CV; school safety project and Olympiad coaching entries from the screenshot shared in this conversation |
 | Coursework | Four completed terms through Spring 2026 (24 courses); Fall 2026 term shown separately as in progress | Term headings and status translated; official course names and codes retained in English | Term headings and status translated; official course names and codes retained in English | Course records supplied by Miras via screenshots on 1 Dec 2026; GPA and credit totals omitted |
-| Applied learning | Four project-derived examples: APIs/data modeling, real-time systems, applied AI/integrations, delivery/operations | Translated learning descriptions | Translated learning descriptions | CV-backed projects; complements the formal course list |
 | Education | Oskemen Bilim Innovation School for Gifted Children, Sep 2019–May 2024; KBTU, Information Systems, BSc, 2024–2028 | Descriptive labels translated; school and university names retained | Descriptive labels translated; school and university names retained | School and dates supplied by Miras; KBTU from CV |
-| Skills | Backend, data, AI, product/automation tools | Category and descriptive labels translated; technology names retained | Category and descriptive labels translated; technology names retained | CV |
 | Achievements | ICPC quarterfinalist, 650+ Codeforces problems, first place at regional exhibition, grant, Republican Informatics Olympiad participant in Grade 10 | Translated descriptions | Translated descriptions | CV plus Olympiad participation supplied by Miras; participation is not described as a placement |
 | Teaching and creation | Free Telegram channel teaching programming, algorithms, and data structures; 800+ subscribers at peak; TikTok account with 1,300+ followers | Translated summaries; platform names retained | Translated summaries; platform names retained | Reach and teaching activity supplied by Miras; channel and TikTok URLs/handles were not supplied, so text is not linked |
 | Interests and future focus | Basketball, snowboarding, volleyball, vibe coding, MMA, gym; goal to gain deep expertise in backend, AI, and system design | Translated descriptions | Translated descriptions | Supplied by Miras |
 | Languages | Kazakh native, English C1, Russian C1 | Translated labels | Translated labels | CV |
 | Contact | Professional email, GitHub, LinkedIn, availability statement | Translated labels and copy feedback | Translated labels and copy feedback | CV for contact/profile links; availability retained from existing portfolio |
-| Privacy | Static page, local language preference, no analytics/form, external font/links | Translated | Translated | Implementation inventory |
+| Privacy | Static page, local language preference, no analytics/form, both font sources, external links | Translated | Translated | Implementation inventory |
+| Interface and system messages | Language/menu/x-ray labels, chaos incident lines, 429 message, copy feedback, "request completed", footer | Translated (runtime scan T3-34) | Translated (runtime scan T3-34) | Written for the site; numbers are measured at runtime, never invented |
+| Code-like labels | Routes (`/work`), HTTP header names (`x-email`), SQL keywords, verbs (STREAM, AUTH), technology and company names, course codes | Kept identical on purpose: they are code or proper names | Kept identical | Design decision; documented here so it is not mistaken for missing translation |
 
 ### Additional facts supplied for the assignment
 
@@ -38,21 +39,27 @@ Miras supplied the school name and attendance dates, course records, interests, 
 ## Privacy and ethical risk assessment
 
 - **Contact exposure:** the email is public and may receive spam. There is no form, server-side submission, or analytics collection.
-- **Preference storage:** the selected language is stored as `miras-portfolio-language` in the visitor’s local storage when available. The site does not send this value to a server; storage failures are ignored and English remains usable.
-- **External requests:** Google Fonts receives requests for IBM Plex Mono, and the Medeo CDN serves Medeo Pixel. GitHub/LinkedIn and the email protocol leave the site when activated. System monospace fallbacks remain configured if font requests fail.
+- **Preference storage:** the selected language is stored as `miras-trace-lang` in the visitor’s local storage when available. The site does not send this value to a server; storage failures are ignored and English remains usable.
+- **External requests:** Google Fonts receives requests for Inter Tight and JetBrains Mono, and the Medeo CDN (`cdn.prtner.ai`) serves Medeo Pixel. GitHub/LinkedIn and the email protocol leave the site when activated. System font fallbacks remain configured if font requests fail. The footer build stamp is a commit hash written into the HTML at packaging time; nothing is fetched to produce it.
 - **CV accuracy:** claims and figures should remain tied to the CV. No credentials, secrets, personal identifiers, or third-party personal data appear in the static site.
 - **AI authorship:** generated or AI-assisted copy must be checked against the CV and by Miras before final assessment. Translation phrasing should receive a human Kazakh/Russian review before the public launch.
 - **Security:** no form, authentication, server code, secrets, or user-generated input exists. Keep external profile links `noopener noreferrer` when opened in a new tab.
+- **Oversharing:** only professional facts are published. GPA, credit totals, phone, address, student ID and documents are omitted even though they appear in the source screenshots and CV. The Telegram channel and TikTok are described without handles, because Miras did not choose to publish them.
+- **Copyright:** every visual (graph, canvas, icons drawn with text, favicon) is original code. The only third-party assets are three fonts under SIL OFL 1.1 (inventory below). Company and product names are used only as text, with no logos or screenshots.
+- **False claims:** every metric (4,000+ meetings, 9.5M+ segments, 27 locations, 1,400+ reviews, ₸1,850,000, 650+ problems) comes from the CV and is checked by tests V-10 to V-12. The olympiad entry says "participant", not a placing. Runtime numbers (load time, MTTR, request time) are measured, not invented.
+- **Bias in generated text:** AI drafted much of the copy. Risks are inflated tone ("world-class"), stereotyped wording, and Kazakh text that is grammatical but unnatural. Mitigation: plain first-person claims backed by facts, no superlatives about other people, and a human review of the KK/RU text by Miras before launch (still pending for the 3.1–3.2 additions).
+- **Account security:** the InfinityFree, GitHub and email accounts used for publishing are protected by Miras's own credentials; no passwords, tokens or FTP details are in the repository or the submission (`04_Demo.txt` states this). Two-factor authentication on GitHub and email is recommended to Miras.
 
 ## Asset and license inventory
 
 | Asset | Source / owner | License or permission | Use |
 |---|---|---|---|
-| WebGL cursor grid and shield shader | Original project code | Created for this portfolio | Decorative hero background |
+| 2D canvas dot grid with BFS, service graph, chaos mode, x-ray overlay, spine | Original project code | Created for this portfolio | Decorative background and interface effects |
 | Layout, CSS effects, project flow diagram | Original project code | Created for this portfolio | Interface and case-study illustration |
 | `dist/favicon.svg` | Original project SVG | Created for this portfolio | Browser tab icon |
-| IBM Plex Mono font | Google Fonts delivery; font authored by IBM | IBM states the Plex family, including Mono, is distributed under the SIL Open Font License; [official IBM Plex repository](https://github.com/IBM/plex) | Interface typography; remote request with system fallback |
-| Medeo Pixel font | Medeo CDN delivery; font by DNF Studio | [Official Medeo font repository](https://github.com/DNFDEVS/medeo-font); [SIL Open Font License 1.1](https://github.com/DNFDEVS/medeo-font/blob/main/OFL.txt) | Square-pixel display style for the large hero and section headings; remote request with IBM Plex Mono fallback. The font documentation lists Russian and Kazakh alphabet coverage. |
+| Inter Tight font | Google Fonts delivery | SIL Open Font License 1.1 (Google Fonts) | Body and headings; variable weight drives the hero-name effect |
+| JetBrains Mono font | Google Fonts delivery; font by JetBrains | SIL Open Font License 1.1 | Labels, routes, code-like UI |
+| Medeo Pixel font | Medeo CDN delivery; font by DNF Studio | [Official Medeo font repository](https://github.com/DNFDEVS/medeo-font); [SIL Open Font License 1.1](https://github.com/DNFDEVS/medeo-font/blob/main/OFL.txt) | Accent only (iteration 3.1): achievement numerals and the hero name's brief "low-res" hover; remote request with JetBrains Mono fallback. Not used for paragraphs. The font documentation lists Russian and Kazakh alphabet coverage. |
 | Company/product names and text-only profile links | Respective organizations / owner | Nominative use and public profile links; no logos or screenshots copied | Text labels only |
 | Photos, icons from external libraries, certificates, client media | None | No external content included | Not applicable |
 
