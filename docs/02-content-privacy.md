@@ -39,7 +39,7 @@ Miras supplied the school name and attendance dates, course records, interests, 
 
 - **Contact exposure:** the email is public and may receive spam. There is no form, server-side submission, or analytics collection.
 - **Preference storage:** the selected language is stored as `miras-portfolio-language` in the visitor’s local storage when available. The site does not send this value to a server; storage failures are ignored and English remains usable.
-- **External requests:** Google Fonts receives a request for IBM Plex Mono; GitHub/LinkedIn and the email protocol leave the site when activated. System monospace fallback is configured if the font request fails.
+- **External requests:** Google Fonts receives requests for IBM Plex Mono and Tiny5; GitHub/LinkedIn and the email protocol leave the site when activated. System monospace fallbacks remain configured if font requests fail.
 - **CV accuracy:** claims and figures should remain tied to the CV. No credentials, secrets, personal identifiers, or third-party personal data appear in the static site.
 - **AI authorship:** generated or AI-assisted copy must be checked against the CV and by Miras before final assessment. Translation phrasing should receive a human Kazakh/Russian review before the public launch.
 - **Security:** no form, authentication, server code, secrets, or user-generated input exists. Keep external profile links `noopener noreferrer` when opened in a new tab.
@@ -52,6 +52,7 @@ Miras supplied the school name and attendance dates, course records, interests, 
 | Layout, CSS effects, project flow diagram | Original project code | Created for this portfolio | Interface and case-study illustration |
 | `dist/favicon.svg` | Original project SVG | Created for this portfolio | Browser tab icon |
 | IBM Plex Mono font | Google Fonts delivery; font authored by IBM | IBM states the Plex family, including Mono, is distributed under the SIL Open Font License; [official IBM Plex repository](https://github.com/IBM/plex) | Interface typography; remote request with system fallback |
+| Tiny5 font | Google Fonts delivery; font authored by Gissio | [Official Tiny5 repository](https://github.com/Gissio/font_Tiny5); [SIL Open Font License 1.1](https://github.com/Gissio/font_Tiny5/blob/main/OFL.txt) | Minecraft-inspired pixel display typography for headings and diagrams; remote request with IBM Plex Mono fallback |
 | Company/product names and text-only profile links | Respective organizations / owner | Nominative use and public profile links; no logos or screenshots copied | Text labels only |
 | Photos, icons from external libraries, certificates, client media | None | No external content included | Not applicable |
 

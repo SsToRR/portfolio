@@ -54,6 +54,7 @@ BRAND_OR_DATA = {
     "Arqa CC", "Robolabs AI Solutions", "AMORIX", "Kazakhtelecom", "BI Group / TOO BI Support",
     "MCP", "WebRTC", "OpenCV", "OCR", "₸1,850,000", "ICPC · 2025", "Information Systems",
     "Oskemen Bilim Innovation School for Gifted Children", "10",
+    "0", "01", "02", "03", "04", "05", "+",
 }
 OFFICIAL_COURSE_TEXT = set("""MAT1245
 Calculus 1
@@ -227,9 +228,9 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('|| "en"', I18N)
 
     def test_20_page_content_and_interaction_sources_are_separated(self) -> None:
-        self.assertIn('href="styles.css?v=11"', HTML)
-        self.assertIn('src="translations.js?v=2"', HTML)
-        self.assertIn('src="app.js?v=9"', HTML)
+        self.assertIn('href="styles.css?v=13"', HTML)
+        self.assertIn('src="translations.js?v=3"', HTML)
+        self.assertIn('src="app.js?v=10"', HTML)
 
     def test_21_webgl_animation_stops_when_idle_or_hero_is_hidden(self) -> None:
         self.assertIn("const stillAnimating", APP)
@@ -266,9 +267,9 @@ class PortfolioChecks(unittest.TestCase):
             slides = [name for name in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)]
             self.assertEqual(9, len(slides))
 
-    def test_27_ai_evidence_has_thirteen_interactions_and_decision_log(self) -> None:
+    def test_27_ai_evidence_has_fourteen_interactions_and_decision_log(self) -> None:
         evidence = (ROOT / "docs/04-ai-evidence.md").read_text(encoding="utf-8")
-        for number in range(1, 14):
+        for number in range(1, 15):
             self.assertIn(f"AI-{number:02}", evidence)
         for decision in ("### Accepted", "### Corrected", "### Rejected or withheld", "Independent AI source review"):
             self.assertIn(decision, evidence)
@@ -287,6 +288,51 @@ class PortfolioChecks(unittest.TestCase):
             "MMA", "system design", "Backend · AI · system design",
         ):
             self.assertIn(evidence, HTML)
+
+    def test_30_scroll_compiling_map_links_to_real_sections(self) -> None:
+        self.assertIn('data-portfolio-map', HTML)
+        self.assertIn('data-map-edge="work-experience"', HTML)
+        self.assertIn('node.classList.toggle("is-compiled", compiled.has(id))', APP)
+        for section in ("work", "experience", "learning", "about", "contact"):
+            self.assertIn(f'data-map-node="{section}"', HTML)
+            self.assertIn(f'id="{section}"', HTML)
+
+    def test_31_project_diagrams_show_cv_backed_pipeline_steps(self) -> None:
+        self.assertIn('class="data-river"', HTML)
+        self.assertIn('data-flow-copy', HTML)
+        self.assertIn('data-review-wall', HTML)
+        for stage in ("collect", "process", "store"):
+            self.assertIn(f'data-review-stage="{stage}"', HTML)
+        self.assertIn("Playwright automated review processing across 27 business locations.", APP)
+        self.assertIn("Redis workers handled review-processing jobs in the AI workflow.", APP)
+
+    def test_32_algorithm_garden_runs_breadth_first_search(self) -> None:
+        self.assertIn('data-algorithm-garden', HTML)
+        self.assertIn('data-garden-run', HTML)
+        self.assertIn('data-garden-reset', HTML)
+        self.assertIn("const findPath = () =>", APP)
+        self.assertIn("const queue = [start]", APP)
+        self.assertIn("const parent = new Map([[start, null]])", APP)
+        self.assertIn("reducedMotion.matches ? 0 : 18", APP)
+
+    def test_33_pixel_typography_and_language_transition_are_available(self) -> None:
+        self.assertIn("family=Tiny5", HTML)
+        self.assertIn('--pixel-font: "Tiny5"', CSS)
+        self.assertIn("body.is-language-shifting::after", CSS)
+        self.assertIn("is-language-shifting", I18N)
+
+    def test_34_added_ui_copy_has_kazakh_and_russian_translations(self) -> None:
+        for phrase in (
+            "Algorithm garden", "Breadth-first search", "Run search", "Review workflow",
+            "Portfolio map", "Many paths meet in the work I do today.",
+        ):
+            self.assertEqual(2, I18N.count(f'"{phrase}":'))
+
+    def test_35_long_pixel_headlines_scale_for_kazakh_and_russian(self) -> None:
+        self.assertIn('html[lang="kk"] h1 { font-size: clamp(3rem, 5vw, 5rem); }', CSS)
+        self.assertIn('html[lang="ru"] h1 { font-size: clamp(2.8rem, 4.6vw, 4.6rem); }', CSS)
+        self.assertIn('html[lang="kk"] h1 { font-size: clamp(2rem, 10.5vw, 3.25rem); }', CSS)
+        self.assertIn('html[lang="ru"] h1 { font-size: clamp(2rem, 9.5vw, 3.1rem); }', CSS)
 
 
 if __name__ == "__main__":

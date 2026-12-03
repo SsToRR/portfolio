@@ -5,16 +5,20 @@ Local preview
    python3 -m http.server 8000 --directory dist
 2. Open http://localhost:8000 in a desktop browser.
 3. Use EN / ҚАЗ / RU in the header to switch languages.
-4. Open Work to inspect the DapMeet flow controls and the project implementation details.
-5. Open Learning to review all four completed course terms through Spring 2026 and the separate Fall 2026 in-progress term.
-6. Open About for secondary/university education, skills, achievements, the Grade 10 Informatics Olympiad, Telegram teaching, TikTok audience, interests, and future focus.
-7. Open Contact and use the email link or Copy email button.
+4. Open Work to inspect the DapMeet five-second data river, select the Zoom / transcript / MCP stages, and expand Capture / Process / Access architecture.
+5. In the 2GIS project, inspect the 14 blocks representing 1,400 reviews plus additional volume, then select Collect, Process, and Store.
+6. In Experience, follow the branches from professional work, education, and community into the current Arqa CC role.
+7. Open Learning and run the breadth-first-search playground; use Reset to clear the visited cells and path.
+8. Open Learning to review all four completed course terms through Spring 2026 and the separate Fall 2026 in-progress term.
+9. Open About for secondary/university education, skills, achievements, the Grade 10 Informatics Olympiad, Telegram teaching, TikTok audience, interests, and future focus.
+10. Open Contact and use the email link or Copy email button.
+11. Notice the Tiny5 Minecraft-inspired pixel display headings; IBM Plex Mono remains in body copy for readability.
 
 Static host upload
 The archive portfolio-static-upload.zip contains the files with index.html at the archive root. Upload its contents to the InfinityFree account's public_html directory, enable the host's free HTTPS for the chosen free subdomain, and test the resulting public URL. Do not include any account password in the assignment.
 
 Deployment state
-The owner-only preview is at https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site, but it still shows the previous release. An InfinityFree account and chosen free subdomain were not available during this implementation. No public URL is claimed, and the public deployed-site check remains pending. The current local Chrome review covers the desktop hero/current role, Work navigation, a DapMeet flow control, Russian switching, 320px and 390px layouts, the 320px mobile menu, and zero console messages. The owner also reports that a second-person usability test succeeded and Kazakh/Russian copy was judged good; detailed records were not retained. See docs/05-testing.md for evidence and pending checks.
+The owner-only preview is at https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site, but it still shows the previous release. An InfinityFree account and chosen free subdomain were not available during this implementation. No public URL is claimed, and the public deployed-site check remains pending. The current local Chrome review covers the desktop hero, Kazakh/Russian switching, DapMeet architecture disclosure, BFS result (56 cells visited; path length 13), and 2GIS processing state. The Kazakh title touched the portfolio map in the screenshot, so locale-specific sizing was added; that last CSS change still needs a fresh browser rendering check. Earlier 320px and 390px layout checks apply to the prior version. The owner reports that a second-person usability test succeeded and Kazakh/Russian copy was judged good; detailed records were not retained. See docs/05-testing.md for evidence and pending checks.
 
 Latest browser-audit note
 The current build was reviewed in Chrome through a local HTTP server. The owner-only hosted preview still renders the older content, and public InfinityFree deployment remains pending. This local browser review does not replace keyboard-only, runtime reduced-motion, cross-browser, public-host, or human testing; see docs/05-testing.md.

@@ -105,12 +105,20 @@
   const flowDiagram = document.querySelector("[data-dapmeet-flow]");
   if (flowDiagram) {
     const flowNodes = Array.from(flowDiagram.querySelectorAll("[data-flow-step]"));
+    const flowCopy = document.querySelector("[data-flow-copy]");
+    const flowDescriptions = {
+      capture: "Browser extensions and caption channels collect live captions from Zoom and Teams.",
+      pipeline: "Batches every five seconds; PostgreSQL queries and indexes tuned for scale.",
+      search: "An MCP server exposes meetings, participants, and transcripts for Claude queries.",
+    };
     let pinnedNode = flowNodes.find((node) => node.getAttribute("aria-pressed") === "true") || flowNodes[0];
+    const translate = (message) => window.portfolioI18n?.translate(message) || message;
 
     const activateNode = (activeNode) => {
       if (!activeNode) return;
       flowDiagram.dataset.activeStep = activeNode.dataset.flowStep;
       flowNodes.forEach((node) => node.classList.toggle("flow-node-active", node === activeNode));
+      if (flowCopy) flowCopy.textContent = translate(flowDescriptions[activeNode.dataset.flowStep]);
     };
 
     flowNodes.forEach((node) => {
@@ -122,12 +130,173 @@
         activateNode(node);
       });
     });
+    window.addEventListener("portfolio:languagechange", () => activateNode(pinnedNode));
 
     flowDiagram.addEventListener("pointerleave", () => activateNode(pinnedNode));
     flowDiagram.addEventListener("focusout", (event) => {
       if (!(event.relatedTarget instanceof Node) || !flowDiagram.contains(event.relatedTarget)) {
         activateNode(pinnedNode);
       }
+    });
+  }
+
+  const reviewWall = document.querySelector("[data-review-wall]");
+  if (reviewWall) {
+    const reviewButtons = Array.from(reviewWall.querySelectorAll("[data-review-stage]"));
+    const reviewCopy = reviewWall.querySelector("[data-review-copy]");
+    const reviewDescriptions = {
+      collect: "Playwright automated review processing across 27 business locations.",
+      process: "Redis workers handled review-processing jobs in the AI workflow.",
+      store: "PostgreSQL stored the processing results.",
+    };
+    let activeStage = "collect";
+    const translate = (message) => window.portfolioI18n?.translate(message) || message;
+    const setReviewStage = (stage) => {
+      if (!reviewDescriptions[stage]) return;
+      activeStage = stage;
+      reviewWall.dataset.activeStage = stage;
+      reviewButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.reviewStage === stage)));
+      if (reviewCopy) reviewCopy.textContent = translate(reviewDescriptions[stage]);
+    };
+    reviewButtons.forEach((button) => button.addEventListener("click", () => setReviewStage(button.dataset.reviewStage)));
+    window.addEventListener("portfolio:languagechange", () => setReviewStage(activeStage));
+  }
+
+  const portfolioMap = document.querySelector("[data-portfolio-map]");
+  if (portfolioMap) {
+    const nodes = new Map(Array.from(portfolioMap.querySelectorAll("[data-map-node]"), (node) => [node.dataset.mapNode, node]));
+    const sections = Array.from(nodes.keys()).map((id) => document.getElementById(id)).filter(Boolean);
+    const edges = Array.from(portfolioMap.querySelectorAll("[data-map-edge]"));
+    const compiled = new Set();
+    let scrollFrame = 0;
+
+    const updateMap = () => {
+      scrollFrame = 0;
+      const reference = Math.min(window.innerHeight * 0.38, 300);
+      let current = sections[0];
+      sections.forEach((section) => {
+        const bounds = section.getBoundingClientRect();
+        if (bounds.top <= reference) compiled.add(section.id);
+        if (bounds.top <= reference && bounds.bottom > reference) current = section;
+      });
+
+      nodes.forEach((node, id) => {
+        node.classList.toggle("is-compiled", compiled.has(id));
+        if (id === current?.id) node.setAttribute("aria-current", "location");
+        else node.removeAttribute("aria-current");
+      });
+      edges.forEach((edge) => {
+        const [from, to] = edge.dataset.mapEdge.split("-");
+        edge.classList.toggle("is-compiled", compiled.has(from) && compiled.has(to));
+      });
+    };
+    const scheduleMapUpdate = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(updateMap);
+    };
+    nodes.get("work")?.setAttribute("aria-current", "location");
+    window.addEventListener("scroll", scheduleMapUpdate, { passive: true });
+    window.addEventListener("resize", scheduleMapUpdate, { passive: true });
+    scheduleMapUpdate();
+  }
+
+  const garden = document.querySelector("[data-algorithm-garden]");
+  if (garden) {
+    const board = garden.querySelector("[data-garden-board]");
+    const runButton = garden.querySelector("[data-garden-run]");
+    const resetButton = garden.querySelector("[data-garden-reset]");
+    const status = garden.querySelector("[data-garden-status]");
+    const result = garden.querySelector("[data-garden-result]");
+    const visitedOutput = garden.querySelector("[data-garden-visited]");
+    const lengthOutput = garden.querySelector("[data-garden-length]");
+    const columns = 10;
+    const rows = 7;
+    const start = 30;
+    const goal = 39;
+    const walls = new Set([4, 14, 24, 34, 54, 17, 27, 37, 47, 67]);
+    const cells = [];
+    let runToken = 0;
+    const translate = (message) => window.portfolioI18n?.translate(message) || message;
+
+    if (board) {
+      for (let index = 0; index < columns * rows; index += 1) {
+        const cell = document.createElement("span");
+        cell.className = "garden-cell";
+        if (walls.has(index)) cell.classList.add("is-wall");
+        if (index === start) cell.classList.add("is-start");
+        if (index === goal) cell.classList.add("is-goal");
+        board.append(cell);
+        cells.push(cell);
+      }
+    }
+
+    const clearGarden = () => cells.forEach((cell, index) => {
+      cell.classList.remove("is-visited", "is-path");
+      if (walls.has(index)) cell.classList.add("is-wall");
+    });
+    const findPath = () => {
+      const queue = [start];
+      const parent = new Map([[start, null]]);
+      const visited = [];
+      const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+      for (let head = 0; head < queue.length; head += 1) {
+        const current = queue[head];
+        visited.push(current);
+        if (current === goal) break;
+        const row = Math.floor(current / columns);
+        const column = current % columns;
+        directions.forEach(([rowStep, columnStep]) => {
+          const nextRow = row + rowStep;
+          const nextColumn = column + columnStep;
+          const next = nextRow * columns + nextColumn;
+          if (nextRow < 0 || nextRow >= rows || nextColumn < 0 || nextColumn >= columns || walls.has(next) || parent.has(next)) return;
+          parent.set(next, current);
+          queue.push(next);
+        });
+      }
+
+      const path = [];
+      if (parent.has(goal)) {
+        for (let step = goal; step !== null; step = parent.get(step)) path.push(step);
+        path.reverse();
+      }
+      return { visited, path };
+    };
+    const pause = (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
+
+    runButton?.addEventListener("click", async () => {
+      const token = ++runToken;
+      clearGarden();
+      result?.setAttribute("hidden", "");
+      if (status) status.textContent = translate("Breadth-first search is exploring the grid.");
+      if (runButton) runButton.disabled = true;
+      const { visited, path } = findPath();
+      const stepDelay = reducedMotion.matches ? 0 : 18;
+
+      for (const index of visited) {
+        if (token !== runToken) return;
+        if (index !== start && index !== goal) cells[index]?.classList.add("is-visited");
+        if (stepDelay) await pause(stepDelay);
+      }
+      for (const index of path) {
+        if (token !== runToken) return;
+        if (index !== start && index !== goal) cells[index]?.classList.add("is-path");
+        if (stepDelay) await pause(stepDelay);
+      }
+
+      if (visitedOutput) visitedOutput.textContent = String(visited.length);
+      if (lengthOutput) lengthOutput.textContent = String(Math.max(0, path.length - 1));
+      result?.removeAttribute("hidden");
+      if (status) status.textContent = translate("Breadth-first search is complete.");
+      if (runButton) runButton.disabled = false;
+    });
+
+    resetButton?.addEventListener("click", () => {
+      runToken += 1;
+      clearGarden();
+      result?.setAttribute("hidden", "");
+      if (runButton) runButton.disabled = false;
+      if (status) status.textContent = translate("Breadth-first search was reset.");
     });
   }
 

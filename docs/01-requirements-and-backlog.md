@@ -4,7 +4,7 @@
 
 **Audience:** recruiters, engineering teams, collaborators, and the course assessor.  
 **Goal:** make Miras’s Software Engineer profile, current Arqa CC role, strongest evidence, and contact route understandable on the first screen, with supporting experience and education below.  
-**In scope:** public professional portfolio content, three languages, project evidence, contact and public profiles, responsive layout, accessible navigation, cursor-reactive grid, reduced-motion fallback, and assignment documentation.  
+**In scope:** public professional portfolio content, three languages, project evidence, contact and public profiles, responsive layout, accessible navigation, cursor-reactive grid, reduced-motion fallback, interactive engineering visualizations, and assignment documentation.
 **Out of scope:** account/login, analytics, a message form or backend, private CV details, invented coursework or biographical details, and paid hosting/domain purchase.
 
 ## Constraints and risks
@@ -12,7 +12,7 @@
 - The only factual source available for biography is the supplied CV plus existing owner-approved portfolio content.
 - The assignment names InfinityFree and HTTPS. An account, selected free subdomain, upload, and public deployment are still required.
 - The CV did not include high school, university course history, hobbies, teaching-channel reach, or future study focus. Miras supplied these details on 1 December 2026; course records are shown through Spring 2026 as completed and Fall 2026 as in progress.
-- External IBM Plex Mono font loading requires a network request to Google Fonts. Local monospace fallbacks remain available.
+- IBM Plex Mono and Tiny5 font loading requires requests to Google Fonts. Local monospace fallbacks remain available; Tiny5 is a Minecraft-inspired display font rather than the game’s original font.
 - WebGL support and clipboard permissions vary by browser; neither is needed to read the content or use mail/social links.
 - On 3 December 2026, the owner reported that a second-person usability test succeeded and that the Kazakh and Russian translations were judged good. Tester/reviewer identities, task script, and detailed notes were not recorded. Teacher checkpoint feedback remains pending.
 
@@ -115,7 +115,7 @@ This is a self-audit, not teacher feedback. No teacher comments or checkpoint ap
 | 1 — Requirements | Requirements, user stories, risks, and two-iteration backlog are documented. | This plan and `submission/01_Report.pdf`; teacher review not recorded. |
 | 2 — Design | Sitemap, desktop/mobile wireframes, language sequence, component diagram, architecture, and trade-offs are documented. | `docs/03-design-architecture.md`; teacher review not recorded. |
 | 3 — Prototype | Three-language static portfolio is implemented and pushed. | `dist/`; current Chrome hero and mobile layouts were checked. |
-| 4 — Quality | 29 structural checks and JavaScript syntax checks pass. Chrome checks covered desktop and mobile, Work navigation, a DapMeet flow control, Russian switching, and the mobile menu. The owner reports successful second-person usability testing and positive Kazakh/Russian feedback. | `docs/05-testing.md`; keyboard-only, runtime reduced-motion, cross-browser, and public-host checks remain open. Detailed user-test notes were not retained. |
+| 4 — Quality | 35 structural checks pass. Chrome checked the desktop hero, Kazakh/Russian switching, DapMeet architecture, 2GIS processing state, and the BFS result. Locale-specific title sizing was adjusted after that review; its final rendering still needs a browser recheck. | `docs/05-testing.md`; keyboard-only, mobile retest, runtime reduced-motion, cross-browser, and public-host checks remain open. Detailed user-test notes were not retained. |
 | 5 — Launch | Static upload archive and demo checklist are prepared. | Public InfinityFree HTTPS deployment, live tests, screenshots, release tag, and teacher review are not complete. |
 
 Additional project-state records:

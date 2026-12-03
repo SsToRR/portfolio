@@ -5,8 +5,13 @@
 ```mermaid
 flowchart TD
   Home[Home / hero] --> Work[Selected work]
+  Home --> PortfolioMap[Scroll-to-compile portfolio map]
   Home --> Experience[Experience timeline]
+  Experience --> CareerMap[Branching work / education / community map]
   Home --> Learning[Coursework and applied learning]
+  Learning --> BFS[Breadth-first-search playground]
+  Work --> DapMeet[DapMeet data river and unfolding architecture]
+  Work --> Reviews[2GIS review-volume wall and workflow stages]
   Home --> About[About and approach]
   About --> Education[Education]
   About --> Skills[Technical skills]
@@ -26,18 +31,21 @@ Primary navigation anchors directly to Work, Experience, Learning, About, and Co
 ┌────────────────────────────────────────────────────────────────────────┐
 │ MI.     Work  Experience  Learning  About  Contact          EN ҚАЗ RU │ sticky
 ├────────────────────────────────────────────────────────────────────────┤
-│ [name / location]                               cursor-reactive grid   │
-│ Software Engineer                               shield (decorative)   │
+│ [name / location]                    scroll-to-compile route map      │
+│ Software Engineer                    cursor-reactive grid shield     │
 │ concise production engineering summary                               │
 │ [Selected work] [Contact]                                               │
 │ current Arqa role                                                       │
 ├────────────────────────────────────────────────────────────────────────┤
-│ Selected work / DapMeet case study + interactive data-flow + scale     │
-│ 2GIS automation card                     Arqa backend card              │
+│ Selected work / DapMeet data river + interactive flow + scale          │
+│ Unfoldable Capture / Process / Access architecture                      │
+│ 2GIS 1,400+ review wall + workflow stages   Arqa backend card          │
 ├────────────────────────────────────────────────────────────────────────┤
+│ Career map branches work, education, and community                      │
 │ Experience timeline                                                    │
 ├────────────────────────────────────────────────────────────────────────┤
-│ Applied-learning cards + completed course terms                       │
+│ Applied-learning cards + interactive BFS playground                    │
+│ Completed course terms                                                 │
 │ Current semester clearly marked in progress                            │
 ├────────────────────────────────────────────────────────────────────────┤
 │ About / Education                    Skills                            │
@@ -58,17 +66,22 @@ Primary navigation anchors directly to Work, Experience, Learning, About, and Co
 │ Software Engineer            │
 │ short role summary           │
 │ [Selected work]              │
+│ compact portfolio map        │
 │ current Arqa role            │
 │ grid interaction is subtle   │
 ├──────────────────────────────┤
 │ DapMeet                      │
 │ description                  │
-│ compact three-step data flow │
+│ compact three-step data river│
+│ architecture disclosure     │
 │ metrics                      │
 │ 2GIS project                 │
+│ review wall and stage buttons│
 │ Arqa project                 │
+│ branching career map         │
 │ Experience entries           │
-│ Learning cards and coursework│
+│ Learning cards, BFS, and     │
+│ coursework                   │
 │ About / education / skills   │
 │ Achievements / community     │
 │ Interests / future focus     │
@@ -102,7 +115,7 @@ flowchart LR
   HTML[dist/index.html<br/>semantic content and controls]
   CSS[dist/styles.css<br/>layout, focus, responsive, reduced motion]
   I18N[dist/translations.js<br/>locales, labels, metadata, local preference]
-  APP[dist/app.js<br/>menu, decryption, flow, copy, WebGL]
+  APP[dist/app.js<br/>menu, decryption, maps, BFS, project flows, copy, WebGL]
   Browser[Browser DOM / WebGL / Clipboard]
   Store[localStorage<br/>language only]
   External[Google Fonts / mail app / GitHub / LinkedIn]
@@ -125,5 +138,6 @@ This is a static, dependency-free site. HTML contains semantic page content and 
 1. **Keep the technical visual language, but calm the work sections.** Warm black, warm white, fine grid lines, and one lime signal color preserve the earlier identity. Cursor energy is confined to the hero; project evidence stays static and easy to scan. This gives the site a memorable opening without motion everywhere.
 2. **Use a static page rather than a framework.** The page has no dynamic data or server feature, so static HTML/CSS/JS keeps the source small and deployable to a free host. The trade-off is that localization is explicit and needs a coverage check when copy changes.
 3. **Keep the WebGL shader decorative.** The cursor shield gives depth and feedback, while all content and actions remain DOM elements. The shader resolution is capped and uses a low-power context; reduced motion removes the active cursor effect. If WebGL is unavailable, text and links still work.
-4. **Use IBM Plex Mono as a loaded font with fallbacks.** The monospaced type supports the engineering voice; using Google Fonts avoids bundling another asset, at the cost of one external request. A local monospace stack remains available.
+4. **Pair a pixel display face with readable body type.** Tiny5 gives headlines, map labels, and diagrams a Minecraft-inspired block-pixel character; it is a display font rather than the exact Minecraft game font. IBM Plex Mono stays in paragraphs, controls, and course records for reading comfort. Both fonts load from Google Fonts with local fallbacks; Tiny5 is distributed under the SIL Open Font License 1.1.
 5. **Show both formal and applied learning.** Miras supplied university course screenshots after the CV review. Four completed terms are listed through Spring 2026; the active Fall 2026 term is clearly separated. Four work-derived examples retain context beyond course names. GPA and credit totals are excluded from the public page.
+6. **Tie motion to the story.** The portfolio path compiles as sections enter view, DapMeet batches move along a data river, 2GIS stages show collection through storage, and the BFS playground animates a real shortest-path search. All sections remain directly navigable and reduced-motion behavior stays in place.

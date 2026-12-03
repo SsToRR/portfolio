@@ -178,6 +178,46 @@
       "Zoom and Teams, live captions": "Zoom және Teams, тікелей субтитрлер",
       "Transcript pipeline, five-second batches": "Транскрипт өңдеу желісі, бес секундтық топтар",
       "Search and MCP, Claude queries": "Іздеу және MCP, Claude сұраулары",
+      "Explore the portfolio": "Портфолионы шолу",
+      "Portfolio map": "Портфолио картасы",
+      "Capture": "Қабылдау",
+      "Process": "Өңдеу",
+      "Access": "Қолжетімділік",
+      "Browser extensions and caption channels collect live captions from Zoom and Teams.": "Браузер кеңейтімдері мен субтитр арналары Zoom және Teams-тен тікелей субтитрлерді алады.",
+      "Batches every five seconds; PostgreSQL queries and indexes tuned for scale.": "Деректер әр бес секунд сайын топталады; PostgreSQL сұраулары мен индекстері оңтайландырылған.",
+      "An MCP server exposes meetings, participants, and transcripts for Claude queries.": "MCP сервері Claude сұраулары үшін жиналыстарды, қатысушыларды және транскрипттерді ұсынады.",
+      "Unfold the architecture": "Архитектураны ашу",
+      "Review volume": "Пікірлер көлемі",
+      "Each block represents 100 reviews; + indicates more.": "Әр блок 100 пікірді көрсетеді; + — одан да көп.",
+      "Fourteen blocks represent 1,400 reviews, with a plus mark for additional reviews.": "14 блок 1 400 пікірді көрсетеді, + белгісі қосымша пікірлерді білдіреді.",
+      "Review workflow": "Пікірлерді өңдеу үдерісі",
+      "Collect": "Жинау",
+      "Store": "Сақтау",
+      "Playwright automated review processing across 27 business locations.": "Playwright арқылы 27 бизнес нүктесіндегі пікірлерді өңдеуді автоматтандырдым.",
+      "Redis workers handled review-processing jobs in the AI workflow.": "AI үдерісіндегі пікірлерді өңдеу тапсырмаларын Redis жұмысшылары орындады.",
+      "PostgreSQL stored the processing results.": "Өңдеу нәтижелері PostgreSQL базасында сақталды.",
+      "Work, education, and community paths": "Жұмыс, білім және қауымдастық жолдары",
+      "Many paths meet in the work I do today.": "Әртүрлі жолдар бүгінгі жұмысыма тоғысады.",
+      "Professional work": "Кәсіби жұмыс",
+      "Community": "Қауымдастық",
+      "DapMeet · 2GIS · Arqa CC": "DapMeet · 2GIS · Arqa CC",
+      "KBTU · Information Systems": "KBTU · Ақпараттық жүйелер",
+      "Olympiad · Telegram teaching": "Олимпиада · Telegram-да оқыту",
+      "Algorithm garden": "Алгоритмдер бағы",
+      "Breadth-first search": "Ені бойынша іздеу",
+      "Watch breadth-first search expand across a fixed grid, then trace a shortest path.": "Ені бойынша іздеу алгоритмінің торды зерттеп, ең қысқа жолды табуын көріңіз.",
+      "Run search": "Іздеуді бастау",
+      "Reset": "Қалпына келтіру",
+      "Visited cells": "Қаралған ұяшық",
+      "Path length": "Жол ұзындығы",
+      "Press Run search to trace breadth-first search from start to goal.": "Бастапқы нүктеден мақсатқа дейін ені бойынша іздеуді көру үшін «Іздеуді бастау» түймесін басыңыз.",
+      "Start": "Басы",
+      "Blocked": "Кедергі",
+      "Goal": "Мақсат",
+      "Breadth-first search is exploring the grid.": "Ені бойынша іздеу торды зерттеп жатыр.",
+      "Breadth-first search is complete.": "Ені бойынша іздеу аяқталды.",
+      "Breadth-first search was reset.": "Ені бойынша іздеу бастапқы күйге қайтарылды.",
+      "This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, diagrams, favicon, and interface effects are original; IBM Plex Mono and Tiny5 are loaded from Google Fonts.": "Бұл статикалық портфолиода аналитика немесе байланыс нысаны жоқ. Браузер қолдаса, таңдаған тіліңіз осы браузерде сақталады. Электрондық пошта мен профиль сілтемелері пошта қолданбасын немесе сыртқы сервистерді ашады. Тор, диаграммалар, фавикон және интерфейс әсерлері түпнұсқа; IBM Plex Mono мен Tiny5 Google Fonts арқылы жүктеледі.",
       "Social profiles": "Әлеуметтік профильдер"
     },
     ru: {
@@ -358,6 +398,46 @@
       "Zoom and Teams, live captions": "Zoom и Teams, субтитры в реальном времени",
       "Transcript pipeline, five-second batches": "Обработка транскриптов, пакеты по пять секунд",
       "Search and MCP, Claude queries": "Поиск и MCP, запросы Claude",
+      "Explore the portfolio": "Навигация по портфолио",
+      "Portfolio map": "Карта портфолио",
+      "Capture": "Сбор",
+      "Process": "Обработка",
+      "Access": "Доступ",
+      "Browser extensions and caption channels collect live captions from Zoom and Teams.": "Расширения браузера и каналы субтитров получают субтитры Zoom и Teams в реальном времени.",
+      "Batches every five seconds; PostgreSQL queries and indexes tuned for scale.": "Данные группируются каждые пять секунд; запросы и индексы PostgreSQL оптимизированы.",
+      "An MCP server exposes meetings, participants, and transcripts for Claude queries.": "MCP-сервер предоставляет Claude встречи, участников и транскрипты для запросов.",
+      "Unfold the architecture": "Развернуть архитектуру",
+      "Review volume": "Объём отзывов",
+      "Each block represents 100 reviews; + indicates more.": "Каждый блок — 100 отзывов; знак + означает больше.",
+      "Fourteen blocks represent 1,400 reviews, with a plus mark for additional reviews.": "14 блоков обозначают 1 400 отзывов, знак + — дополнительные отзывы.",
+      "Review workflow": "Обработка отзывов",
+      "Collect": "Сбор",
+      "Store": "Хранение",
+      "Playwright automated review processing across 27 business locations.": "Playwright автоматизировал обработку отзывов в 27 бизнес-точках.",
+      "Redis workers handled review-processing jobs in the AI workflow.": "Воркеры Redis обрабатывали задачи отзывов в AI-процессе.",
+      "PostgreSQL stored the processing results.": "PostgreSQL сохраняла результаты обработки.",
+      "Work, education, and community paths": "Опыт работы, образование и сообщество",
+      "Many paths meet in the work I do today.": "Разные направления сходятся в моей нынешней работе.",
+      "Professional work": "Профессиональный опыт",
+      "Community": "Сообщество",
+      "DapMeet · 2GIS · Arqa CC": "DapMeet · 2GIS · Arqa CC",
+      "KBTU · Information Systems": "КБТУ · Информационные системы",
+      "Olympiad · Telegram teaching": "Олимпиада · обучение в Telegram",
+      "Algorithm garden": "Сад алгоритмов",
+      "Breadth-first search": "Поиск в ширину",
+      "Watch breadth-first search expand across a fixed grid, then trace a shortest path.": "Посмотрите, как поиск в ширину обходит сетку и находит кратчайший путь.",
+      "Run search": "Запустить поиск",
+      "Reset": "Сбросить",
+      "Visited cells": "Посещённые ячейки",
+      "Path length": "Длина пути",
+      "Press Run search to trace breadth-first search from start to goal.": "Нажмите «Запустить поиск», чтобы увидеть, как поиск в ширину проходит от старта к цели.",
+      "Start": "Старт",
+      "Blocked": "Препятствие",
+      "Goal": "Цель",
+      "Breadth-first search is exploring the grid.": "Поиск в ширину исследует сетку.",
+      "Breadth-first search is complete.": "Поиск в ширину завершён.",
+      "Breadth-first search was reset.": "Поиск в ширину сброшен.",
+      "This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, diagrams, favicon, and interface effects are original; IBM Plex Mono and Tiny5 are loaded from Google Fonts.": "В этом статическом портфолио нет аналитики и формы обратной связи. Выбранный язык сохраняется в браузере, если это поддерживается. Ссылки на почту и профили открывают почтовое приложение или внешние сервисы. Сетка, диаграммы, фавикон и эффекты интерфейса созданы специально; IBM Plex Mono и Tiny5 загружаются через Google Fonts.",
       "Social profiles": "Профили в соцсетях"
     }
   };
@@ -378,6 +458,7 @@
   const knownTextNodes = new Map();
   const translatedAttributes = ["aria-label"];
   const languageButtons = Array.from(document.querySelectorAll("[data-language]"));
+  let languageTransitionTimer;
   const getStoredLanguage = () => {
     try { return window.localStorage.getItem("miras-portfolio-language"); } catch { return null; }
   };
@@ -386,6 +467,12 @@
 
   const applyLanguage = (requestedLanguage, persist = true) => {
     const language = Object.hasOwn(copy, requestedLanguage) ? requestedLanguage : "en";
+    const previousLanguage = document.documentElement.lang || "en";
+    if (persist && language !== previousLanguage) {
+      document.body.classList.add("is-language-shifting");
+      window.clearTimeout(languageTransitionTimer);
+      languageTransitionTimer = window.setTimeout(() => document.body.classList.remove("is-language-shifting"), 320);
+    }
     document.documentElement.lang = language;
 
     if (!knownTextNodes.size) {

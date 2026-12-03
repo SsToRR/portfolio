@@ -16,7 +16,7 @@ Then open `http://localhost:8000`. A local HTTP server is needed for browser fea
 
 - `dist/index.html` — semantic page structure and CV-backed copy.
 - `dist/styles.css` — responsive layout, interaction states, and reduced-motion handling.
-- `dist/app.js` — navigation, title decryption, project-flow interaction, email copying, and the cursor-reactive WebGL grid.
+- `dist/app.js` — navigation, title decryption, scroll-to-compile portfolio map, branching career map, DapMeet data-flow interaction, 2GIS review stages, breadth-first-search playground, email copying, and cursor-reactive WebGL grid.
 - `dist/translations.js` — English/Kazakh/Russian text, accessible labels, and language preference.
 - `dist/favicon.svg` — original SVG favicon.
 - `docs/` — requirements, design, privacy, AI evidence, and verification records.
@@ -28,7 +28,7 @@ Professional facts come from Miras’s CV and details he supplied for this assig
 
 ## Privacy and third-party assets
 
-The page contains a professional email address and public GitHub/LinkedIn links. It does not contain the CV’s private contact/address fields, analytics, a contact form, or any credentials. The selected language is stored in local storage when available. The grid, interactions, SVG favicon, and interface visuals are original. IBM Plex Mono is loaded from Google Fonts; see `docs/02-content-privacy.md` for the asset and privacy inventory.
+The page contains a professional email address and public GitHub/LinkedIn links. It does not contain the CV’s private contact/address fields, analytics, a contact form, or any credentials. The selected language is stored in local storage when available. The grid, interactions, SVG favicon, and interface visuals are original. Tiny5 supplies Minecraft-inspired pixel display headings, while IBM Plex Mono keeps body copy readable. Both fonts load from Google Fonts; see `docs/02-content-privacy.md` for the asset, license, and privacy inventory.
 
 ## Deployment status
 

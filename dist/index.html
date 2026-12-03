@@ -13,10 +13,10 @@
     <link rel="icon" href="favicon.svg" type="image/svg+xml" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=11" />
-    <script src="translations.js?v=2" defer></script>
-    <script src="app.js?v=9" defer></script>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Tiny5&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=13" />
+    <script src="translations.js?v=3" defer></script>
+    <script src="app.js?v=10" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -62,6 +62,22 @@
             </div>
             <p class="hero-availability"><span class="availability-dot" aria-hidden="true"></span>Open to remote and international opportunities</p>
           </div>
+          <nav class="portfolio-map" data-portfolio-map aria-label="Portfolio map">
+            <p class="portfolio-map-heading">Explore the portfolio</p>
+            <svg class="portfolio-map-wires" viewBox="0 0 420 430" aria-hidden="true" focusable="false">
+              <path data-map-edge="work-experience" d="M112 73 C207 64 212 108 306 119" />
+              <path data-map-edge="experience-learning" d="M307 151 C303 203 191 195 158 248" />
+              <path data-map-edge="learning-about" d="M167 275 C224 303 270 296 309 327" />
+              <path data-map-edge="about-contact" d="M305 358 C269 398 175 392 141 406" />
+            </svg>
+            <div class="portfolio-map-nodes">
+              <a class="portfolio-map-node" data-map-node="work" href="#work"><span>01</span>Work</a>
+              <a class="portfolio-map-node" data-map-node="experience" href="#experience"><span>02</span>Experience</a>
+              <a class="portfolio-map-node" data-map-node="learning" href="#learning"><span>03</span>Learning</a>
+              <a class="portfolio-map-node" data-map-node="about" href="#about"><span>04</span>About</a>
+              <a class="portfolio-map-node" data-map-node="contact" href="#contact"><span>05</span>Contact</a>
+            </div>
+          </nav>
           <a class="scroll-cue" href="#work">Selected work</a>
         </section>
 
@@ -84,11 +100,11 @@
                   <li>Python</li><li>FastAPI</li><li>PostgreSQL</li><li>Redis</li><li>WebRTC</li><li>MCP</li>
                 </ul>
                 <details class="case-study">
-                  <summary>Implementation details</summary>
+                  <summary>Unfold the architecture</summary>
                   <div class="case-study-grid">
-                    <div><h4>Problem</h4><p>Capture live captions from Zoom and Microsoft Teams and process growing transcript volumes reliably.</p></div>
-                    <div><h4>Implementation</h4><p>Connected browser extensions, WebRTC, and internal caption channels. Batched transcript segments every five seconds and tuned PostgreSQL queries and indexes.</p></div>
-                    <div><h4>Integration</h4><p>Built an MCP server exposing meetings, participants, and transcripts to Claude for natural-language questions.</p></div>
+                    <div><h4>Capture</h4><p>Capture live captions from Zoom and Microsoft Teams and process growing transcript volumes reliably.</p></div>
+                    <div><h4>Process</h4><p>Connected browser extensions, WebRTC, and internal caption channels. Batched transcript segments every five seconds and tuned PostgreSQL queries and indexes.</p></div>
+                    <div><h4>Access</h4><p>Built an MCP server exposing meetings, participants, and transcripts to Claude for natural-language questions.</p></div>
                   </div>
                 </details>
               </div>
@@ -106,7 +122,8 @@
                     <strong>Search + MCP</strong><span>Claude queries</span>
                   </button>
                 </div>
-                <p class="visual-note">Live captions become searchable data for natural-language access.</p>
+                <div class="data-river" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                <p class="visual-note" data-flow-copy role="status" aria-live="polite">Batches every five seconds; PostgreSQL queries and indexes tuned for scale.</p>
               </div>
             </div>
             <div class="project-stats" aria-label="DapMeet scale">
@@ -129,6 +146,19 @@
               <div class="project-outcome">
                 <div><strong>27</strong><span>business locations</span></div>
                 <div><strong>1,400+</strong><span>reviews processed</span></div>
+              </div>
+              <div class="review-wall" data-review-wall data-active-stage="collect">
+                <div class="review-wall-heading"><strong>Review volume</strong><span>Each block represents 100 reviews; + indicates more.</span></div>
+                <div class="review-wall-tiles" role="img" aria-label="Fourteen blocks represent 1,400 reviews, with a plus mark for additional reviews.">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span class="review-wall-more">+</span>
+                </div>
+                <div class="review-stages" role="group" aria-label="Review workflow">
+                  <button type="button" data-review-stage="collect" aria-pressed="true">Collect</button>
+                  <button type="button" data-review-stage="process" aria-pressed="false">Process</button>
+                  <button type="button" data-review-stage="store" aria-pressed="false">Store</button>
+                </div>
+                <p class="review-stage-copy" data-review-copy role="status" aria-live="polite">Playwright automated review processing across 27 business locations.</p>
               </div>
               <details class="case-study">
                 <summary>Implementation details</summary>
@@ -172,6 +202,21 @@
               <h2 id="experience-title">Where I’ve<br /><span>worked.</span></h2>
             </div>
             <p class="section-intro">Software engineering, product delivery, and data work across teams in Kazakhstan and remote contracts.</p>
+          </div>
+
+          <div class="career-map" data-reveal role="group" aria-label="Work, education, and community paths">
+            <p class="career-map-caption">Many paths meet in the work I do today.</p>
+            <svg class="career-map-wires" viewBox="0 0 900 190" aria-hidden="true" focusable="false">
+              <path d="M150 60 C170 110 365 97 450 146" />
+              <path d="M450 60 L450 146" />
+              <path d="M750 60 C730 110 535 97 450 146" />
+            </svg>
+            <div class="career-map-branches">
+              <a href="#work"><span>Professional work</span><strong>DapMeet · 2GIS · Arqa CC</strong></a>
+              <a href="#about"><span>Education</span><strong>KBTU · Information Systems</strong></a>
+              <a href="#about"><span>Community</span><strong>Olympiad · Telegram teaching</strong></a>
+            </div>
+            <div class="career-map-current"><span>Current role</span><strong>Software Engineer · Arqa CC</strong></div>
           </div>
 
           <div class="timeline">
@@ -252,6 +297,27 @@
               <h3>Shipping and operations</h3>
               <p>Built admin tools, payment integrations, CI workflows, and production features; used logs to diagnose and resolve issues.</p>
             </article>
+          </div>
+
+          <div class="algorithm-garden" data-algorithm-garden data-reveal>
+            <div class="algorithm-garden-copy">
+              <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Algorithm garden</p>
+              <h3>Breadth-first search</h3>
+              <p>Watch breadth-first search expand across a fixed grid, then trace a shortest path.</p>
+              <div class="garden-actions">
+                <button class="button button-primary" type="button" data-garden-run>Run search</button>
+                <button class="button button-secondary" type="button" data-garden-reset>Reset</button>
+              </div>
+              <div class="garden-result" data-garden-result hidden>
+                <div><span>Visited cells</span><strong data-garden-visited>0</strong></div>
+                <div><span>Path length</span><strong data-garden-length>0</strong></div>
+              </div>
+              <p class="garden-status" data-garden-status role="status" aria-live="polite">Press Run search to trace breadth-first search from start to goal.</p>
+            </div>
+            <div class="garden-board-wrap">
+              <div class="garden-board" data-garden-board aria-hidden="true"></div>
+              <div class="garden-legend"><span><i class="garden-key garden-key-start"></i>Start</span><span><i class="garden-key garden-key-wall"></i>Blocked</span><span><i class="garden-key garden-key-goal"></i>Goal</span></div>
+            </div>
           </div>
 
           <div class="coursework-block" data-reveal>
@@ -412,7 +478,7 @@
         <a href="mailto:miras.ibraev.10@mail.ru">miras.ibraev.10@mail.ru</a>
       </footer>
       <div class="privacy-note section-wrap">
-        <p><strong>Privacy &amp; assets.</strong> This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, interaction, favicon, and interface visuals are original; IBM Plex Mono is loaded from Google Fonts.</p>
+        <p><strong>Privacy &amp; assets.</strong> This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, diagrams, favicon, and interface effects are original; IBM Plex Mono and Tiny5 are loaded from Google Fonts.</p>
       </div>
     </div>
   </body>
