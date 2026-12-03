@@ -12,7 +12,7 @@ Local preview
 8. Open Learning to review all four completed course terms through Spring 2026 and the separate Fall 2026 in-progress term.
 9. Open About for secondary/university education, skills, achievements, the Grade 10 Informatics Olympiad, Telegram teaching, TikTok audience, interests, and future focus.
 10. Open Contact and use the email link or Copy email button.
-11. Notice the Tiny5 Minecraft-inspired pixel display headings; IBM Plex Mono remains in body copy for readability.
+11. Notice the square-pixel hero and section headings; IBM Plex Mono remains on project titles, labels, controls, and body copy for readability.
 
 Static host upload
 The archive portfolio-static-upload.zip contains the files with index.html at the archive root. Upload its contents to the InfinityFree account's public_html directory, enable the host's free HTTPS for the chosen free subdomain, and test the resulting public URL. Do not include any account password in the assignment.

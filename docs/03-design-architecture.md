@@ -118,7 +118,7 @@ flowchart LR
   APP[dist/app.js<br/>menu, decryption, maps, BFS, project flows, copy, WebGL]
   Browser[Browser DOM / WebGL / Clipboard]
   Store[localStorage<br/>language only]
-  External[Google Fonts / mail app / GitHub / LinkedIn]
+  External[Google Fonts / Medeo CDN / mail app / GitHub / LinkedIn]
   HTML --> CSS
   HTML --> I18N
   HTML --> APP
@@ -138,6 +138,6 @@ This is a static, dependency-free site. HTML contains semantic page content and 
 1. **Keep the technical visual language, but calm the work sections.** Warm black, warm white, fine grid lines, and one lime signal color preserve the earlier identity. Cursor energy is confined to the hero; project evidence stays static and easy to scan. This gives the site a memorable opening without motion everywhere.
 2. **Use a static page rather than a framework.** The page has no dynamic data or server feature, so static HTML/CSS/JS keeps the source small and deployable to a free host. The trade-off is that localization is explicit and needs a coverage check when copy changes.
 3. **Keep the WebGL shader decorative.** The cursor shield gives depth and feedback, while all content and actions remain DOM elements. The shader resolution is capped and uses a low-power context; reduced motion removes the active cursor effect. If WebGL is unavailable, text and links still work.
-4. **Pair a pixel display face with readable body type.** Tiny5 gives headlines, map labels, and diagrams a Minecraft-inspired block-pixel character; it is a display font rather than the exact Minecraft game font. IBM Plex Mono stays in paragraphs, controls, and course records for reading comfort. Both fonts load from Google Fonts with local fallbacks; Tiny5 is distributed under the SIL Open Font License 1.1.
+4. **Keep the pixel effect on the big type.** Medeo Pixel uses square pixel shapes for the hero and section headings. IBM Plex Mono stays on paragraphs, project titles, controls, and labels so dense information remains easy to read. Medeo’s documentation lists Kazakh and Russian alphabet coverage, and the font is distributed under the SIL Open Font License 1.1. Both font faces have local system fallbacks; IBM Plex Mono loads from Google Fonts and Medeo Pixel from its CDN.
 5. **Show both formal and applied learning.** Miras supplied university course screenshots after the CV review. Four completed terms are listed through Spring 2026; the active Fall 2026 term is clearly separated. Four work-derived examples retain context beyond course names. GPA and credit totals are excluded from the public page.
 6. **Tie motion to the story.** The portfolio path compiles as sections enter view, DapMeet batches move along a data river, 2GIS stages show collection through storage, and the BFS playground animates a real shortest-path search. All sections remain directly navigable and reduced-motion behavior stays in place.

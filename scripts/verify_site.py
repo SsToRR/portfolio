@@ -228,8 +228,8 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('|| "en"', I18N)
 
     def test_20_page_content_and_interaction_sources_are_separated(self) -> None:
-        self.assertIn('href="styles.css?v=13"', HTML)
-        self.assertIn('src="translations.js?v=3"', HTML)
+        self.assertIn('href="styles.css?v=14"', HTML)
+        self.assertIn('src="translations.js?v=4"', HTML)
         self.assertIn('src="app.js?v=10"', HTML)
 
     def test_21_webgl_animation_stops_when_idle_or_hero_is_hidden(self) -> None:
@@ -267,9 +267,9 @@ class PortfolioChecks(unittest.TestCase):
             slides = [name for name in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)]
             self.assertEqual(9, len(slides))
 
-    def test_27_ai_evidence_has_fourteen_interactions_and_decision_log(self) -> None:
+    def test_27_ai_evidence_has_fifteen_interactions_and_decision_log(self) -> None:
         evidence = (ROOT / "docs/04-ai-evidence.md").read_text(encoding="utf-8")
-        for number in range(1, 15):
+        for number in range(1, 16):
             self.assertIn(f"AI-{number:02}", evidence)
         for decision in ("### Accepted", "### Corrected", "### Rejected or withheld", "Independent AI source review"):
             self.assertIn(decision, evidence)
@@ -316,8 +316,11 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn("reducedMotion.matches ? 0 : 18", APP)
 
     def test_33_pixel_typography_and_language_transition_are_available(self) -> None:
-        self.assertIn("family=Tiny5", HTML)
-        self.assertIn('--pixel-font: "Tiny5"', CSS)
+        self.assertIn("https://cdn.prtner.ai/1.1.0/medeo.css", HTML)
+        self.assertIn('--pixel-font: "Medeo Pixel"', CSS)
+        self.assertIn('font-variation-settings: "ELSH" 1', CSS)
+        self.assertNotIn("Tiny5", HTML + CSS)
+        self.assertIn("IBM Plex Mono remains on", (ROOT / "README.md").read_text(encoding="utf-8"))
         self.assertIn("body.is-language-shifting::after", CSS)
         self.assertIn("is-language-shifting", I18N)
 
@@ -329,10 +332,10 @@ class PortfolioChecks(unittest.TestCase):
             self.assertEqual(2, I18N.count(f'"{phrase}":'))
 
     def test_35_long_pixel_headlines_scale_for_kazakh_and_russian(self) -> None:
-        self.assertIn('html[lang="kk"] h1 { font-size: clamp(3rem, 5vw, 5rem); }', CSS)
-        self.assertIn('html[lang="ru"] h1 { font-size: clamp(2.8rem, 4.6vw, 4.6rem); }', CSS)
-        self.assertIn('html[lang="kk"] h1 { font-size: clamp(2rem, 10.5vw, 3.25rem); }', CSS)
-        self.assertIn('html[lang="ru"] h1 { font-size: clamp(2rem, 9.5vw, 3.1rem); }', CSS)
+        self.assertIn('html[lang="kk"] h1 { font-size: clamp(2.65rem, 4.6vw, 4.5rem); }', CSS)
+        self.assertIn('html[lang="ru"] h1 { font-size: clamp(2.6rem, 4.4vw, 4.35rem); }', CSS)
+        self.assertIn('html[lang="kk"] h1 { font-size: clamp(1.9rem, 9.1vw, 3rem); }', CSS)
+        self.assertIn('html[lang="ru"] h1 { font-size: clamp(1.9rem, 8.9vw, 2.9rem); }', CSS)
 
 
 if __name__ == "__main__":

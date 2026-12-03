@@ -116,17 +116,25 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My prompt:** “1, 2, 3, 11, 5, 12, 16. Also, make the font like in minecraft.” I selected those numbered ideas from the brainstorm: DapMeet data river, algorithm garden, unfolding architecture, branching career map, scroll-to-compile page map, 2GIS review wall, and language transition.
 
-**Outcome summary:** I added a linked portfolio path that responds to scroll progress, a work/education/community career map, DapMeet’s moving data-flow and architecture disclosure, an interactive review-volume wall with workflow controls, and a breadth-first-search grid that returns a shortest path. The locale switch uses a brief grid transition. Tiny5 is used for pixel-style display headings and IBM Plex Mono remains in body copy. I adjusted Kazakh and Russian title sizes after seeing the localized Kazakh title overlap the map in Chrome.
+**Outcome summary:** I added the scroll-linked portfolio path, a work/education/community career map, DapMeet’s data river and architecture disclosure, the 2GIS review wall, the BFS playground, and the language transition. Tiny5 was my first display face. I adjusted the Kazakh and Russian title sizes after seeing the Kazakh title overlap the map in Chrome.
 
 **My evaluation:** Accepted after reviewing the English, Kazakh, and Russian states and testing the BFS and disclosure controls in local Chrome. The current layout fix is source-checked; its mobile rendering remains to be reviewed. Evidence: `dist/index.html`, `dist/styles.css`, `dist/app.js`, `dist/translations.js`, and `docs/05-testing.md`.
+
+### AI-15 - Readable pixel typography
+
+**My prompt:** “The font is unreadable. Make it pixelated, but readable too.”
+
+**Outcome summary:** I replaced Tiny5 with square-shaped Medeo Pixel for the hero and section headings. IBM Plex Mono now handles paragraphs, project titles, map labels, and controls. I adjusted title sizes for the new face; the license and language coverage are recorded in the asset inventory.
+
+**My evaluation:** The source change and structural checks pass. I could not visually confirm the final rendering in this run because the browser access host was unavailable, so desktop and localized mobile typography remain to be checked. Evidence: `dist/index.html`, `dist/styles.css`, `docs/02-content-privacy.md`, and `docs/05-testing.md`.
 
 ## Decisions on AI suggestions
 
 ### Accepted
 
 1. I kept one cursor-reactive hero and calm project sections.
-2. I chose Tiny5 for a Minecraft-inspired pixel display style and kept IBM Plex Mono for readable body copy.
-3. I used clear project evidence, accessible focus states, reduced motion, and larger touch targets.
+2. After the user found Tiny5 hard to read, I limited Medeo Pixel to large headings and kept IBM Plex Mono for supporting text.
+3. I retained project evidence, visible focus, reduced motion, and 44px touch targets.
 
 ### Corrected
 
@@ -135,12 +143,9 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 ### Rejected or withheld
 
-1. I supplied missing personal facts myself and omitted GPA; I did not invent social links or teacher feedback.
-2. I recorded the local browser pass and owner-reported usability/language feedback without claiming a public launch.
-3. I did not retry the owner-only preview write after automatic approval review rejected it.
+1. I supplied personal facts myself, omitted GPA, and did not invent profile links or teacher feedback.
+2. I reported the preview and deployment limits without claiming a public launch or retrying the blocked preview write.
 
 ## Independent AI source review
 
-An independent AI source reviewer checked the HTML, CSS, JavaScript, translations, and tests. I did not retain its model/version or timestamp. It found idle WebGL repainting, small tap targets, a skip link that did not focus `<main>`, and unguarded ResizeObserver use. I fixed these with idle/off-screen pausing, a static grid fallback, 44px targets, a focusable `<main>`, and a resize fallback. The reviewer did not edit files.
-
-After those changes, 27 earlier checks passed; the suite then passed 34/34 with JavaScript parsing. This update adds a language-specific title-size check, bringing the suite to 35 cases. Current Chrome checks covered the desktop hero, the Kazakh and Russian switches, DapMeet architecture disclosure, and BFS completion. The source and screenshot showed the Kazakh title/map overlap; the updated responsive rule has not yet received a fresh browser check. Public hosting, mobile review of this change, keyboard, reduced-motion runtime, and cross-browser checks remain open. Usability and language-review results are owner-reported; detailed records were not retained.
+An independent read-only source review found idle WebGL work, small touch targets, a skip link that did not focus `<main>`, and unguarded ResizeObserver use. I fixed these in the source; the reviewer did not edit files. See `docs/05-testing.md` for the evidence and remaining checks.

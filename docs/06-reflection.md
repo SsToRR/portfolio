@@ -1,4 +1,4 @@
-# Reflection draft (577 words)
+# Reflection draft
 
 **Prepared in my voice from the project record. I should review it and change any statement that does not match my experience before submitting.**
 
@@ -6,7 +6,7 @@ I began with a content problem: the portfolio needed to make my Software Enginee
 
 The project also showed why a CV and an assignment brief do not always contain the same information. My CV includes my university program and applied work, but I had to supply my high school, course history, interests, teaching activity, and future focus separately. I added Oskemen Bilim Innovation School and its dates, along with my KBTU coursework through Spring 2026. I kept Fall 2026 in a separate in-progress group so that current classes are not presented as completed. The course section shows official course names and codes; the surrounding headings follow the selected site language. I left GPA and credit totals off the public portfolio.
 
-For the visual direction, I kept warm black, lime, and a fine grid. The cursor shield and decryption set the opening; Tiny5 supplies Minecraft-inspired pixel headings, while IBM Plex Mono keeps body copy readable. I extended the programming theme with a page-progress map, career branches for work, education, and community, a DapMeet data river, a 2GIS review wall, and a breadth-first-search playground. The project evidence stays easy to scan. A static implementation avoids accounts and live data and keeps HTML, CSS, interactions, and translation separate; the trade-off is checking each copy change in three languages.
+For the visual direction, I kept warm black, lime, and a fine grid. The cursor shield and decryption set the opening. After I found the first pixel font hard to read, I switched to Medeo Pixel for the large hero and section headings only; IBM Plex Mono stays on project names, labels, controls, and body copy. I extended the programming theme with a page-progress map, career branches for work, education, and community, a DapMeet data river, a 2GIS review wall, and a breadth-first-search playground. The project evidence stays easy to scan. A static implementation avoids accounts and live data and keeps HTML, CSS, interactions, and translation separate; the trade-off is checking each copy change in three languages.
 
 The assignment’s Kazakh, Russian, and English requirement expanded the work beyond translating a few headings. Navigation, project descriptions, metadata, accessible labels, and button feedback all need to follow the selected language. The language choice is stored only in the visitor’s browser when storage is available. I also added my teaching channel, TikTok audience, sports and technical interests, Informatics Olympiad participation, and goal to develop deeper expertise in backend engineering, AI, and system design. I kept contact simple: a mail link, a copy button, and public profiles instead of a form that would collect submitted messages.
 

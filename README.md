@@ -28,7 +28,7 @@ Professional facts come from Miras’s CV and details he supplied for this assig
 
 ## Privacy and third-party assets
 
-The page contains a professional email address and public GitHub/LinkedIn links. It does not contain the CV’s private contact/address fields, analytics, a contact form, or any credentials. The selected language is stored in local storage when available. The grid, interactions, SVG favicon, and interface visuals are original. Tiny5 supplies Minecraft-inspired pixel display headings, while IBM Plex Mono keeps body copy readable. Both fonts load from Google Fonts; see `docs/02-content-privacy.md` for the asset, license, and privacy inventory.
+The page contains a professional email address and public GitHub/LinkedIn links. It does not contain the CV’s private contact/address fields, analytics, a contact form, or any credentials. The selected language is stored in local storage when available. The grid, interactions, SVG favicon, and interface visuals are original. Medeo Pixel supplies square-pixel display headings, while IBM Plex Mono remains on paragraphs, project titles, labels, and controls for readability. See `docs/02-content-privacy.md` for the font source, license, and privacy inventory.
 
 ## Deployment status
 

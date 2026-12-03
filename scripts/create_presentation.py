@@ -126,7 +126,7 @@ slides = [
      "callouts": [
          ("INTERACTIVE MAPS", "The portfolio path marks visited sections. A branching career map connects work, education, and community."),
          ("PROJECT DATA FLOWS", "DapMeet combines a moving data river and unfolding architecture; 2GIS shows review volume and workflow stages."),
-         ("PIXEL + ALGORITHM", "Tiny5 gives headings a Minecraft-inspired display style. A real BFS demo finds a shortest path; IBM Plex Mono keeps copy readable."),
+         ("PIXEL + ALGORITHM", "Square-pixel Medeo headings add the Minecraft-inspired feel; IBM Plex Mono keeps supporting text readable. The BFS demo finds a shortest path."),
      ]},
     {"kicker": "Development history", "title": "Development milestones",
      "body": [

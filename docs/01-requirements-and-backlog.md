@@ -12,7 +12,7 @@
 - The only factual source available for biography is the supplied CV plus existing owner-approved portfolio content.
 - The assignment names InfinityFree and HTTPS. An account, selected free subdomain, upload, and public deployment are still required.
 - The CV did not include high school, university course history, hobbies, teaching-channel reach, or future study focus. Miras supplied these details on 1 December 2026; course records are shown through Spring 2026 as completed and Fall 2026 as in progress.
-- IBM Plex Mono and Tiny5 font loading requires requests to Google Fonts. Local monospace fallbacks remain available; Tiny5 is a Minecraft-inspired display font rather than the game’s original font.
+- IBM Plex Mono loads from Google Fonts and Medeo Pixel from the Medeo font CDN. Local monospace fallbacks remain available if either request fails. Medeo Pixel uses a square pixel shape and supports the page’s English, Russian, and Kazakh text.
 - WebGL support and clipboard permissions vary by browser; neither is needed to read the content or use mail/social links.
 - On 3 December 2026, the owner reported that a second-person usability test succeeded and that the Kazakh and Russian translations were judged good. Tester/reviewer identities, task script, and detailed notes were not recorded. Teacher checkpoint feedback remains pending.
 

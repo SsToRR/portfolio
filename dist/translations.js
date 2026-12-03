@@ -217,7 +217,7 @@
       "Breadth-first search is exploring the grid.": "Ені бойынша іздеу торды зерттеп жатыр.",
       "Breadth-first search is complete.": "Ені бойынша іздеу аяқталды.",
       "Breadth-first search was reset.": "Ені бойынша іздеу бастапқы күйге қайтарылды.",
-      "This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, diagrams, favicon, and interface effects are original; IBM Plex Mono and Tiny5 are loaded from Google Fonts.": "Бұл статикалық портфолиода аналитика немесе байланыс нысаны жоқ. Браузер қолдаса, таңдаған тіліңіз осы браузерде сақталады. Электрондық пошта мен профиль сілтемелері пошта қолданбасын немесе сыртқы сервистерді ашады. Тор, диаграммалар, фавикон және интерфейс әсерлері түпнұсқа; IBM Plex Mono мен Tiny5 Google Fonts арқылы жүктеледі.",
+      "This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, diagrams, favicon, and interface effects are original; IBM Plex Mono loads from Google Fonts and Medeo Pixel loads from the Medeo font CDN.": "Бұл статикалық портфолиода аналитика немесе байланыс нысаны жоқ. Браузер қолдаса, таңдаған тіліңіз осы браузерде сақталады. Электрондық пошта мен профиль сілтемелері пошта қолданбасын немесе сыртқы сервистерді ашады. Тор, диаграммалар, фавикон және интерфейс әсерлері түпнұсқа; IBM Plex Mono Google Fonts, ал Medeo Pixel Medeo қаріп CDN-і арқылы жүктеледі.",
       "Social profiles": "Әлеуметтік профильдер"
     },
     ru: {
@@ -437,7 +437,7 @@
       "Breadth-first search is exploring the grid.": "Поиск в ширину исследует сетку.",
       "Breadth-first search is complete.": "Поиск в ширину завершён.",
       "Breadth-first search was reset.": "Поиск в ширину сброшен.",
-      "This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, diagrams, favicon, and interface effects are original; IBM Plex Mono and Tiny5 are loaded from Google Fonts.": "В этом статическом портфолио нет аналитики и формы обратной связи. Выбранный язык сохраняется в браузере, если это поддерживается. Ссылки на почту и профили открывают почтовое приложение или внешние сервисы. Сетка, диаграммы, фавикон и эффекты интерфейса созданы специально; IBM Plex Mono и Tiny5 загружаются через Google Fonts.",
+      "This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The grid, diagrams, favicon, and interface effects are original; IBM Plex Mono loads from Google Fonts and Medeo Pixel loads from the Medeo font CDN.": "В этом статическом портфолио нет аналитики и формы обратной связи. Выбранный язык сохраняется в браузере, если это поддерживается. Ссылки на почту и профили открывают почтовое приложение или внешние сервисы. Сетка, диаграммы, фавикон и эффекты интерфейса созданы специально; IBM Plex Mono загружается через Google Fonts, а Medeo Pixel — через CDN шрифта Medeo.",
       "Social profiles": "Профили в соцсетях"
     }
   };
