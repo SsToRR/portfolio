@@ -253,7 +253,22 @@
       "Taught programming, algorithms, and data structures to grades 7–8 through lessons, problem-solving, Q&A, and motivational sessions. Several students placed in republican and international olympiads.": "7–8-сынып оқушыларына бағдарламалау, алгоритмдер және деректер құрылымдарын үйреттім: сабақ өткізіп, есептерді талдадым, сұрақтарға жауап беріп, мотивациялық кездесулер ұйымдастырдым. Бірнеше оқушым республикалық және халықаралық олимпиадаларда орын алды.",
       "Oskemen, Kazakhstan": "Өскемен, Қазақстан",
       "Face recognition": "Бетті тану"
-    },
+
+      "Engineering map": "Инженерлік сызба",
+      "Three systems.": "Үш жүйе.",
+      "Three real outcomes.": "Үш нақты нәтиже.",
+      "Review automation": "Пікірлерді автоматтандыру",
+      "Mobile app backend": "Мобильді қосымшаның серверлік бөлігі",
+      "Choose a system to inspect its architecture and implementation.": "Архитектурасы мен іске асырылуын көру үшін жүйені таңдаңыз.",
+      "Request résumé": "Түйіндеме сұрату",
+      "Selected work systems": "Таңдаулы жұмыс жүйелері",
+      "DapMeet platform scale": "DapMeet платформасының ауқымы",
+      "24 courses": "24 пән",
+      "Completed coursework": "Аяқталған пәндер",
+      "A small algorithm lab and university coursework through Spring 2026.": "Алгоритмдер бойынша шағын зертхана және 2026 жылғы көктемгі семестрге дейін аяқталған пәндер.",
+      "Built production features for DapMeet, a meeting platform with around 500 users and 150 monthly active users. I shipped live caption capture for Zoom and Teams, searchable transcripts, and an MCP server for asking Claude about meeting data.": "Шамамен 500 пайдаланушысы және айына 150 белсенді пайдаланушысы бар DapMeet жиналыс платформасына өндірістік мүмкіндіктер қостым. Zoom мен Teams-тен тікелей субтитрлерді алуды, ізделетін транскрипттерді және жиналыс деректері туралы Claude-тан сұрауға арналған MCP серверін іске қостым.",
+      "Replaced one request per transcript segment with five-second batches, reducing backend load and resolving crashes under heavy traffic. Tuned PostgreSQL queries and indexes for more than 9.5 million segments.": "Әр транскрипт бөлігіне жеке сұрау жіберудің орнына бес секундтық топтауды енгізіп, серверге түсетін жүктемені азайттым және жоғары трафик кезіндегі істен шығуларды шештім. 9,5 миллионнан астам бөлікке арналған PostgreSQL сұраулары мен индекстерін оңтайландырдым.",
+      "This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The system map, diagrams, favicon, and scanline texture are original. Space Mono is loaded from Google Fonts.": "Бұл статикалық портфолиода аналитика немесе байланыс нысаны жоқ. Қолдау болса, таңдалған тіл осы браузерде сақталады. Электрондық пошта мен профиль сілтемелері пошта қолданбасын немесе сыртқы сервистерді ашады. Жүйелер картасы, диаграммалар, фавикон және экран сызықтарының текстурасы осы сайтқа арнап жасалған. Space Mono қарпі Google Fonts арқылы жүктеледі.",    },
     ru: {
       "Miras Ibrayev — Software Engineer": "Мирас Ибраев — инженер-программист",
       "Skip to content": "Перейти к содержимому",
@@ -381,7 +396,7 @@
       "Regional IT startup exhibition": "Региональная выставка IT-стартапов",
       "School safety AI · Python, OpenCV, face recognition, OCR · ₸1,850,000 grant": "AI для безопасности школы · Python, OpenCV, распознавание лиц, OCR · грант ₸1 850 000",
       "University coursework": "Университетские дисциплины",
-      "Completed through Spring 2026": "Завершённые дисциплины по весенний семестр 2026 года включительно",
+      "Completed through Spring 2026": "Дисциплины, завершённые по итогам весеннего семестра 2026 года",
       "2024–2025 (Fall)": "2024–2025 (Осенний семестр)",
       "2024–2025 (Spring)": "2024–2025 (Весенний семестр)",
       "2025–2026 (Fall)": "2025–2026 (Осенний семестр)",
@@ -507,6 +522,21 @@
       "Taught programming, algorithms, and data structures to grades 7–8 through lessons, problem-solving, Q&A, and motivational sessions. Several students placed in republican and international olympiads.": "Обучал учеников 7–8 классов программированию, алгоритмам и структурам данных: проводил занятия, разбирал задачи, отвечал на вопросы и организовывал мотивационные встречи. Несколько учеников заняли места на республиканских и международных олимпиадах.",
       "Oskemen, Kazakhstan": "Усть-Каменогорск, Казахстан",
       "Face recognition": "Распознавание лиц"
+      "Engineering map": "Инженерная схема",
+      "Three systems.": "Три системы.",
+      "Three real outcomes.": "Три понятных результата.",
+      "Review automation": "Автоматизация отзывов",
+      "Mobile app backend": "Серверная часть мобильного приложения",
+      "Choose a system to inspect its architecture and implementation.": "Выберите систему, чтобы посмотреть её архитектуру и реализацию.",
+      "Request résumé": "Запросить резюме",
+      "Selected work systems": "Системы из избранных проектов",
+      "DapMeet platform scale": "Масштаб платформы DapMeet",
+      "24 courses": "24 дисциплины",
+      "Completed coursework": "Пройденные дисциплины",
+      "A small algorithm lab and university coursework through Spring 2026.": "Небольшая лаборатория алгоритмов и краткий список дисциплин, завершённых по итогам весеннего семестра 2026 года.",
+      "Built production features for DapMeet, a meeting platform with around 500 users and 150 monthly active users. I shipped live caption capture for Zoom and Teams, searchable transcripts, and an MCP server for asking Claude about meeting data.": "Разрабатывал рабочие функции DapMeet — платформы для встреч примерно с 500 пользователями и 150 активными пользователями в месяц. Запустил сбор субтитров из Zoom и Teams, поиск по транскриптам и MCP-сервер для запросов Claude к данным встреч.",
+      "Replaced one request per transcript segment with five-second batches, reducing backend load and resolving crashes under heavy traffic. Tuned PostgreSQL queries and indexes for more than 9.5 million segments.": "Заменил отдельный запрос для каждого фрагмента транскрипта пакетной обработкой каждые пять секунд. Это снизило нагрузку на сервер и устранило сбои при высоком трафике. Оптимизировал запросы и индексы PostgreSQL для более чем 9,5 млн фрагментов.",
+      "This static portfolio has no analytics or contact form. It stores your language choice in this browser when available. Email and profile links open your mail app or external services. The system map, diagrams, favicon, and scanline texture are original. Space Mono is loaded from Google Fonts.": "В этом статическом портфолио нет аналитики и формы обратной связи. Выбранный язык сохраняется в браузере, если это поддерживается. Ссылки на почту и профили открывают почтовое приложение или внешние сервисы. Схема систем, диаграммы, фавикон и текстура строк экрана созданы для этого сайта. Space Mono загружается через Google Fonts.",
     }
   };
 
@@ -526,7 +556,6 @@
   const knownTextNodes = new Map();
   const translatedAttributes = ["aria-label"];
   const languageButtons = Array.from(document.querySelectorAll("[data-language]"));
-  let languageTransitionTimer;
   const getStoredLanguage = () => {
     try { return window.localStorage.getItem("miras-portfolio-language"); } catch { return null; }
   };
@@ -535,12 +564,6 @@
 
   const applyLanguage = (requestedLanguage, persist = true) => {
     const language = Object.hasOwn(copy, requestedLanguage) ? requestedLanguage : "en";
-    const previousLanguage = document.documentElement.lang || "en";
-    if (persist && language !== previousLanguage) {
-      document.body.classList.add("is-language-shifting");
-      window.clearTimeout(languageTransitionTimer);
-      languageTransitionTimer = window.setTimeout(() => document.body.classList.remove("is-language-shifting"), 320);
-    }
     document.documentElement.lang = language;
 
     if (!knownTextNodes.size) {
