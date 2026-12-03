@@ -89,3 +89,18 @@ The owner reports that a second-person usability test succeeded and Kazakh/Russi
 - Refresh the owner-only preview only through its approved source workflow; the preview remains on an older release.
 - Upload the archive to the required InfinityFree free subdomain and verify its public HTTPS URL.
 - Record teacher checkpoint feedback and the second-person user-test details if they are needed for assessment.
+
+
+## Iteration 3 results (4 Dec 2026, run by Claude Code on the local build)
+
+| ID | Check | Method | Result |
+|---|---|---|---|
+| T3-01 | 25 structural checks (semantics, fragment links, KK/RU key coverage, CV facts, safe external links, no forms/trackers/secrets, reduced motion, breakpoints) | `python3 scripts/verify_site.py` | Pass (25/25) |
+| T3-02 | No JS errors, no horizontal overflow at 1440×900 and 390×844 | `scripts/browser_check.py` (Playwright + Chrome) | Pass |
+| T3-03 | `?lang=kk` sets `<html lang="kk">`, Kazakh title/description, Kazakh course table headers | Headless Chrome DOM dump | Pass |
+| T3-04 | Language button switches to Kazakh and persists in localStorage | Playwright click | Pass |
+| T3-05 | Selecting a timeline row shows exactly one detail card | Playwright click | Fail → fixed (`.span-card[hidden]`) → Pass |
+| T3-06 | Endpoint card reveals response headers on hover | Playwright hover + screenshot | Pass |
+| T3-07 | Background click runs BFS wave | Playwright click + screenshot | Pass |
+
+Not yet done: manual test with another person, real phone test, deployed-site checks on InfinityFree over HTTPS.

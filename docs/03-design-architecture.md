@@ -130,3 +130,35 @@ This is a static, dependency-free site. HTML contains semantic content and ancho
 4. **Keep content evidence-led.** Projects retain their concrete workflow diagrams and outcome figures. The career view includes the CV roles plus the two KTL roles shown in the supplied screenshot. Education, skills, coursework, achievements, and interests stay grouped in their own views or subfolders.
 5. **Respect motion and fallback behavior.** Folder transitions are brief and disappear under `prefers-reduced-motion`. With JavaScript unavailable, all content remains in document order and the folder links act as regular anchors. The WebGL shader stays decorative and falls back to the CSS grid.
 6. **Keep the site static.** There is no account, analytics, contact form, or backend. HTML, CSS, translations, and interaction logic remain separate so the site can be packaged for a static host.
+
+
+## Iteration 3 — "Trace" redesign (4 Dec 2026)
+
+**Concept.** The visitor's scroll is a request travelling through Miras's system. Navigation is a distributed-trace waterfall: each section is a span whose bar is proportional to its real height on the page and fills as you read. The contact section is the final `200 OK` response.
+
+**Sitemap (single page, hash routes).** `/` hero → `/about` → `/work` (4 endpoint cards) → `/experience` (timeline waterfall) → `/education` (schools + SQL-console coursework) → `/achievements` → `/beyond` (teaching, creator, hobbies, languages) → `/next` (future plans) → `200 OK` contact + privacy.
+
+**Files.** `index.html` (semantic structure + English copy), `styles.css` (tokens, layout, responsive, reduced motion), `i18n.js` (Kazakh and Russian dictionaries, runtime UI strings, coursework data), `app.js` (independent modules wrapped in `safe()`: language, name weight, field/BFS, cursor, magnetic, tilt, timeline, reveal, trace nav, copy, served-time).
+
+```mermaid
+flowchart LR
+  HTML[index.html<br/>EN source + data-i18n keys] --> APP[app.js]
+  I18N[i18n.js<br/>kk / ru dictionaries + courses] --> APP
+  APP -->|applyLanguage| DOM[(DOM text, title, meta, html lang)]
+  APP -->|localStorage miras-trace-lang| LS[(Browser storage)]
+  APP --> CANVAS[canvas field: dot graph + BFS]
+  APP --> NAV[trace waterfall nav]
+  CSS[styles.css] --> DOM
+```
+
+**Language switching.** English is captured from the HTML at load, so the page is complete without JavaScript. `applyLanguage` sets `<html lang>`, the title, the meta description and every `data-i18n` node; short strings use a scramble "re-transcription" animation, long paragraphs swap instantly. Priority: `?lang=` URL parameter → saved choice → browser language → English.
+
+**Design decisions and trade-offs.**
+
+1. *Trace waterfall instead of a classic navbar.* Unique and on-theme for a backend engineer; trade-off: less familiar, so every span also shows a plain translated label, and on screens under 1180px it collapses into a normal "Menu" sheet.
+2. *2D canvas instead of WebGL.* The previous iteration used a WebGL shader. A 2D dot grid is simpler to reason about, renders only while the pointer moves or a BFS wave is running, and cannot fail on GPUs without WebGL; trade-off: no 3D depth.
+3. *Real BFS, not a fake ripple.* Clicking the background runs breadth-first search over the dot grid with random walls (an ICPC nod); trade-off: slightly more code, kept under 30 lines.
+4. *Course titles stay in official English.* Avoids inventing unofficial translations; surrounding labels are translated and a note explains it.
+5. *Typography.* Inter Tight (variable weight, enables the cursor-proximity weight effect) + JetBrains Mono, both SIL OFL via Google Fonts, both with Cyrillic-ext coverage for Kazakh letters.
+
+**Originality note.** damir.top was studied only as an example of a site with a single strong idea. Its terminal framing, shell-command contact links, `// 01` headers, bracketed nav and uptime counter were deliberately not used.

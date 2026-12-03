@@ -1,39 +1,39 @@
-# Miras Ibrayev — Software Engineer
+# Miras Ibrayev — "Trace" portfolio
 
-A static portfolio for a Software Engineer in Almaty. It presents CV-backed work, current employment, education, achievements, and an applied-learning portfolio in English, Kazakh, and Russian.
+A static, dependency-free personal website for TSIS #01 (Software Engineering, KBTU). It presents Miras Ibrayev — full-stack software engineer, KBTU Information Systems student — in **Kazakh, Russian and English**.
 
-## Preview
+**Concept:** the visitor's scroll is a request travelling through a backend. Navigation is a live trace waterfall, the hero name thickens toward the cursor, the background is a dot graph that runs a real breadth-first search when clicked, experience is drawn as a timeline waterfall, coursework is a SQL console, and contact is the final `200 OK`.
 
-The site has no build step or runtime dependencies. From the repository root, run:
+## Run locally
 
 ```sh
-python3 -m http.server 8000 --directory dist
+python3 -m http.server 8765 --directory dist
 ```
 
-Then open `http://localhost:8000`. A local HTTP server is needed for browser features such as clipboard access and persisted language choice.
+Open `http://localhost:8765` (add `?lang=kk` or `?lang=ru` to deep-link a language).
+
+## Check
+
+```sh
+python3 scripts/verify_site.py            # 25 structural checks, no dependencies
+python3 scripts/browser_check.py          # optional: Playwright + local Chrome, all 3 languages, desktop + mobile
+python3 scripts/package_site.py           # builds the InfinityFree upload zip
+```
 
 ## Source map
 
-- `dist/index.html` — semantic page structure and CV-backed copy.
-- `dist/styles.css` — responsive layout, interaction states, and reduced-motion handling.
-- `dist/app.js` — Finder-style folder navigation, title decryption, DapMeet data-flow interaction, 2GIS review stages, breadth-first-search playground, email copying, and cursor-reactive WebGL grid.
-- `dist/translations.js` — English/Kazakh/Russian text, accessible labels, and language preference.
-- `dist/favicon.svg` — original SVG favicon.
-- `docs/` — requirements, design, privacy, AI evidence, and verification records.
+- `dist/index.html` — semantic structure and English source copy (`data-i18n` keys).
+- `dist/styles.css` — design tokens, layout, responsive breakpoints (1180 / 900 / 640px), reduced-motion path.
+- `dist/i18n.js` — Kazakh and Russian dictionaries, runtime UI strings, coursework data.
+- `dist/app.js` — independent modules: language switching, hero name weight, canvas field + BFS, cursor, magnetic buttons, card tilt, timeline, reveals, trace navigation, copy email, served time.
+- `dist/favicon.svg` — original icon.
+- `docs/` — requirements and backlog, content/privacy inventory, design and UML, AI evidence, testing, reflection.
 - `submission/` — assignment deliverables.
 
-## Content rules
+## Content and privacy
 
-Professional facts come from Miras’s CV, the experience screenshot, and details he supplied for this assignment. The page uses “Software Engineer” and includes the current Arqa CC role (October 2026–present), prior roles, two KTL entries from 2022–2024, KBTU Information Systems study (2024–2028), Oskemen Bilim Innovation School for Gifted Children (2019–2024), completed university coursework through Spring 2026, project outcomes, achievements, teaching/community work, interests, and future focus. Fall 2026 coursework is labeled in progress. No grades or GPA are published.
+Facts come from Miras's CV and details he supplied (see `docs/02-content-privacy.md`). No phone, address, grades, IDs or documents are published. No analytics, cookies or forms; the language choice is stored in `localStorage` only. Fonts: Inter Tight and JetBrains Mono via Google Fonts (SIL OFL). All visuals are original code.
 
-## Privacy and third-party assets
+## Deployment
 
-The page contains a professional email address and public GitHub/LinkedIn links. It does not contain the CV’s private contact/address fields, analytics, a contact form, or any credentials. The selected language is stored in local storage when available. The grid, interactions, SVG favicon, and interface visuals are original. Medeo Pixel gives the hero role title a square-pixel finish; IBM Plex Mono remains on section headings, paragraphs, project titles, labels, and controls for readability. The portfolio uses a two-pane folder explorer on desktop and a compact folder drawer on mobile. See `docs/02-content-privacy.md` for the font source, license, and privacy inventory.
-
-## Deployment status
-
-The current source and static upload archive are pushed to GitHub. The owner-only preview is published at `https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site`, but it still shows the previous release. Automatic approval review rejected copying this source to the separate Sites artifact repository used by that preview; refresh is pending explicit authorization. The assignment also requires a public HTTPS URL on an InfinityFree free subdomain. That account and subdomain have not been supplied, so no public InfinityFree deployment is claimed. `submission/04_Demo.txt` records the preview and remaining deployment steps. Do not include passwords in the submission.
-
-## Assignment records
-
-Read `docs/` for the requirements/backlog, content/privacy inventory, design and architecture diagrams, AI evidence register, and test traceability. The reflection is in the report. Items needing student input, manual confirmation, or hosting access are marked as such rather than presented as completed.
+Target: InfinityFree free subdomain over HTTPS — upload the contents of `dist/` to `htdocs`. Deployment evidence is recorded in `submission/04_Demo.txt` once done.

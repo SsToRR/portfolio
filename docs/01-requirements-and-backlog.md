@@ -106,6 +106,16 @@
 4. P1: push the reviewed source and create a static upload archive.
 5. P0 external: upload to InfinityFree, validate the public HTTPS URL on multiple devices, and attach screenshots.
 
+### Iteration 3 — "Trace" redesign (4 Dec 2026)
+
+- [x] Commit iteration 2 before the redesign (`5cb5ca8`).
+- [x] New concept and visual system; role title updated to "Full-stack software engineer" per the current CV.
+- [x] Trace-waterfall navigation, timeline waterfall, coursework console, endpoint cards.
+- [x] KK / RU / EN for every visible string, title and meta description.
+- [x] Structural test suite rewritten (`scripts/verify_site.py`, 25 checks) and browser check script added.
+- [ ] Owner review of Kazakh/Russian wording.
+- [ ] Manual test with another person; InfinityFree deployment; regenerate report PDF and presentation.
+
 ## Checkpoint log
 
 This is a self-audit, not teacher feedback. No teacher comments or checkpoint approvals were supplied or recorded.

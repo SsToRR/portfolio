@@ -6,7 +6,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 OUTPUT = ROOT / "submission/portfolio-static-upload.zip"
-FILES = ["index.html", "styles.css", "app.js", "translations.js", "favicon.svg"]
+FILES = ["index.html", "styles.css", "app.js", "i18n.js", "favicon.svg"]
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
 with ZipFile(OUTPUT, "w", compression=ZIP_DEFLATED) as archive:

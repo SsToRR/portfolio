@@ -136,6 +136,22 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted. The site remains dependency-free and keeps the grid shield, decrypting hero, three languages, and reduced-motion support. Source verification is recorded in `docs/05-testing.md`; I could not confirm this redesign visually because browser access is unavailable in this session. Evidence: `dist/index.html`, `dist/styles.css`, `dist/app.js`, `dist/translations.js`, `docs/02-content-privacy.md`, and `docs/03-design-architecture.md`.
 
+### AI-17 - Redesign brief (Claude Code, Opus 5.5, 4 Dec 2026)
+
+**My prompt:** “In downloads Ibrayev Miras Full-stack.pdf and in downloads/telegram desktop/Lesson 14 - Software Engineering - TSIS 01.pdf look at these files, and write me portfolio website. It has to follow TSIS 01, but also has to be unique, aesthetic, minimalistic, clean, related to programming website portfolio. […] For example website damir.top is cool. But don't copy him. […] Let's generate ideas”
+
+**Outcome summary:** The agent read both PDFs and the existing repository, inspected damir.top only to list its signature ideas to avoid (terminal/zsh framing, shell-command contact links, `// 01` headers, bracketed links, uptime counter), and proposed five original concepts. It recommended "The Request / Trace" concept and asked four decisions.
+
+**My evaluation:** Accepted the direction; I chose a mix of concepts, allowed either role title, and asked to commit the previous iteration first.
+
+### AI-18 - Trace implementation (Claude Code, Opus 5.5, 4 Dec 2026)
+
+**My prompt (excerpt):** “You can start writing from Scratch if you want. Or you may continue building from my current website. It is for your expertise as an world's best UX/UI designer. […] mix […] yes”
+
+**Outcome summary:** Previous iteration committed (`5cb5ca8`). New static build: trace-waterfall navigation, proximity-weight hero name, dot-graph canvas with a real breadth-first search on click, live-caption hero text, endpoint cards with response headers and 3D tilt, experience timeline waterfall, SQL-console coursework, KK/RU/EN dictionaries in `dist/i18n.js`. Agent-found defects fixed during its own browser review: all experience cards visible at once (`hidden` overridden by `display:grid`), misaligned year axis, opaque cursor covering card text, and one wrong test assertion.
+
+**My evaluation:** Pending my review of Kazakh and Russian wording and a manual test on my own phone before launch.
+
 ## Decisions on AI suggestions
 
 ### Accepted

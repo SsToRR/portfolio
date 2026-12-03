@@ -1,286 +1,535 @@
+/* Trace — interaction layer.
+   Every module is independent and wrapped so one failure never breaks the page. */
 (() => {
-  document.documentElement.classList.add("js-enabled");
+  "use strict";
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const menuButton = document.querySelector(".menu-toggle");
-  const navigation = document.querySelector(".primary-navigation");
+  const doc = document.documentElement;
+  doc.classList.remove("no-js");
 
-  if (menuButton && navigation) {
-    const closeMenu = () => {
-      menuButton.setAttribute("aria-expanded", "false");
-      navigation.classList.remove("is-open");
-    };
+  const SITE = window.SITE || { dict: {}, ui: { en: {} }, courses: [], languages: ["en"] };
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const STORE_KEY = "miras-trace-lang";
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const safe = (name, fn) => { try { fn(); } catch (err) { console.warn(`[trace] ${name} disabled:`, err); } };
 
-    menuButton.addEventListener("click", () => {
-      const isOpen = menuButton.getAttribute("aria-expanded") === "true";
-      menuButton.setAttribute("aria-expanded", String(!isOpen));
-      navigation.classList.toggle("is-open", !isOpen);
-    });
+  let lang = "en";
+  const t = (key) => (SITE.ui[lang] && SITE.ui[lang][key]) || SITE.ui.en[key] || key;
 
-    navigation.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest("a")) closeMenu();
-    });
-
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
-        closeMenu();
-        menuButton.focus();
+  /* ---------------- Text scramble ---------------- */
+  const GLYPHS = "▖▗▘▙▚▛▜▝▞▟/<>{}[]=+*01";
+  const running = new WeakMap();
+  function scramble(el, to, duration = 520) {
+    const prev = running.get(el);
+    if (prev) cancelAnimationFrame(prev);
+    if (reduceMotion || to.length > 90) { el.textContent = to; return; }
+    const from = el.textContent;
+    const len = Math.max(from.length, to.length);
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / duration);
+      let out = "";
+      for (let i = 0; i < len; i++) {
+        const reveal = i / len < p;
+        if (reveal) out += to[i] || "";
+        else if (to[i] === " " || to[i] === undefined) out += to[i] === " " ? " " : "";
+        else out += Math.random() < 0.5 && from[i] ? from[i] : GLYPHS[(Math.random() * GLYPHS.length) | 0];
       }
-    });
-
-    window.addEventListener("resize", () => {
-      if (window.innerWidth > 760) closeMenu();
-    }, { passive: true });
+      el.textContent = out;
+      if (p < 1) running.set(el, requestAnimationFrame(step));
+      else { el.textContent = to; running.delete(el); }
+    };
+    running.set(el, requestAnimationFrame(step));
   }
 
-  const revealItems = document.querySelectorAll("[data-reveal]");
-  if ("IntersectionObserver" in window && !reducedMotion.matches) {
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-revealed");
-        observer.unobserve(entry.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
-
-    revealItems.forEach((item) => {
-      item.classList.add("will-reveal");
-      revealObserver.observe(item);
-    });
-  }
-
-  const systemMap = document.querySelector("[data-system-map]");
-  if (systemMap) {
-    const lanes = Array.from(systemMap.querySelectorAll("[data-trace-lane]"));
-    const setActiveLane = (activeLane) => {
-      systemMap.dataset.activeLane = activeLane?.dataset.traceLane || "";
-      lanes.forEach((lane) => lane.classList.toggle("is-active", lane === activeLane));
-    };
-
-    lanes.forEach((lane) => {
-      lane.addEventListener("pointerenter", () => setActiveLane(lane));
-      lane.addEventListener("focus", () => setActiveLane(lane));
-      lane.addEventListener("click", () => setActiveLane(lane));
-    });
-    systemMap.addEventListener("pointerleave", () => setActiveLane(null));
-    systemMap.addEventListener("focusout", (event) => {
-      if (!(event.relatedTarget instanceof Node) || !systemMap.contains(event.relatedTarget)) setActiveLane(null);
-    });
-  }
-
-  const flowDiagram = document.querySelector("[data-dapmeet-flow]");
-  if (flowDiagram) {
-    const flowNodes = Array.from(flowDiagram.querySelectorAll("[data-flow-step]"));
-    const flowCopy = document.querySelector("[data-flow-copy]");
-    const flowDescriptions = {
-      capture: "Browser extensions and caption channels collect live captions from Zoom and Teams.",
-      pipeline: "Batches every five seconds; PostgreSQL queries and indexes tuned for scale.",
-      search: "An MCP server exposes meetings, participants, and transcripts for Claude queries.",
-    };
-    let pinnedNode = flowNodes.find((node) => node.getAttribute("aria-pressed") === "true") || flowNodes[0];
-    const translate = (message) => window.portfolioI18n?.translate(message) || message;
-
-    const activateNode = (activeNode) => {
-      if (!activeNode) return;
-      flowDiagram.dataset.activeStep = activeNode.dataset.flowStep;
-      flowNodes.forEach((node) => node.classList.toggle("flow-node-active", node === activeNode));
-      if (flowCopy) flowCopy.textContent = translate(flowDescriptions[activeNode.dataset.flowStep]);
-    };
-
-    flowNodes.forEach((node) => {
-      node.addEventListener("pointerenter", () => activateNode(node));
-      node.addEventListener("focus", () => activateNode(node));
-      node.addEventListener("click", () => {
-        pinnedNode = node;
-        flowNodes.forEach((item) => item.setAttribute("aria-pressed", String(item === pinnedNode)));
-        activateNode(node);
-      });
-    });
-    window.addEventListener("portfolio:languagechange", () => activateNode(pinnedNode));
-    flowDiagram.addEventListener("pointerleave", () => activateNode(pinnedNode));
-    flowDiagram.addEventListener("focusout", (event) => {
-      if (!(event.relatedTarget instanceof Node) || !flowDiagram.contains(event.relatedTarget)) activateNode(pinnedNode);
-    });
-  }
-
-  const reviewWall = document.querySelector("[data-review-wall]");
-  if (reviewWall) {
-    const reviewButtons = Array.from(reviewWall.querySelectorAll("[data-review-stage]"));
-    const reviewCopy = reviewWall.querySelector("[data-review-copy]");
-    const reviewDescriptions = {
-      collect: "Playwright automated review processing across 27 business locations.",
-      process: "Redis workers handled review-processing jobs in the AI workflow.",
-      store: "PostgreSQL stored the processing results.",
-    };
-    let activeStage = "collect";
-    const translate = (message) => window.portfolioI18n?.translate(message) || message;
-    const setReviewStage = (stage) => {
-      if (!reviewDescriptions[stage]) return;
-      activeStage = stage;
-      reviewWall.dataset.activeStage = stage;
-      reviewButtons.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.reviewStage === stage)));
-      if (reviewCopy) reviewCopy.textContent = translate(reviewDescriptions[stage]);
-    };
-
-    reviewButtons.forEach((button) => button.addEventListener("click", () => setReviewStage(button.dataset.reviewStage)));
-    window.addEventListener("portfolio:languagechange", () => setReviewStage(activeStage));
-  }
-
-  const garden = document.querySelector("[data-algorithm-garden]");
-  if (garden) {
-    const board = garden.querySelector("[data-garden-board]");
-    const runButton = garden.querySelector("[data-garden-run]");
-    const resetButton = garden.querySelector("[data-garden-reset]");
-    const status = garden.querySelector("[data-garden-status]");
-    const result = garden.querySelector("[data-garden-result]");
-    const visitedOutput = garden.querySelector("[data-garden-visited]");
-    const lengthOutput = garden.querySelector("[data-garden-length]");
-    const columns = 10;
-    const rows = 7;
-    const start = 30;
-    const goal = 39;
-    const walls = new Set([4, 14, 24, 34, 54, 17, 27, 37, 47, 67]);
-    const cells = [];
-    let runToken = 0;
-    const translate = (message) => window.portfolioI18n?.translate(message) || message;
-
-    if (board) {
-      for (let index = 0; index < columns * rows; index += 1) {
-        const cell = document.createElement("span");
-        cell.className = "garden-cell";
-        if (walls.has(index)) cell.classList.add("is-wall");
-        if (index === start) cell.classList.add("is-start");
-        if (index === goal) cell.classList.add("is-goal");
-        board.append(cell);
-        cells.push(cell);
+  /* ---------------- Hero name: proximity weight ---------------- */
+  const nameEl = $("[data-weight]");
+  let nameChars = [];
+  function buildName(text) {
+    if (!nameEl) return;
+    nameEl.setAttribute("aria-label", text);
+    nameEl.textContent = "";
+    nameChars = [];
+    text.split(" ").forEach((word, wi, words) => {
+      const w = document.createElement("span");
+      w.className = "word";
+      w.setAttribute("aria-hidden", "true");
+      for (const c of word) {
+        const s = document.createElement("span");
+        s.className = "ch";
+        s.textContent = c;
+        w.appendChild(s);
+        nameChars.push(s);
       }
+      nameEl.appendChild(w);
+      if (wi < words.length - 1) nameEl.appendChild(document.createTextNode(" "));
+    });
+    if (!reduceMotion) {
+      nameChars.forEach((s, i) => {
+        s.style.fontWeight = 200;
+        setTimeout(() => { s.style.fontWeight = 650; setTimeout(() => { s.style.fontWeight = ""; }, 380); }, 60 + i * 45);
+      });
     }
+  }
+  function initNameWeight() {
+    if (!nameEl || !finePointer || reduceMotion) return;
+    let px = -1e4, py = -1e4, raf = 0;
+    const update = () => {
+      raf = 0;
+      for (const s of nameChars) {
+        const r = s.getBoundingClientRect();
+        const d = Math.hypot(r.left + r.width / 2 - px, r.top + r.height / 2 - py);
+        const k = Math.max(0, 1 - d / 260);
+        s.style.fontWeight = k > 0 ? Math.round(300 + 500 * k * k) : "";
+        s.style.color = k > 0.75 ? "var(--acc)" : "";
+      }
+    };
+    window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
+    document.addEventListener("pointerleave", () => { px = py = -1e4; if (!raf) raf = requestAnimationFrame(update); });
+  }
 
-    const clearGarden = () => cells.forEach((cell, index) => {
-      cell.classList.remove("is-visited", "is-path");
-      if (walls.has(index)) cell.classList.add("is-wall");
+  /* ---------------- Hero lede: live-caption stream ---------------- */
+  const captionEl = $("[data-caption]");
+  let captionTimer = 0;
+  function caption(text) {
+    if (!captionEl) return;
+    clearInterval(captionTimer);
+    if (reduceMotion) { captionEl.textContent = text; return; }
+    captionEl.textContent = "";
+    const words = text.split(" ").map((w, i, arr) => {
+      const s = document.createElement("span");
+      s.className = "w";
+      s.textContent = w + (i < arr.length - 1 ? " " : "");
+      captionEl.appendChild(s);
+      return s;
     });
-    const findPath = () => {
-      const queue = [start];
-      const parent = new Map([[start, null]]);
-      const visited = [];
-      const directions = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+    let i = 0;
+    captionTimer = setInterval(() => {
+      if (i >= words.length) { clearInterval(captionTimer); return; }
+      words[i++].classList.add("on");
+    }, 42);
+  }
 
-      for (let head = 0; head < queue.length; head += 1) {
-        const current = queue[head];
-        visited.push(current);
-        if (current === goal) break;
-        const row = Math.floor(current / columns);
-        const column = current % columns;
-        directions.forEach(([rowStep, columnStep]) => {
-          const nextRow = row + rowStep;
-          const nextColumn = column + columnStep;
-          const next = nextRow * columns + nextColumn;
-          if (nextRow < 0 || nextRow >= rows || nextColumn < 0 || nextColumn >= columns || walls.has(next) || parent.has(next)) return;
-          parent.set(next, current);
-          queue.push(next);
+  /* ---------------- i18n ---------------- */
+  const source = new Map();      // element -> English text
+  const attrSource = new Map();  // element -> [attr, key, English value]
+  function captureSource() {
+    $$("[data-i18n]").forEach((el) => source.set(el, el.textContent.trim().replace(/\s+/g, " ")));
+    $$("[data-i18n-attr]").forEach((el) => {
+      const [attr, key] = el.dataset.i18nAttr.split(":");
+      attrSource.set(el, [attr, key, el.getAttribute(attr) || ""]);
+    });
+  }
+  function lookup(key, fallback) {
+    if (lang === "en") return fallback;
+    const d = SITE.dict[lang] || {};
+    return Object.prototype.hasOwnProperty.call(d, key) ? d[key] : fallback;
+  }
+  function applyLanguage(next, animate) {
+    lang = SITE.languages.includes(next) ? next : "en";
+    doc.lang = lang;
+    source.forEach((en, el) => {
+      const key = el.dataset.i18n;
+      const text = lookup(key, en);
+      if (el === nameEl) return buildName(text);
+      if (el === captionEl) return caption(text);
+      if (el.tagName === "TITLE") { document.title = text; return; }
+      if (animate) scramble(el, text); else el.textContent = text;
+    });
+    attrSource.forEach(([attr, key, en], el) => el.setAttribute(attr, lookup(key, en)));
+    $$(".lang [data-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    try { localStorage.setItem(STORE_KEY, lang); } catch (_) { /* storage blocked: still works */ }
+    renderCourses();
+  }
+  function initLanguage() {
+    captureSource();
+    let initial = "en";
+    const fromUrl = new URLSearchParams(location.search).get("lang");
+    let stored = null;
+    try { stored = localStorage.getItem(STORE_KEY); } catch (_) { /* ignore */ }
+    if (SITE.languages.includes(fromUrl)) initial = fromUrl;
+    else if (SITE.languages.includes(stored)) initial = stored;
+    else {
+      const nav = (navigator.language || "en").slice(0, 2);
+      if (nav === "kk" || nav === "ru") initial = nav;
+    }
+    applyLanguage(initial, false);
+    $$(".lang [data-lang]").forEach((b) => b.addEventListener("click", () => {
+      if (b.dataset.lang !== lang) applyLanguage(b.dataset.lang, true);
+    }));
+  }
+
+  /* ---------------- Background field: dot graph + BFS ---------------- */
+  function initField() {
+    const canvas = $("#field");
+    if (!canvas || !canvas.getContext) return;
+    const ctx = canvas.getContext("2d");
+    const GAP = 34;
+    let W = 0, H = 0, cols = 0, rows = 0, dpr = 1;
+    let blocked = new Uint8Array(0);
+    let dist = new Int32Array(0);
+    let waveStart = 0, waveMax = 0, waveActive = false;
+    let px = -1e4, py = -1e4, lastMove = 0, raf = 0;
+
+    const resize = () => {
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      W = window.innerWidth; H = window.innerHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cols = Math.ceil(W / GAP) + 1; rows = Math.ceil(H / GAP) + 1;
+      blocked = new Uint8Array(cols * rows);
+      for (let i = 0; i < blocked.length; i++) blocked[i] = Math.random() < 0.16 ? 1 : 0;
+      dist = new Int32Array(cols * rows).fill(-1);
+      waveActive = false;
+      kick();
+    };
+
+    const bfs = (sx, sy) => {
+      dist.fill(-1);
+      const start = sy * cols + sx;
+      blocked[start] = 0;
+      const q = new Int32Array(cols * rows);
+      let head = 0, tail = 0;
+      q[tail++] = start; dist[start] = 0; waveMax = 0;
+      while (head < tail) {
+        const cur = q[head++];
+        const cx = cur % cols, cy = (cur / cols) | 0;
+        const nb = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        for (const [dx, dy] of nb) {
+          const nx = cx + dx, ny = cy + dy;
+          if (nx < 0 || ny < 0 || nx >= cols || ny >= rows) continue;
+          const ni = ny * cols + nx;
+          if (blocked[ni] || dist[ni] !== -1) continue;
+          dist[ni] = dist[cur] + 1;
+          if (dist[ni] > waveMax) waveMax = dist[ni];
+          q[tail++] = ni;
+        }
+      }
+      waveStart = performance.now(); waveActive = true;
+    };
+
+    const draw = (now) => {
+      raf = 0;
+      ctx.clearRect(0, 0, W, H);
+      const near = [];
+      const front = waveActive ? (now - waveStart) / 38 : -1;
+      if (waveActive && front > waveMax + 12) waveActive = false;
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const i = y * cols + x;
+          const gx = x * GAP, gy = y * GAP;
+          const d = Math.hypot(gx - px, gy - py);
+          let a = blocked[i] ? 0.05 : 0.11;
+          let r = 1;
+          let hot = false;
+          if (d < 170) { a += (1 - d / 170) * 0.55; if (d < 130 && !blocked[i]) near.push([gx, gy, d]); }
+          if (waveActive && dist[i] >= 0) {
+            const lag = front - dist[i];
+            if (lag >= 0 && lag < 10) { const k = 1 - lag / 10; a = Math.max(a, 0.25 + 0.75 * k); r = 1 + 1.4 * k; hot = k > 0.3; }
+          }
+          ctx.fillStyle = hot ? `rgba(255,91,46,${a})` : `rgba(237,237,232,${a})`;
+          if (blocked[i]) ctx.fillRect(gx - 1.5, gy - 0.5, 3, 1);
+          else { ctx.beginPath(); ctx.arc(gx, gy, r, 0, 6.2832); ctx.fill(); }
+        }
+      }
+      if (near.length) {
+        near.sort((p, q) => p[2] - q[2]);
+        ctx.lineWidth = 1;
+        for (const [gx, gy, d] of near.slice(0, 7)) {
+          ctx.strokeStyle = `rgba(255,91,46,${0.5 * (1 - d / 130)})`;
+          ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(gx, gy); ctx.stroke();
+        }
+      }
+      if (waveActive || now - lastMove < 600) kick();
+    };
+    function kick() { if (!raf) raf = requestAnimationFrame(draw); }
+
+    window.addEventListener("resize", resize);
+    if (finePointer && !reduceMotion) {
+      window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; lastMove = performance.now(); kick(); }, { passive: true });
+      document.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
+    }
+    document.addEventListener("click", (e) => {
+      if (reduceMotion) return;
+      if (e.target.closest("a, button, input, [tabindex], .endpoint, .trace, .topbar, .console, .timeline, .response")) return;
+      const sx = Math.min(cols - 1, Math.max(0, Math.round(e.clientX / GAP)));
+      const sy = Math.min(rows - 1, Math.max(0, Math.round(e.clientY / GAP)));
+      bfs(sx, sy); kick();
+    });
+    resize();
+  }
+
+  /* ---------------- Custom cursor ---------------- */
+  function initCursor() {
+    if (!finePointer || reduceMotion) return;
+    const root = $(".cursor"), dot = $(".cursor-dot"), ring = $(".cursor-ring"), label = $(".cursor-label");
+    if (!root) return;
+    doc.classList.add("has-cursor");
+    const ICON = { open: "↗", copy: "⧉", mail: "@", home: "~", inspect: "{ }", select: "▸" };
+    let x = innerWidth / 2, y = innerHeight / 2, rx = x, ry = y;
+    window.addEventListener("pointermove", (e) => {
+      x = e.clientX; y = e.clientY;
+      dot.style.transform = `translate(${x}px, ${y}px)`;
+      const target = e.target.closest("[data-cursor], a, button, [data-tilt], .row");
+      if (target) {
+        const kind = target.dataset.cursor || (target.matches("[data-tilt]") ? "inspect" : target.matches(".row, .terms button") ? "select" : "open");
+        label.textContent = ICON[kind] || "↗";
+        root.classList.add("is-active");
+        root.classList.toggle("is-soft", kind === "inspect" || kind === "select");
+      } else root.classList.remove("is-active", "is-soft");
+    }, { passive: true });
+    window.addEventListener("pointerdown", () => root.classList.add("is-down"));
+    window.addEventListener("pointerup", () => root.classList.remove("is-down"));
+    const loop = () => {
+      rx += (x - rx) * 0.18; ry += (y - ry) * 0.18;
+      ring.style.transform = `translate(${rx}px, ${ry}px)`;
+      requestAnimationFrame(loop);
+    };
+    loop();
+  }
+
+  /* ---------------- Magnetic buttons + card tilt ---------------- */
+  function initMagnetic() {
+    if (!finePointer || reduceMotion) return;
+    $$(".magnetic").forEach((el) => {
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
+      });
+      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+    });
+  }
+  function initTilt() {
+    $$("[data-tilt]").forEach((el) => {
+      if (finePointer && !reduceMotion) {
+        el.addEventListener("pointermove", (e) => {
+          const r = el.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+          el.style.setProperty("--mx", `${nx * 100}%`);
+          el.style.setProperty("--my", `${ny * 100}%`);
+          el.style.transform = `rotateX(${(0.5 - ny) * 5}deg) rotateY(${(nx - 0.5) * 6}deg)`;
         });
+        el.addEventListener("pointerleave", () => { el.style.transform = ""; });
       }
-
-      const path = [];
-      if (parent.has(goal)) {
-        for (let step = goal; step !== null; step = parent.get(step)) path.push(step);
-        path.reverse();
-      }
-      return { visited, path };
-    };
-    const pause = (milliseconds) => new Promise((resolve) => window.setTimeout(resolve, milliseconds));
-
-    runButton?.addEventListener("click", async () => {
-      const token = ++runToken;
-      clearGarden();
-      result?.setAttribute("hidden", "");
-      if (status) status.textContent = translate("Breadth-first search is exploring the grid.");
-      if (runButton) runButton.disabled = true;
-      const { visited, path } = findPath();
-      const stepDelay = reducedMotion.matches ? 0 : 18;
-
-      for (const index of visited) {
-        if (token !== runToken) return;
-        if (index !== start && index !== goal) cells[index]?.classList.add("is-visited");
-        if (stepDelay) await pause(stepDelay);
-      }
-      for (const index of path) {
-        if (token !== runToken) return;
-        if (index !== start && index !== goal) cells[index]?.classList.add("is-path");
-        if (stepDelay) await pause(stepDelay);
-      }
-
-      if (visitedOutput) visitedOutput.textContent = String(visited.length);
-      if (lengthOutput) lengthOutput.textContent = String(Math.max(0, path.length - 1));
-      result?.removeAttribute("hidden");
-      if (status) status.textContent = translate("Breadth-first search is complete.");
-      if (runButton) runButton.disabled = false;
-    });
-
-    resetButton?.addEventListener("click", () => {
-      runToken += 1;
-      clearGarden();
-      result?.setAttribute("hidden", "");
-      if (runButton) runButton.disabled = false;
-      if (status) status.textContent = translate("Breadth-first search was reset.");
+      el.addEventListener("click", () => el.classList.toggle("open"));
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); el.classList.toggle("open"); } });
     });
   }
 
-  const copyEmailButton = document.querySelector("[data-copy-email]");
-  if (copyEmailButton) {
-    const copyLabel = copyEmailButton.querySelector("[data-copy-label]");
-    const copyStatus = document.querySelector("#copy-email-status");
-    const email = copyEmailButton.dataset.copyEmail;
-    let restoreCopyState;
-    let copyState = "idle";
-    const translate = (message) => window.portfolioI18n?.translate(message) || message;
-    const updateCopyState = () => {
-      const labelByState = { idle: "Copy email", copied: "Copied", failed: "Copy failed" };
-      const statusByState = {
-        idle: "",
-        copied: "Email copied to clipboard.",
-        failed: "Copy failed. Use the email link to open a message.",
-      };
-      if (copyLabel) copyLabel.textContent = translate(labelByState[copyState]);
-      if (copyStatus) copyStatus.textContent = translate(statusByState[copyState]);
-    };
-    window.addEventListener("portfolio:languagechange", updateCopyState);
-
-    const copyText = async (value) => {
-      if (navigator.clipboard?.writeText) {
-        try {
-          await navigator.clipboard.writeText(value);
-          return;
-        } catch {}
-      }
-
-      const fallback = document.createElement("textarea");
-      fallback.value = value;
-      fallback.setAttribute("readonly", "");
-      fallback.style.position = "fixed";
-      fallback.style.opacity = "0";
-      document.body.append(fallback);
-      fallback.select();
-      const copied = document.execCommand("copy");
-      fallback.remove();
-      if (!copied) throw new Error("Clipboard unavailable");
-    };
-
-    copyEmailButton.addEventListener("click", async () => {
-      window.clearTimeout(restoreCopyState);
-      try {
-        await copyText(email);
-        copyState = "copied";
-      } catch {
-        copyState = "failed";
-      }
-      updateCopyState();
-
-      restoreCopyState = window.setTimeout(() => {
-        copyState = "idle";
-        updateCopyState();
-      }, 1800);
-    });
+  /* ---------------- Reveal + counters ---------------- */
+  function initReveal() {
+    const els = $$(".reveal");
+    if (!("IntersectionObserver" in window) || reduceMotion) { els.forEach((el) => el.classList.add("in")); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        $$("[data-count]", en.target).forEach(countUp);
+        io.unobserve(en.target);
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
+    els.forEach((el) => io.observe(el));
   }
+  function countUp(el) {
+    const end = Number(el.dataset.count);
+    const start = performance.now(), dur = 1400;
+    const step = (now) => {
+      const p = Math.min(1, (now - start) / dur);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  /* ---------------- Experience timeline ---------------- */
+  function initTimeline() {
+    const tl = $(".timeline");
+    if (!tl) return;
+    const toMonths = (s) => { const [y, m] = s.split("-").map(Number); return y * 12 + (m - 1); };
+    const from = toMonths(tl.dataset.from), to = toMonths(tl.dataset.to), total = to - from + 1;
+    const rows = $$(".row", tl);
+    const pct = (m) => `${((m - from) / total) * 100}%`;
+    const years = document.createElement("div");
+    years.className = "years"; years.setAttribute("aria-hidden", "true");
+    $$(".axis span", tl).forEach((lab) => {
+      const m = Number(lab.textContent) * 12;
+      const x = Math.max(0, Math.min(100, ((m - from) / total) * 100));
+      lab.style.setProperty("--x", `${x}%`);
+      if (m >= from) { const line = document.createElement("i"); line.style.setProperty("--x", pct(m)); years.appendChild(line); }
+    });
+    $(".rows", tl).appendChild(years);
+    rows.forEach((row, i) => {
+      const live = row.dataset.end === "now";
+      const s = toMonths(row.dataset.start), e = live ? to : toMonths(row.dataset.end);
+      const bar = $(".row-bar", row);
+      bar.style.setProperty("--l", `${((s - from) / total) * 100}%`);
+      bar.style.setProperty("--w", `${((e - s + 1) / total) * 100}%`);
+      bar.style.transitionDelay = `${i * 70}ms`;
+      if (live) row.classList.add("live");
+      row.addEventListener("click", () => select(row));
+      row.addEventListener("keydown", (ev) => {
+        const k = ev.key === "ArrowDown" ? 1 : ev.key === "ArrowUp" ? -1 : 0;
+        if (!k) return;
+        ev.preventDefault();
+        const nxt = rows[(i + k + rows.length) % rows.length];
+        nxt.focus(); select(nxt);
+      });
+    });
+    function select(row) {
+      rows.forEach((r) => r.setAttribute("aria-pressed", String(r === row)));
+      $$(".span-card", tl).forEach((c) => { c.hidden = c.id !== row.dataset.target; });
+    }
+  }
+
+  /* ---------------- Coursework console ---------------- */
+  let currentTerm = -1;
+  function renderCourses() {
+    const box = $("[data-courses]");
+    if (!box || !SITE.courses.length) return;
+    const tabs = $(".terms", box), panel = $("#course-panel"), foot = $("#course-foot"), qterm = $("#qterm");
+    if (currentTerm < 0) currentTerm = SITE.courses.findIndex((c) => c.current);
+    if (currentTerm < 0) currentTerm = 0;
+    tabs.textContent = "";
+    SITE.courses.forEach((c, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.id = `term-${i}`;
+      b.setAttribute("aria-controls", "course-panel");
+      b.setAttribute("aria-selected", String(i === currentTerm));
+      b.tabIndex = i === currentTerm ? 0 : -1;
+      if (c.current) b.classList.add("now");
+      b.textContent = c.term;
+      b.addEventListener("click", () => { currentTerm = i; renderCourses(); $(`#term-${i}`).focus(); });
+      b.addEventListener("keydown", (e) => {
+        const k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!k) return;
+        e.preventDefault();
+        currentTerm = (i + k + SITE.courses.length) % SITE.courses.length;
+        renderCourses(); $(`#term-${currentTerm}`).focus();
+      });
+      tabs.appendChild(b);
+    });
+    const term = SITE.courses[currentTerm];
+    panel.setAttribute("aria-labelledby", `term-${currentTerm}`);
+    qterm.textContent = `'${term.term}'`;
+    const table = document.createElement("table");
+    const head = table.createTHead().insertRow();
+    [t("courses.code"), t("courses.title")].forEach((h) => { const th = document.createElement("th"); th.scope = "col"; th.textContent = h; head.appendChild(th); });
+    const body = table.createTBody();
+    term.rows.forEach(([code, title], i) => {
+      const tr = body.insertRow();
+      tr.style.animationDelay = `${i * 55}ms`;
+      tr.insertCell().textContent = code;
+      const td = tr.insertCell(); td.textContent = title; td.lang = "en";
+    });
+    panel.textContent = "";
+    panel.appendChild(table);
+    foot.textContent = `${t("courses.rows").replace("{n}", term.rows.length)}${term.current ? " · " + t("courses.now") : ""} · ${t("courses.note")}`;
+  }
+
+  /* ---------------- Trace navigation ---------------- */
+  function initTrace() {
+    const links = $$(".spans a");
+    const sections = links.map((a) => document.getElementById(a.dataset.span)).filter(Boolean);
+    const depth = $("#elapsed");
+    const idEl = $("#traceId");
+    if (idEl) {
+      const bytes = new Uint8Array(4);
+      (window.crypto || {}).getRandomValues ? crypto.getRandomValues(bytes) : bytes.forEach((_, i) => { bytes[i] = (Math.random() * 256) | 0; });
+      idEl.textContent = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+    let layout = [];
+    const measure = () => {
+      const total = Math.max(1, doc.scrollHeight);
+      layout = sections.map((s) => ({ top: s.offsetTop, h: s.offsetHeight }));
+      links.forEach((a, i) => {
+        const b = $(".bar b", a);
+        b.style.setProperty("--off", `${(layout[i].top / total) * 100}%`);
+        b.style.setProperty("--w", `${Math.max(2, (layout[i].h / total) * 100)}%`);
+      });
+      update();
+    };
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = window.scrollY, vh = window.innerHeight, probe = y + vh * 0.4;
+      let current = 0;
+      layout.forEach((l, i) => {
+        const p = Math.min(1, Math.max(0, (y + vh - l.top) / (l.h + vh * 0.2)));
+        $(".bar b", links[i]).style.setProperty("--p", p.toFixed(3));
+        if (probe >= l.top) current = i;
+      });
+      links.forEach((a, i) => {
+        a.classList.toggle("is-current", i === current);
+        if (i === current) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current");
+      });
+      const max = Math.max(1, doc.scrollHeight - vh);
+      if (depth) depth.textContent = `${Math.round((y / max) * 100)}%`;
+    };
+    window.addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+    measure();
+
+    // Mobile menu
+    const btn = $(".menu-btn"), trace = $("#trace");
+    if (!btn || !trace) return;
+    const setOpen = (open) => { trace.classList.toggle("open", open); btn.setAttribute("aria-expanded", String(open)); };
+    btn.addEventListener("click", () => setOpen(!trace.classList.contains("open")));
+    links.forEach((a) => a.addEventListener("click", () => setOpen(false)));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && trace.classList.contains("open")) { setOpen(false); btn.focus(); } });
+    document.addEventListener("click", (e) => { if (!trace.contains(e.target) && e.target !== btn) setOpen(false); });
+  }
+
+  /* ---------------- Copy email + toast ---------------- */
+  function toast(msg) {
+    const el = $("#toast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast.timer);
+    toast.timer = setTimeout(() => el.classList.remove("show"), 2200);
+  }
+  function initCopy() {
+    $$("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
+      const text = b.dataset.copy;
+      let ok = false;
+      try { await navigator.clipboard.writeText(text); ok = true; } catch (_) {
+        const ta = document.createElement("textarea");
+        ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        try { ok = document.execCommand("copy"); } catch (__) { ok = false; }
+        ta.remove();
+      }
+      toast(ok ? t("toast.copied") : t("toast.fail"));
+    }));
+  }
+
+  /* ---------------- Real served time ---------------- */
+  function initServed() {
+    const out = $("#served");
+    if (!out) return;
+    const show = () => {
+      const nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+      const ms = nav && nav.loadEventEnd > 0 ? nav.loadEventEnd : performance.now();
+      out.textContent = `${Math.round(ms)} ms`;
+    };
+    if (document.readyState === "complete") setTimeout(show, 0);
+    else window.addEventListener("load", () => setTimeout(show, 0));
+  }
+
+  safe("language", initLanguage);
+  safe("name", initNameWeight);
+  safe("field", initField);
+  safe("cursor", initCursor);
+  safe("magnetic", initMagnetic);
+  safe("tilt", initTilt);
+  safe("timeline", initTimeline);
+  safe("reveal", initReveal);
+  safe("trace", initTrace);
+  safe("copy", initCopy);
+  safe("served", initServed);
 })();
