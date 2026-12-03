@@ -16,7 +16,7 @@ Then open `http://localhost:8000`. A local HTTP server is needed for browser fea
 
 - `dist/index.html` — semantic page structure and CV-backed copy.
 - `dist/styles.css` — responsive layout, interaction states, and reduced-motion handling.
-- `dist/app.js` — navigation, title decryption, scroll-to-compile portfolio map, branching career map, DapMeet data-flow interaction, 2GIS review stages, breadth-first-search playground, email copying, and cursor-reactive WebGL grid.
+- `dist/app.js` — Finder-style folder navigation, title decryption, DapMeet data-flow interaction, 2GIS review stages, breadth-first-search playground, email copying, and cursor-reactive WebGL grid.
 - `dist/translations.js` — English/Kazakh/Russian text, accessible labels, and language preference.
 - `dist/favicon.svg` — original SVG favicon.
 - `docs/` — requirements, design, privacy, AI evidence, and verification records.
@@ -24,11 +24,11 @@ Then open `http://localhost:8000`. A local HTTP server is needed for browser fea
 
 ## Content rules
 
-Professional facts come from Miras’s CV and details he supplied for this assignment. The page uses “Software Engineer” and includes the current Arqa CC role (October 2026–present), prior roles, KBTU Information Systems study (2024–2028), Oskemen Bilim Innovation School for Gifted Children (2019–2024), completed university coursework through Spring 2026, project outcomes, achievements, teaching/community work, interests, and future focus. Fall 2026 coursework is labeled in progress. No grades or GPA are published.
+Professional facts come from Miras’s CV, the experience screenshot, and details he supplied for this assignment. The page uses “Software Engineer” and includes the current Arqa CC role (October 2026–present), prior roles, two KTL entries from 2022–2024, KBTU Information Systems study (2024–2028), Oskemen Bilim Innovation School for Gifted Children (2019–2024), completed university coursework through Spring 2026, project outcomes, achievements, teaching/community work, interests, and future focus. Fall 2026 coursework is labeled in progress. No grades or GPA are published.
 
 ## Privacy and third-party assets
 
-The page contains a professional email address and public GitHub/LinkedIn links. It does not contain the CV’s private contact/address fields, analytics, a contact form, or any credentials. The selected language is stored in local storage when available. The grid, interactions, SVG favicon, and interface visuals are original. Medeo Pixel supplies square-pixel display headings, while IBM Plex Mono remains on paragraphs, project titles, labels, and controls for readability. See `docs/02-content-privacy.md` for the font source, license, and privacy inventory.
+The page contains a professional email address and public GitHub/LinkedIn links. It does not contain the CV’s private contact/address fields, analytics, a contact form, or any credentials. The selected language is stored in local storage when available. The grid, interactions, SVG favicon, and interface visuals are original. Medeo Pixel gives the hero role title a square-pixel finish; IBM Plex Mono remains on section headings, paragraphs, project titles, labels, and controls for readability. The portfolio uses a two-pane folder explorer on desktop and a compact folder drawer on mobile. See `docs/02-content-privacy.md` for the font source, license, and privacy inventory.
 
 ## Deployment status
 

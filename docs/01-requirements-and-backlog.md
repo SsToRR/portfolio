@@ -4,7 +4,7 @@
 
 **Audience:** recruiters, engineering teams, collaborators, and the course assessor.  
 **Goal:** make Miras’s Software Engineer profile, current Arqa CC role, strongest evidence, and contact route understandable on the first screen, with supporting experience and education below.  
-**In scope:** public professional portfolio content, three languages, project evidence, contact and public profiles, responsive layout, accessible navigation, cursor-reactive grid, reduced-motion fallback, interactive engineering visualizations, and assignment documentation.
+**In scope:** public professional portfolio content, three languages, project evidence, contact and public profiles, a Finder-inspired folder tree with a focused content pane, responsive folder drawer, accessible navigation, cursor-reactive grid, reduced-motion fallback, interactive engineering visualizations, and assignment documentation.
 **Out of scope:** account/login, analytics, a message form or backend, private CV details, invented coursework or biographical details, and paid hosting/domain purchase.
 
 ## Constraints and risks
@@ -22,10 +22,10 @@
 |---|---|---:|---|
 | FR-01 | Identify Miras as a **Software Engineer** in the page title and hero. | Must | Hero and document title use the correct role in all languages. |
 | FR-02 | Present selected projects with role, implementation detail, technology, and available scale/outcomes. | Must | DapMeet, 2GIS automation, and Arqa project evidence appear without unsupported metrics. |
-| FR-03 | Show current and previous work chronologically, including Arqa CC as current. | Must | Timeline includes five CV-backed entries with dates and titles. |
+| FR-03 | Show current and previous work chronologically, including Arqa CC as current and the two KTL entries from the supplied screenshot. | Must | Career folder includes five CV-backed positions and screenshot-backed KTL experience and coaching entries. |
 | FR-04 | Show secondary and university education, course history, and work-based applied learning. | Must | Oskemen Bilim Innovation School and KBTU dates appear; courses through Spring 2026 are listed, and Fall 2026 is marked in progress. |
 | FR-05 | Provide English, Kazakh, and Russian page versions and a keyboard-operable language switcher. | Must | Every visible content string, metadata title/description, and accessible label is translated; `<html lang>` changes. |
-| FR-06 | Provide working section navigation, mobile menu, email link/copy action, social links, and project-flow interaction. | Must | Links have valid targets; buttons expose state and feedback. |
+| FR-06 | Provide working folder navigation, a compact mobile folder drawer, email link/copy action, social links, and project-flow interaction. | Must | Selecting a folder updates the content pane and breadcrumb; deep links, browser history, keyboard state, and contact feedback work. |
 | FR-07 | Provide a cursor-reactive grid shield and an opening decryption title. | Should | WebGL interaction is decorative; reduced-motion and unsupported-WebGL paths preserve page content. |
 | FR-08 | Provide a privacy statement and contact without a message form. | Must | No analytics or form; privacy copy describes local language storage and external links. |
 | FR-09 | Use the supplied professional profile while omitting private address/phone fields. | Must | Public content inventory records the decision. |
@@ -114,8 +114,8 @@ This is a self-audit, not teacher feedback. No teacher comments or checkpoint ap
 |---|---|---|
 | 1 — Requirements | Requirements, user stories, risks, and two-iteration backlog are documented. | This plan and `submission/01_Report.pdf`; teacher review not recorded. |
 | 2 — Design | Sitemap, desktop/mobile wireframes, language sequence, component diagram, architecture, and trade-offs are documented. | `docs/03-design-architecture.md`; teacher review not recorded. |
-| 3 — Prototype | Three-language static portfolio is implemented and pushed. | `dist/`; current Chrome hero and mobile layouts were checked. |
-| 4 — Quality | 35 structural checks pass. Chrome checked the desktop hero, Kazakh/Russian switching, DapMeet architecture, 2GIS processing state, and the BFS result. Locale-specific title sizing was adjusted after that review; its final rendering still needs a browser recheck. | `docs/05-testing.md`; keyboard-only, mobile retest, runtime reduced-motion, cross-browser, and public-host checks remain open. Detailed user-test notes were not retained. |
+| 3 — Prototype | Three-language static portfolio uses a desktop folder tree, a content pane, and a mobile folder drawer. | `dist/`; visual review of the current redesign still needs a supported browser session. |
+| 4 — Quality | Structural checks cover folder selection, deep links, translations, touch targets, and reduced-motion states. | `docs/05-testing.md`; keyboard-only, browser layout, runtime reduced-motion, cross-browser, and public-host checks are recorded accurately as complete or pending. |
 | 5 — Launch | Static upload archive and demo checklist are prepared. | Public InfinityFree HTTPS deployment, live tests, screenshots, release tag, and teacher review are not complete. |
 
 Additional project-state records:

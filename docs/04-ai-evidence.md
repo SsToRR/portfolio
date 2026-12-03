@@ -124,16 +124,24 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My prompt:** “The font is unreadable. Make it pixelated, but readable too.”
 
-**Outcome summary:** I replaced Tiny5 with square-shaped Medeo Pixel for the hero and section headings. IBM Plex Mono now handles paragraphs, project titles, map labels, and controls. I adjusted title sizes for the new face; the license and language coverage are recorded in the asset inventory.
+**Outcome summary:** I replaced Tiny5 with square-shaped Medeo Pixel for the hero and section headings. In the later folder-explorer redesign, I kept the pixel face on the role title and returned section headings, body text, labels, and controls to IBM Plex Mono. I adjusted title sizes for the new face; the license and language coverage are recorded in the asset inventory.
 
 **My evaluation:** The source change and structural checks pass. I could not visually confirm the final rendering in this run because the browser access host was unavailable, so desktop and localized mobile typography remain to be checked. Evidence: `dist/index.html`, `dist/styles.css`, `docs/02-content-privacy.md`, and `docs/05-testing.md`.
+
+### AI-16 - Folder-based portfolio and added experience
+
+**My prompt excerpt:** “Может сделать мой опыт, мои навыки, и другие секции как архитектуру папок, и вкладка папок будет слева экрана, а содержание справа? Например как Ibrayev Miras, туда нажимает пользователь, выходит например about me, interests, university, career, contact me… добавь анимации и чистый дизайн. Еще добавь в мой опыт это в скриншоте.”
+
+**Outcome summary:** I reorganized the site into a Finder-inspired explorer with a left folder tree, a right content pane, a breadcrumb, nested links to specific projects and roles, a mobile folder drawer, and short transitions. I added the two KTL entries from the screenshot: school-safety AI work and programming Olympiad coaching, each dated for nine months. The page and assignment records now distinguish these screenshot-backed details from CV-backed roles.
+
+**My evaluation:** Accepted. The site remains dependency-free and keeps the grid shield, decrypting hero, three languages, and reduced-motion support. Source verification is recorded in `docs/05-testing.md`; I could not confirm this redesign visually because browser access is unavailable in this session. Evidence: `dist/index.html`, `dist/styles.css`, `dist/app.js`, `dist/translations.js`, `docs/02-content-privacy.md`, and `docs/03-design-architecture.md`.
 
 ## Decisions on AI suggestions
 
 ### Accepted
 
 1. I kept one cursor-reactive hero and calm project sections.
-2. After the user found Tiny5 hard to read, I limited Medeo Pixel to large headings and kept IBM Plex Mono for supporting text.
+2. After I found Tiny5 hard to read, I limited Medeo Pixel to the role title and kept IBM Plex Mono for section headings and supporting text.
 3. I retained project evidence, visible focus, reduced motion, and 44px touch targets.
 
 ### Corrected

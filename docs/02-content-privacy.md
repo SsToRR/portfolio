@@ -6,7 +6,7 @@
 |---|---|---|---|---|
 | Home | Software Engineer, Almaty, engineering focus, current-role line | Full translated copy; English employer/product names retained | Full translated copy; English employer/product names retained | CV + existing portfolio career-availability statement |
 | Work | DapMeet, 2GIS review automation, Arqa mobile backend, implementation details and metrics | Translated summaries and labels; product/technology names retained | Translated summaries and labels; product/technology names retained | CV project/work entries |
-| Experience | Five positions and date ranges | Translated role and description copy | Translated role and description copy | CV |
+| Experience | Current and previous CV roles plus the two KTL entries shown in the supplied screenshot | Translated role, date, and description copy | Translated role, date, and description copy | Five positions from the CV; school safety project and Olympiad coaching entries from the screenshot shared in this conversation |
 | Coursework | Four completed terms through Spring 2026 (24 courses); Fall 2026 term shown separately as in progress | Term headings and status translated; official course names and codes retained in English | Term headings and status translated; official course names and codes retained in English | Course records supplied by Miras via screenshots on 1 Dec 2026; GPA and credit totals omitted |
 | Applied learning | Four project-derived examples: APIs/data modeling, real-time systems, applied AI/integrations, delivery/operations | Translated learning descriptions | Translated learning descriptions | CV-backed projects; complements the formal course list |
 | Education | Oskemen Bilim Innovation School for Gifted Children, Sep 2019–May 2024; KBTU, Information Systems, BSc, 2024–2028 | Descriptive labels translated; school and university names retained | Descriptive labels translated; school and university names retained | School and dates supplied by Miras; KBTU from CV |
@@ -20,14 +20,14 @@
 
 ### Additional facts supplied for the assignment
 
-Miras supplied the school name and attendance dates, course records, interests, online teaching and creator activity, Informatics Olympiad participation, and future expertise goal on 1 December 2026. Completed coursework is limited to the four terms through Spring 2026. The Fall 2026 term is separated and labeled in progress. Course titles remain in their official English wording when the site switches language; term/status labels and surrounding content are translated. GPA and credit totals visible in the source screenshots are omitted because they are unnecessary for the portfolio. TikTok and Telegram counts are presented as text because public URLs or handles were not supplied. Career availability remains the wording already present on the site and is not represented as a CV quotation.
+Miras supplied the school name and attendance dates, course records, interests, online teaching and creator activity, Informatics Olympiad participation, and future expertise goal on 1 December 2026. The screenshot shared in this conversation documents a school safety project role and programming Olympiad coaching at KTL in Oskemen, each listed for nine months; the timeline uses those dates and details. Completed coursework is limited to the four terms through Spring 2026. The Fall 2026 term is separated and labeled in progress. Course titles remain in their official English wording when the site switches language; term/status labels and surrounding content are translated. GPA and credit totals visible in the course screenshots are omitted because they are unnecessary for the portfolio. TikTok and Telegram counts are presented as text because public URLs or handles were not supplied. Career availability remains the wording already present on the site and is not represented as a CV quotation.
 
 ## Personal data classification
 
 | Data | Classification | Decision |
 |---|---|---|
 | Name, professional role, city/country | Public professional | Displayed. |
-| Current and prior employers, role titles, dates | Public professional | Displayed as stated in CV. |
+| Current and prior employers, role titles, dates | Public professional | CV roles and screenshot-supplied KTL entries displayed with their provided dates. |
 | KBTU program and attendance dates | Public education | Displayed; no grade or student ID. |
 | Project details and outcome figures | Public professional | Displayed only when supplied by the CV. |
 | Email and GitHub/LinkedIn | Public contact | Displayed because they are the intended contact route. |

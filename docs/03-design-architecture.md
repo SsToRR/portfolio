@@ -1,27 +1,33 @@
 # Design and architecture
 
-## Information architecture / sitemap
+## Information architecture
 
 ```mermaid
 flowchart TD
-  Home[Home / hero] --> Work[Selected work]
-  Home --> PortfolioMap[Scroll-to-compile portfolio map]
-  Home --> Experience[Experience timeline]
-  Experience --> CareerMap[Branching work / education / community map]
-  Home --> Learning[Coursework and applied learning]
-  Learning --> BFS[Breadth-first-search playground]
-  Work --> DapMeet[DapMeet data river and unfolding architecture]
-  Work --> Reviews[2GIS review-volume wall and workflow stages]
-  Home --> About[About and approach]
-  About --> Education[Education]
-  About --> Skills[Technical skills]
-  About --> Achievements[Achievements and languages]
-  About --> Community[Teaching and creator activity]
-  About --> Interests[Interests and future focus]
-  Home --> Contact[Contact, email, profiles, privacy]
+  Root[Ibrayev Miras / Software Engineer] --> Overview[Overview]
+  Root --> AboutMe[About me]
+  Root --> Projects[Projects]
+  Projects --> DapMeet[DapMeet]
+  Projects --> Reviews[2GIS reviews]
+  Projects --> Arqa[Mobile backend]
+  Root --> Career[Career]
+  Career --> Current[Arqa CC]
+  Career --> Previous[Robolabs / AMORIX / internships]
+  Career --> KTL[School safety AI / KTL]
+  Career --> Coach[Olympiad coaching / KTL]
+  Root --> Education[Education]
+  Education --> School[Bilim Innovation School]
+  Education --> University[KBTU and coursework]
+  Education --> LearningLab[Learning lab / BFS]
+  Root --> Skills[Skills]
+  Root --> Interests[Interests and community]
+  Root --> Contact[Contact]
+  Sidebar[Folder tree] -->|selects one folder| View[Active content pane]
+  View --> Learning[Learning cards and BFS playground]
+  View --> About[Education, skills, awards, and interests]
 ```
 
-Primary navigation anchors directly to Work, Experience, Learning, About, and Contact. The logo returns to Home. Contact actions open a `mailto:` link, copy the email, or visit public profiles.
+The left folder tree selects one view on the right. Nested links open a specific project, job, education block, skill group, or interest section. The breadcrumb shows the selected folder; URL fragments allow direct links and browser back/forward navigation. With JavaScript unavailable, sidebar links work as normal in-page anchors and the document shows every section in order. Contact actions open a `mailto:` link, copy the email, or visit public profiles.
 
 ## Low-fidelity wireframes
 
@@ -29,64 +35,47 @@ Primary navigation anchors directly to Work, Experience, Learning, About, and Co
 
 ```text
 ┌────────────────────────────────────────────────────────────────────────┐
-│ MI.     Work  Experience  Learning  About  Contact          EN ҚАЗ RU │ sticky
-├────────────────────────────────────────────────────────────────────────┤
-│ [name / location]                    scroll-to-compile route map      │
-│ Software Engineer                    cursor-reactive grid shield     │
-│ concise production engineering summary                               │
-│ [Selected work] [Contact]                                               │
-│ current Arqa role                                                       │
-├────────────────────────────────────────────────────────────────────────┤
-│ Selected work / DapMeet data river + interactive flow + scale          │
-│ Unfoldable Capture / Process / Access architecture                      │
-│ 2GIS 1,400+ review wall + workflow stages   Arqa backend card          │
-├────────────────────────────────────────────────────────────────────────┤
-│ Career map branches work, education, and community                      │
-│ Experience timeline                                                    │
-├────────────────────────────────────────────────────────────────────────┤
-│ Applied-learning cards + interactive BFS playground                    │
-│ Completed course terms                                                 │
-│ Current semester clearly marked in progress                            │
-├────────────────────────────────────────────────────────────────────────┤
-│ About / Education                    Skills                            │
-│ achievements, community, interests, future focus, and languages        │
-├────────────────────────────────────────────────────────────────────────┤
-│ Contact links                                                          │
-│ Footer + privacy / asset note                                          │
-└────────────────────────────────────────────────────────────────────────┘
+│ MI. / Ibrayev Miras                                      EN ҚАЗ RU      │
+├───────────────────┬────────────────────────────────────────────────────┤
+│ Ibrayev Miras     │ Ibrayev Miras / Overview                            │
+│ Software Engineer│                                                    │
+│                   │ Software Engineer                                   │
+│ Overview          │ Cursor-reactive grid + decrypting title             │
+│ About me          │ Profile, skills, and interests                        │
+│ Projects          │ Production engineering summary                       │
+│   DapMeet         │ [Selected work] [Contact]                            │
+│   2GIS reviews    │                                                    │
+│   Mobile backend  │ Profile snapshot / current Arqa CC role              │
+│ Career            │                                                    │
+│   Arqa CC         │                                                    │
+│   Robolabs        │ Only the selected folder's content appears here     │
+│   KTL / coaching  │                                                    │
+│ Education         │                                                    │
+│   Coursework      │                                                    │
+│   Learning lab    │                                                    │
+│ Skills            │                                                    │
+│ Interests         │                                                    │
+│ Contact           │                                                    │
+└───────────────────┴────────────────────────────────────────────────────┘
 ```
 
 ### Mobile
 
 ```text
 ┌──────────────────────────────┐
-│ MI.       Menu     EN ҚАЗ RU │ sticky; menu expands below
+│ MI.   Ibrayev Miras   EN ҚАЗ RU│
 ├──────────────────────────────┤
-│ name / location              │
+│ Ibrayev Miras / Overview     │
 │ Software Engineer            │
-│ short role summary           │
-│ [Selected work]              │
-│ compact portfolio map        │
-│ current Arqa role            │
-│ grid interaction is subtle   │
-├──────────────────────────────┤
-│ DapMeet                      │
-│ description                  │
-│ compact three-step data river│
-│ architecture disclosure     │
-│ metrics                      │
-│ 2GIS project                 │
-│ review wall and stage buttons│
-│ Arqa project                 │
-│ branching career map         │
-│ Experience entries           │
-│ Learning cards, BFS, and     │
-│ coursework                   │
-│ About / education / skills   │
-│ Achievements / community     │
-│ Interests / future focus     │
-│ Languages                    │
-│ Contact and privacy          │
+│ short role summary            │
+│ [Selected work]               │
+│ profile snapshot              │
+│ [Browse folders ▾]            │
+│                               │
+│ The folder drawer opens as a  │
+│ two-column list. Selecting a  │
+│ folder closes it and opens    │
+│ that content below.           │
 └──────────────────────────────┘
 ```
 
@@ -112,10 +101,10 @@ sequenceDiagram
 
 ```mermaid
 flowchart LR
-  HTML[dist/index.html<br/>semantic content and controls]
+  HTML[dist/index.html<br/>content and folder links]
   CSS[dist/styles.css<br/>layout, focus, responsive, reduced motion]
   I18N[dist/translations.js<br/>locales, labels, metadata, local preference]
-  APP[dist/app.js<br/>menu, decryption, maps, BFS, project flows, copy, WebGL]
+  APP[dist/app.js<br/>folder navigation, project flows, BFS, copy, WebGL]
   Browser[Browser DOM / WebGL / Clipboard]
   Store[localStorage<br/>language only]
   External[Google Fonts / Medeo CDN / mail app / GitHub / LinkedIn]
@@ -131,13 +120,13 @@ flowchart LR
 
 ## Architecture and content storage
 
-This is a static, dependency-free site. HTML contains semantic page content and anchors. CSS owns responsive layout, focus styles, hover states, and reduced-motion behavior. `translations.js` owns locale strings, metadata, labels, and best-effort local language persistence. `app.js` owns interactions. There is no server API or database. The only persisted value is the language code in browser local storage. Email, social links, and font delivery are external destinations/requests.
+This is a static, dependency-free site. HTML contains semantic content and anchor targets. CSS owns the two-pane layout, responsive folder drawer, focus states, view transitions, and reduced-motion behavior. `translations.js` owns locale strings, metadata, accessible labels, and best-effort local language persistence. `app.js` handles folder selection, URL fragments, project controls, copy feedback, and the cursor shield. There is no server API or database. The only persisted value is the language code in browser local storage.
 
 ## Design decisions and trade-offs
 
-1. **Keep the technical visual language, but calm the work sections.** Warm black, warm white, fine grid lines, and one lime signal color preserve the earlier identity. Cursor energy is confined to the hero; project evidence stays static and easy to scan. This gives the site a memorable opening without motion everywhere.
-2. **Use a static page rather than a framework.** The page has no dynamic data or server feature, so static HTML/CSS/JS keeps the source small and deployable to a free host. The trade-off is that localization is explicit and needs a coverage check when copy changes.
-3. **Keep the WebGL shader decorative.** The cursor shield gives depth and feedback, while all content and actions remain DOM elements. The shader resolution is capped and uses a low-power context; reduced motion removes the active cursor effect. If WebGL is unavailable, text and links still work.
-4. **Keep the pixel effect on the big type.** Medeo Pixel uses square pixel shapes for the hero and section headings. IBM Plex Mono stays on paragraphs, project titles, controls, and labels so dense information remains easy to read. Medeo’s documentation lists Kazakh and Russian alphabet coverage, and the font is distributed under the SIL Open Font License 1.1. Both font faces have local system fallbacks; IBM Plex Mono loads from Google Fonts and Medeo Pixel from its CDN.
-5. **Show both formal and applied learning.** Miras supplied university course screenshots after the CV review. Four completed terms are listed through Spring 2026; the active Fall 2026 term is clearly separated. Four work-derived examples retain context beyond course names. GPA and credit totals are excluded from the public page.
-6. **Tie motion to the story.** The portfolio path compiles as sections enter view, DapMeet batches move along a data river, 2GIS stages show collection through storage, and the BFS playground animates a real shortest-path search. All sections remain directly navigable and reduced-motion behavior stays in place.
+1. **Use a folder tree as the main navigation.** Recruiters and assessors can scan a familiar hierarchy, then open one focused content pane. Deep links point directly to a project or role. The sidebar stays available while desktop content scrolls; on phones the folder list becomes a compact two-column drawer.
+2. **Keep the existing technical identity calm.** Warm black, warm white, a restrained lime accent, subtle borders, and rounded panels support the explorer metaphor without imitating a complete operating system. The cursor-reactive grid and decryption remain the main visual moment.
+3. **Use pixel type as a small accent.** Medeo Pixel gives the hero role title its square-pixel character. IBM Plex Mono handles section headings, paragraphs, project titles, controls, and labels for legibility. Medeo’s documentation lists Kazakh and Russian alphabet coverage; the font is distributed under SIL Open Font License 1.1.
+4. **Keep content evidence-led.** Projects retain their concrete workflow diagrams and outcome figures. The career view includes the CV roles plus the two KTL roles shown in the supplied screenshot. Education, skills, coursework, achievements, and interests stay grouped in their own views or subfolders.
+5. **Respect motion and fallback behavior.** Folder transitions are brief and disappear under `prefers-reduced-motion`. With JavaScript unavailable, all content remains in document order and the folder links act as regular anchors. The WebGL shader stays decorative and falls back to the CSS grid.
+6. **Keep the site static.** There is no account, analytics, contact form, or backend. HTML, CSS, translations, and interaction logic remain separate so the site can be packaged for a static host.

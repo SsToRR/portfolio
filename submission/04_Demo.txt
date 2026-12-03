@@ -4,29 +4,27 @@ Local preview
 1. From the source repository root, run:
    python3 -m http.server 8000 --directory dist
 2. Open http://localhost:8000 in a desktop browser.
-3. Use EN / ҚАЗ / RU in the header to switch languages.
-4. Open Work to inspect the DapMeet five-second data river, select the Zoom / transcript / MCP stages, and expand Capture / Process / Access architecture.
-5. In the 2GIS project, inspect the 14 blocks representing 1,400 reviews plus additional volume, then select Collect, Process, and Store.
-6. In Experience, follow the branches from professional work, education, and community into the current Arqa CC role.
-7. Open Learning and run the breadth-first-search playground; use Reset to clear the visited cells and path.
-8. Open Learning to review all four completed course terms through Spring 2026 and the separate Fall 2026 in-progress term.
-9. Open About for secondary/university education, skills, achievements, the Grade 10 Informatics Olympiad, Telegram teaching, TikTok audience, interests, and future focus.
-10. Open Contact and use the email link or Copy email button.
-11. Notice the square-pixel hero and section headings; IBM Plex Mono remains on project titles, labels, controls, and body copy for readability.
+3. Use EN / ҚАЗ / RU in the header to switch languages. The folder names, breadcrumb, experience copy, controls, and document language should follow the selection.
+4. Select a folder in the left tree. Overview, About me, Projects, Career, Education, Skills, Interests, and Contact open in the right content pane; Education includes Coursework and Learning lab subfolders.
+5. Open DapMeet and inspect its five-second data flow, flow stages, architecture disclosure, and production scale. Open 2GIS reviews to inspect its review volume and Collect / Process / Store states.
+6. Open Career and select KTL / School safety AI. Check the AI face-recognition safety system, the first-place exhibition result, ₸1,850,000 investment, and Python / NumPy / OpenCV / face-recognition / CMake stack. Select Olympiad coaching to review the Sep 2022–May 2023 coaching entry.
+7. Open Education to inspect KBTU, Bilim Innovation School, and coursework. Completed courses stop at Spring 2026; Fall 2026 is marked in progress. Open Skills and Interests from the folder tree.
+8. In Learning, run the breadth-first-search playground and use Reset. In Contact, use the email link or Copy email button.
+9. At a narrow viewport, use Browse folders to open the folder drawer; choose a folder and confirm the drawer closes. Check keyboard focus, Escape behavior, and reduced-motion preference.
 
 Static host upload
-The archive portfolio-static-upload.zip contains the files with index.html at the archive root. Upload its contents to the InfinityFree account's public_html directory, enable the host's free HTTPS for the chosen free subdomain, and test the resulting public URL. Do not include any account password in the assignment.
+The archive `portfolio-static-upload.zip` contains the files with `index.html` at the archive root. Upload its contents to the InfinityFree account's `public_html` directory, enable the host's free HTTPS for the chosen free subdomain, and test the public URL. Do not include an account password in the assignment.
 
-Deployment state
-The owner-only preview is at https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site, but it still shows the previous release. An InfinityFree account and chosen free subdomain were not available during this implementation. No public URL is claimed, and the public deployed-site check remains pending. The current local Chrome review covers the desktop hero, Kazakh/Russian switching, DapMeet architecture disclosure, BFS result (56 cells visited; path length 13), and 2GIS processing state. The Kazakh title touched the portfolio map in the screenshot, so locale-specific sizing was added; that last CSS change still needs a fresh browser rendering check. Earlier 320px and 390px layout checks apply to the prior version. The owner reports that a second-person usability test succeeded and Kazakh/Russian copy was judged good; detailed records were not retained. See docs/05-testing.md for evidence and pending checks.
+Deployment and verification state
+The owner-only preview is at https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site, but it still shows the previous release. An InfinityFree account and chosen free subdomain were not available during this implementation. No public URL is claimed, and the public deployed-site check remains pending.
 
-Latest browser-audit note
-The current build was reviewed in Chrome through a local HTTP server. The owner-only hosted preview still renders the older content, and public InfinityFree deployment remains pending. This local browser review does not replace keyboard-only, runtime reduced-motion, cross-browser, public-host, or human testing; see docs/05-testing.md.
+Earlier local Chrome checks covered the prior single-page layout, including language switching, DapMeet's architecture disclosure, the BFS result (56 cells visited; path length 13), and 2GIS processing state. They do not verify this new folder explorer. During this revision the browser access host was unavailable, so the redesigned desktop/mobile layout, folder switching, direct-link behavior, and current rendered typography still need a fresh visual check. The source-level checks and their limits are in `docs/05-testing.md`. The owner reports that a second-person usability test succeeded and Kazakh/Russian copy was good; detailed notes were not retained.
 
 Demo checklist for the final public URL
-- English, Kazakh, and Russian, including refreshed persistence and correct document language
-- Main navigation and all section links
-- DapMeet details, project disclosures, and flow buttons
+- English, Kazakh, and Russian, including language persistence and correct document language
+- Folder selection, breadcrumb, nested item links, browser back/forward, and mobile drawer
+- KTL school-safety and Olympiad-coaching entries, with matching dates and details
+- DapMeet details, project disclosures, flow controls, BFS playground, and 2GIS processing states
 - Email link, email-copy feedback, GitHub, LinkedIn
 - Desktop, tablet, and 320px/390px mobile layouts
 - Keyboard navigation, skip-link focus, reduced motion, and no console/runtime errors

@@ -40,7 +40,12 @@ class SiteParser(HTMLParser):
 
 PARSER = SiteParser()
 PARSER.feed(HTML)
-TRANSLATION_KEYS = set(re.findall(r'^\s*"(.+?)":', I18N, re.MULTILINE))
+COPY_MAP = I18N.split("  const meta =", 1)[0]
+TRANSLATION_BLOCKS = dict(re.findall(r"^ {4}(kk|ru): \{\n(.*?)^ {4}\}", COPY_MAP, re.MULTILINE | re.DOTALL))
+LOCALE_TRANSLATION_KEYS = {
+    locale: set(re.findall(r'^\s*"(.+?)":', block, re.MULTILINE))
+    for locale, block in TRANSLATION_BLOCKS.items()
+}
 BRAND_OR_DATA = {
     "MI", ".", "EN", "ҚАЗ", "RU", "/", "DapMeet", "Python", "FastAPI",
     "PostgreSQL", "Redis", "WebRTC", "MCP", "4,000+", "9.5M+", "~7 GB",
@@ -51,10 +56,10 @@ BRAND_OR_DATA = {
     "OpenAI", "Claude", "Gemini", "JavaScript", "React", "Next.js", "Django",
     "Django REST Framework", "ClickHouse", "Docker", "CI/CD", "Redis", "Selenium",
     "BeautifulSoup", "Swagger/OpenAPI", "GitHub Actions", "Zoom + Teams", "Zoom", "Teams",
-    "Arqa CC", "Robolabs AI Solutions", "AMORIX", "Kazakhtelecom", "BI Group / TOO BI Support",
+    "Arqa CC", "Robolabs AI Solutions", "AMORIX", "Kazakhtelecom", "BI Group", "BI Group / TOO BI Support",
     "MCP", "WebRTC", "OpenCV", "OCR", "₸1,850,000", "ICPC · 2025", "Information Systems",
     "Oskemen Bilim Innovation School for Gifted Children", "10",
-    "0", "01", "02", "03", "04", "05", "+",
+    "0", "01", "02", "03", "04", "05", "+", "Ibrayev Miras", "NumPy", "CMake",
 }
 OFFICIAL_COURSE_TEXT = set("""MAT1245
 Calculus 1
@@ -143,14 +148,21 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn("document.documentElement.lang = language", I18N)
 
     def test_06_all_page_copy_is_translated_or_a_proper_name(self) -> None:
-        missing = sorted({value for value in PARSER.text if value not in TRANSLATION_KEYS and value not in BRAND_OR_DATA and value not in OFFICIAL_COURSE_TEXT})
-        self.assertEqual([], missing, f"Untranslated text nodes: {missing}")
+        content = {value for value in PARSER.text if value not in BRAND_OR_DATA and value not in OFFICIAL_COURSE_TEXT}
+        missing = {
+            locale: sorted(value for value in content if value not in keys)
+            for locale, keys in LOCALE_TRANSLATION_KEYS.items()
+        }
+        self.assertEqual({"kk": [], "ru": []}, missing, f"Untranslated text by locale: {missing}")
 
     def test_07_accessible_labels_have_translations(self) -> None:
         labels = [attrs["aria-label"] for _, attrs in PARSER.tags if attrs.get("aria-label")]
         self.assertTrue(labels)
-        missing = sorted({label for label in labels if label not in TRANSLATION_KEYS})
-        self.assertEqual([], missing, f"Untranslated aria-label values: {missing}")
+        missing = {
+            locale: sorted({label for label in labels if label not in keys})
+            for locale, keys in LOCALE_TRANSLATION_KEYS.items()
+        }
+        self.assertEqual({"kk": [], "ru": []}, missing, f"Untranslated aria-label values: {missing}")
 
     def test_08_breakpoints_cover_mobile_tablet_and_desktop(self) -> None:
         for breakpoint in (390, 740, 1020):
@@ -206,6 +218,11 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn("Oct 2026 — Present", HTML)
         for employer in ("Robolabs AI Solutions", "AMORIX", "Kazakhtelecom", "BI Group / TOO BI Support"):
             self.assertIn(employer, HTML)
+        self.assertIn('id="career-school-safety"', HTML)
+        self.assertIn('id="career-olympiad-coach"', HTML)
+        self.assertIn("Sep 2023 — May 2024 · 9 months", HTML)
+        self.assertIn("Sep 2022 — May 2023 · 9 months", HTML)
+        self.assertIn("1,850,000 in investment", HTML)
 
     def test_17_project_outcomes_and_applied_learning_are_present(self) -> None:
         for evidence in ("4,000+", "9.5M+", "27", "1,400+", "₸1,850,000"):
@@ -228,9 +245,9 @@ class PortfolioChecks(unittest.TestCase):
         self.assertIn('|| "en"', I18N)
 
     def test_20_page_content_and_interaction_sources_are_separated(self) -> None:
-        self.assertIn('href="styles.css?v=14"', HTML)
-        self.assertIn('src="translations.js?v=4"', HTML)
-        self.assertIn('src="app.js?v=10"', HTML)
+        self.assertIn('href="styles.css?v=15"', HTML)
+        self.assertIn('src="translations.js?v=5"', HTML)
+        self.assertIn('src="app.js?v=11"', HTML)
 
     def test_21_webgl_animation_stops_when_idle_or_hero_is_hidden(self) -> None:
         self.assertIn("const stillAnimating", APP)
@@ -245,7 +262,7 @@ class PortfolioChecks(unittest.TestCase):
 
     def test_23_skip_link_can_move_focus_to_main(self) -> None:
         self.assertIn('href="#main"', HTML)
-        self.assertIn('<main id="main" tabindex="-1">', HTML)
+        self.assertIn('<main id="main" class="portfolio-explorer" data-portfolio-explorer tabindex="-1">', HTML)
 
     def test_24_small_screen_controls_meet_touch_target_minimum(self) -> None:
         self.assertIn(".language-control button { min-width: 44px; min-height: 44px", CSS)
@@ -267,9 +284,9 @@ class PortfolioChecks(unittest.TestCase):
             slides = [name for name in archive.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", name)]
             self.assertEqual(9, len(slides))
 
-    def test_27_ai_evidence_has_fifteen_interactions_and_decision_log(self) -> None:
+    def test_27_ai_evidence_has_sixteen_interactions_and_decision_log(self) -> None:
         evidence = (ROOT / "docs/04-ai-evidence.md").read_text(encoding="utf-8")
-        for number in range(1, 16):
+        for number in range(1, 17):
             self.assertIn(f"AI-{number:02}", evidence)
         for decision in ("### Accepted", "### Corrected", "### Rejected or withheld", "Independent AI source review"):
             self.assertIn(decision, evidence)
@@ -289,13 +306,16 @@ class PortfolioChecks(unittest.TestCase):
         ):
             self.assertIn(evidence, HTML)
 
-    def test_30_scroll_compiling_map_links_to_real_sections(self) -> None:
-        self.assertIn('data-portfolio-map', HTML)
-        self.assertIn('data-map-edge="work-experience"', HTML)
-        self.assertIn('node.classList.toggle("is-compiled", compiled.has(id))', APP)
-        for section in ("work", "experience", "learning", "about", "contact"):
-            self.assertIn(f'data-map-node="{section}"', HTML)
-            self.assertIn(f'id="{section}"', HTML)
+    def test_30_folder_explorer_links_to_real_views_and_deep_items(self) -> None:
+        self.assertIn('data-portfolio-explorer', HTML)
+        self.assertIn('aria-label="Portfolio folders"', HTML)
+        self.assertIn('data-folder-breadcrumb', HTML)
+        self.assertIn('activateFolder(link, { updateHistory: true })', APP)
+        self.assertIn('window.addEventListener("popstate"', APP)
+        for section in ("top", "work", "experience", "learning", "about", "contact"):
+            self.assertIn(f'data-folder-view="{section}"', HTML)
+        for anchor in ("project-dapmeet", "project-2gis", "career-school-safety", "career-olympiad-coach", "education-block", "coursework-block", "algorithm-garden", "skills-panel", "beyond-section"):
+            self.assertIn(f'data-folder-anchor="{anchor}"', HTML)
 
     def test_31_project_diagrams_show_cv_backed_pipeline_steps(self) -> None:
         self.assertIn('class="data-river"', HTML)
@@ -327,7 +347,8 @@ class PortfolioChecks(unittest.TestCase):
     def test_34_added_ui_copy_has_kazakh_and_russian_translations(self) -> None:
         for phrase in (
             "Algorithm garden", "Breadth-first search", "Run search", "Review workflow",
-            "Portfolio map", "Many paths meet in the work I do today.",
+            "Portfolio folders", "Browse folders", "About me", "Learning lab",
+            "School safety AI", "Programming Olympiad Coach",
         ):
             self.assertEqual(2, I18N.count(f'"{phrase}":'))
 

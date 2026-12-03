@@ -16,16 +16,16 @@
     <link rel="preconnect" href="https://cdn.prtner.ai" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link href="https://cdn.prtner.ai/1.1.0/medeo.css" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=14" />
-    <script src="translations.js?v=4" defer></script>
-    <script src="app.js?v=10" defer></script>
+    <link rel="stylesheet" href="styles.css?v=15" />
+    <script src="translations.js?v=5" defer></script>
+    <script src="app.js?v=11" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <div class="site-shell">
       <header class="site-header section-wrap">
-        <a class="wordmark" href="#top" aria-label="Miras Ibrayev, home">MI<span>.</span></a>
+        <a class="wordmark" href="#top" data-folder-target="top" data-folder-label="Overview" aria-label="Miras Ibrayev, home">MI<span>.</span></a>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
           <span class="menu-toggle-label">Menu</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
@@ -44,46 +44,78 @@
         </div>
       </header>
 
-      <main id="main" tabindex="-1">
-        <section class="hero section-wrap" id="top" aria-labelledby="hero-title">
+      <main id="main" class="portfolio-explorer" data-portfolio-explorer tabindex="-1">
+        <aside class="folder-sidebar" aria-label="Portfolio folders">
+          <div class="folder-sidebar-root">
+            <svg class="root-folder-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h6l2 2h10v9.8a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 18.3z" /><path d="M3 9h18" /></svg>
+            <span><strong>Ibrayev Miras</strong><small>Software Engineer</small></span>
+          </div>
+          <button class="folder-sidebar-toggle" type="button" aria-expanded="false" aria-controls="folder-tree">Browse folders</button>
+          <p class="folder-sidebar-label">Profile folders</p>
+          <nav id="folder-tree" class="folder-tree" aria-label="Portfolio folders">
+            <a class="folder-link" href="#top" data-folder-target="top" data-folder-label="Overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3.5 10 8.5-7 8.5 7v9.5h-6v-6h-5v6h-6z" /></svg><span>Overview</span></a>
+            <a class="folder-link" href="#about" data-folder-target="about" data-folder-label="About me"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 20c.8-3.2 3.7-5 8-5s7.2 1.8 8 5" /></svg><span>About me</span></a>
+            <div class="folder-group">
+              <a class="folder-link" href="#work" data-folder-target="work" data-folder-label="Projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h6l2 2h9v10h-17z" /></svg><span>Projects</span></a>
+              <div class="folder-children">
+                <a class="folder-link" href="#project-dapmeet" data-folder-target="work" data-folder-anchor="project-dapmeet" data-folder-label="DapMeet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>DapMeet</span></a>
+                <a class="folder-link" href="#project-2gis" data-folder-target="work" data-folder-anchor="project-2gis" data-folder-label="2GIS reviews"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>2GIS reviews</span></a>
+                <a class="folder-link" href="#project-arqa" data-folder-target="work" data-folder-anchor="project-arqa" data-folder-label="Mobile backend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5h10v17H7zM10 6.5h4M10 17.5h4" /></svg><span>Mobile backend</span></a>
+              </div>
+            </div>
+            <div class="folder-group">
+              <a class="folder-link" href="#experience" data-folder-target="experience" data-folder-label="Career"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7.5h16v13H4zM8 7.5V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2.5M4 12h16M10 11v2h4v-2" /></svg><span>Career</span></a>
+              <div class="folder-children">
+                <a class="folder-link" href="#career-arqa" data-folder-target="experience" data-folder-anchor="career-arqa" data-folder-label="Arqa CC"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>Arqa CC</span></a>
+                <a class="folder-link" href="#career-robolabs" data-folder-target="experience" data-folder-anchor="career-robolabs" data-folder-label="Robolabs AI Solutions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>Robolabs AI Solutions</span></a>
+                <a class="folder-link" href="#career-amorix" data-folder-target="experience" data-folder-anchor="career-amorix" data-folder-label="AMORIX"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>AMORIX</span></a>
+                <a class="folder-link" href="#career-kazakhtelecom" data-folder-target="experience" data-folder-anchor="career-kazakhtelecom" data-folder-label="Kazakhtelecom"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>Kazakhtelecom</span></a>
+                <a class="folder-link" href="#career-bigroup" data-folder-target="experience" data-folder-anchor="career-bigroup" data-folder-label="BI Group"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>BI Group</span></a>
+                <a class="folder-link" href="#career-school-safety" data-folder-target="experience" data-folder-anchor="career-school-safety" data-folder-label="School safety AI"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>School safety AI</span></a>
+                <a class="folder-link" href="#career-olympiad-coach" data-folder-target="experience" data-folder-anchor="career-olympiad-coach" data-folder-label="Olympiad coaching"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>Olympiad coaching</span></a>
+              </div>
+            </div>
+            <div class="folder-group">
+              <a class="folder-link" href="#education-block" data-folder-target="about" data-folder-anchor="education-block" data-folder-label="Education"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 8 9-5 9 5-9 5zM5.5 9.5v5.8c3.8 2.9 9.2 2.9 13 0V9.5M21 8v7" /></svg><span>Education</span></a>
+              <div class="folder-children">
+                <a class="folder-link" href="#education-block" data-folder-target="about" data-folder-anchor="education-block" data-folder-label="University and school"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V5l8-2 8 2v15M8 8h2M14 8h2M8 12h2M14 12h2M10 20v-4h4v4" /></svg><span>University and school</span></a>
+                <a class="folder-link" href="#coursework-block" data-folder-target="learning" data-folder-anchor="coursework-block" data-folder-label="Coursework"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5h14v15H5zM8 8h8M8 11.5h8M8 15h5" /></svg><span>Coursework</span></a>
+                <a class="folder-link" href="#algorithm-garden" data-folder-target="learning" data-folder-anchor="algorithm-garden" data-folder-label="Learning lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM17 13v3M14 16h6M17 16v4" /></svg><span>Learning lab</span></a>
+              </div>
+            </div>
+            <a class="folder-link" href="#skills-panel" data-folder-target="about" data-folder-anchor="skills-panel" data-folder-label="Skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14 9l5.5 2-5.5 2-2 5.5L10 13l-5.5-2L10 9zM18 15l1 2.5 2.5 1-2.5 1L18 22l-1-2.5-2.5-1 2.5-1z" /></svg><span>Skills</span></a>
+            <a class="folder-link" href="#beyond-section" data-folder-target="about" data-folder-anchor="beyond-section" data-folder-label="Interests and community"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8.5-4.8-8.5-11A4.5 4.5 0 0 1 12 6.5 4.5 4.5 0 0 1 20.5 9c0 6.2-8.5 11-8.5 11z" /></svg><span>Interests and community</span></a>
+            <a class="folder-link" href="#contact" data-folder-target="contact" data-folder-label="Contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v12H4zM4.5 7l7.5 6 7.5-6" /></svg><span>Contact</span></a>
+          </nav>
+        </aside>
+        <div class="folder-workspace">
+          <div class="folder-breadcrumb" aria-label="Current folder"><span>Ibrayev Miras</span><span aria-hidden="true">/</span><strong data-folder-breadcrumb>Overview</strong></div>
+          <section class="hero section-wrap" id="top" data-folder-view="top" aria-labelledby="hero-title">
           <canvas class="depth-field" aria-hidden="true"></canvas>
           <div class="hero-copy">
             <p class="eyebrow hero-eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span class="sr-only">Miras Ibrayev</span><span class="decrypt-run" data-decrypt="Miras Ibrayev" aria-hidden="true">Miras Ibrayev</span><span class="eyebrow-separator" aria-hidden="true">/</span>Almaty, Kazakhstan</p>
             <h1 id="hero-title" aria-label="Software Engineer"><span class="decrypt-run" data-decrypt="Software" data-decrypt-delay="120" aria-hidden="true">Software</span><br /><span class="hero-title-accent decrypt-run" data-decrypt="Engineer" data-decrypt-delay="220" aria-hidden="true">Engineer</span></h1>
             <p class="hero-description">I build backend systems and product features used in production—from real-time meeting data and AI automation to mobile payments.</p>
             <div class="hero-actions">
-              <a class="button button-primary" href="#work">View selected work</a>
+            <a class="button button-primary" href="#work" data-folder-target="work" data-folder-label="Projects">View selected work</a>
               <a class="button button-secondary" href="mailto:miras.ibraev.10@mail.ru">Contact me</a>
-            </div>
-            <div class="hero-current">
-              <span class="current-label">Current role</span>
-              <div>
-                <strong>Software Engineer · Arqa CC</strong>
-                <p>Owning the mobile app backend · Oct 2026 — Present</p>
-              </div>
             </div>
             <p class="hero-availability"><span class="availability-dot" aria-hidden="true"></span>Open to remote and international opportunities</p>
           </div>
-          <nav class="portfolio-map" data-portfolio-map aria-label="Portfolio map">
-            <p class="portfolio-map-heading">Explore the portfolio</p>
-            <svg class="portfolio-map-wires" viewBox="0 0 420 430" aria-hidden="true" focusable="false">
-              <path data-map-edge="work-experience" d="M112 73 C207 64 212 108 306 119" />
-              <path data-map-edge="experience-learning" d="M307 151 C303 203 191 195 158 248" />
-              <path data-map-edge="learning-about" d="M167 275 C224 303 270 296 309 327" />
-              <path data-map-edge="about-contact" d="M305 358 C269 398 175 392 141 406" />
-            </svg>
-            <div class="portfolio-map-nodes">
-              <a class="portfolio-map-node" data-map-node="work" href="#work"><span>01</span>Work</a>
-              <a class="portfolio-map-node" data-map-node="experience" href="#experience"><span>02</span>Experience</a>
-              <a class="portfolio-map-node" data-map-node="learning" href="#learning"><span>03</span>Learning</a>
-              <a class="portfolio-map-node" data-map-node="about" href="#about"><span>04</span>About</a>
-              <a class="portfolio-map-node" data-map-node="contact" href="#contact"><span>05</span>Contact</a>
-            </div>
-          </nav>
+          <aside class="hero-snapshot" data-reveal aria-label="Profile snapshot">
+            <div class="snapshot-topline"><span>Profile snapshot</span><span class="snapshot-mark" aria-hidden="true"></span></div>
+            <p class="snapshot-label">Current role</p>
+            <h2>Software Engineer · Arqa CC</h2>
+            <p class="snapshot-copy">Building the mobile app backend, from authentication and APIs to payment integrations.</p>
+            <div class="snapshot-divider"></div>
+            <p class="snapshot-label">Engineering focus</p>
+            <div class="snapshot-tags"><span>Backend systems</span><span>AI integrations</span><span>Real-time data</span></div>
+            <a class="snapshot-link" href="#work" data-folder-target="work" data-folder-label="Projects">Browse selected projects</a>
+          </aside>
           <a class="scroll-cue" href="#work">Selected work</a>
-        </section>
+          </section>
 
-        <section class="work-section section-wrap section-space" id="work" aria-labelledby="work-title">
+        <section class="work-section section-wrap section-space" id="work" data-folder-view="work" aria-labelledby="work-title">
           <div class="section-heading" data-reveal>
             <div>
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Selected work</p>
@@ -92,7 +124,7 @@
             <p class="section-intro">Backend engineering across meeting intelligence, workflow automation, and mobile payments.</p>
           </div>
 
-          <article class="project project-featured" data-reveal>
+          <article class="project project-featured" id="project-dapmeet" data-reveal>
             <div class="project-topline"><span>01 / Robolabs AI Solutions</span><span>Meeting intelligence</span></div>
             <div class="project-main">
               <div class="project-copy">
@@ -136,7 +168,7 @@
           </article>
 
           <div class="project-grid">
-            <article class="project project-card" data-reveal>
+            <article class="project project-card" id="project-2gis" data-reveal>
               <div class="project-topline"><span>02 / Robolabs AI Solutions</span><span>Automation</span></div>
               <div class="project-copy">
                 <h3>2GIS review automation</h3>
@@ -172,7 +204,7 @@
               </details>
             </article>
 
-            <article class="project project-card project-arqa" data-reveal>
+            <article class="project project-card project-arqa" id="project-arqa" data-reveal>
               <div class="project-topline"><span>03 / Arqa CC</span><span>Current role</span></div>
               <div class="project-copy">
                 <h3>Mobile platform backend</h3>
@@ -197,7 +229,7 @@
           </div>
         </section>
 
-        <section class="experience-section section-wrap section-space" id="experience" aria-labelledby="experience-title">
+        <section class="experience-section section-wrap section-space" id="experience" data-folder-view="experience" aria-labelledby="experience-title">
           <div class="section-heading" data-reveal>
             <div>
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Experience</p>
@@ -222,7 +254,7 @@
           </div>
 
           <div class="timeline">
-            <article class="timeline-entry timeline-entry-current" data-reveal>
+            <article class="timeline-entry timeline-entry-current" id="career-arqa" data-reveal>
               <div class="timeline-date">Oct 2026 — Present</div>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-content">
@@ -231,7 +263,7 @@
               </div>
               <span class="timeline-location">Kazakhstan</span>
             </article>
-            <article class="timeline-entry" data-reveal>
+            <article class="timeline-entry" id="career-robolabs" data-reveal>
               <div class="timeline-date">Apr 2026 — Oct 2026</div>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-content">
@@ -240,7 +272,7 @@
               </div>
               <span class="timeline-location">Almaty, Kazakhstan</span>
             </article>
-            <article class="timeline-entry" data-reveal>
+            <article class="timeline-entry" id="career-amorix" data-reveal>
               <div class="timeline-date">Apr 2026 — Present</div>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-content">
@@ -249,7 +281,7 @@
               </div>
               <span class="timeline-location">Remote contract</span>
             </article>
-            <article class="timeline-entry" data-reveal>
+            <article class="timeline-entry" id="career-kazakhtelecom" data-reveal>
               <div class="timeline-date">Nov 2025 — Jan 2026</div>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-content">
@@ -258,7 +290,7 @@
               </div>
               <span class="timeline-location">Almaty, Kazakhstan</span>
             </article>
-            <article class="timeline-entry" data-reveal>
+            <article class="timeline-entry" id="career-bigroup" data-reveal>
               <div class="timeline-date">Jun 2025 — Aug 2025</div>
               <div class="timeline-marker" aria-hidden="true"></div>
               <div class="timeline-content">
@@ -267,10 +299,30 @@
               </div>
               <span class="timeline-location">Astana, Kazakhstan</span>
             </article>
+            <article class="timeline-entry" id="career-school-safety" data-reveal>
+              <div class="timeline-date">Sep 2023 — May 2024 · 9 months</div>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h3>Self-employed <span>· KTL, Oskemen</span></h3>
+                <p>Built a school safety system using AI-based face recognition. It identified unregistered people and vehicles and allowed students, teachers, and staff to enter.</p>
+                <p>Won first place at a regional exhibition, received ₸1,850,000 in investment, and earned a place at the republican exhibition.</p>
+                <ul class="tech-list"><li>Python</li><li>NumPy</li><li>OpenCV</li><li>Face recognition</li><li>CMake</li></ul>
+              </div>
+              <span class="timeline-location">Oskemen, Kazakhstan</span>
+            </article>
+            <article class="timeline-entry" id="career-olympiad-coach" data-reveal>
+              <div class="timeline-date">Sep 2022 — May 2023 · 9 months</div>
+              <div class="timeline-marker" aria-hidden="true"></div>
+              <div class="timeline-content">
+                <h3>Programming Olympiad Coach <span>· KTL, Oskemen</span></h3>
+                <p>Taught programming, algorithms, and data structures to grades 7–8 through lessons, problem-solving, Q&amp;A, and motivational sessions. Several students placed in republican and international olympiads.</p>
+              </div>
+              <span class="timeline-location">Oskemen, Kazakhstan</span>
+            </article>
           </div>
         </section>
 
-        <section class="learning-section section-wrap section-space" id="learning" aria-labelledby="learning-title">
+        <section class="learning-section section-wrap section-space" id="learning" data-folder-view="learning" aria-labelledby="learning-title">
           <div class="section-heading" data-reveal>
             <div>
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Applied learning</p>
@@ -301,7 +353,7 @@
             </article>
           </div>
 
-          <div class="algorithm-garden" data-algorithm-garden data-reveal>
+          <div class="algorithm-garden" id="algorithm-garden" data-algorithm-garden data-reveal>
             <div class="algorithm-garden-copy">
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Algorithm garden</p>
               <h3>Breadth-first search</h3>
@@ -322,7 +374,7 @@
             </div>
           </div>
 
-          <div class="coursework-block" data-reveal>
+          <div class="coursework-block" id="coursework-block" data-reveal>
             <div class="coursework-heading">
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>University coursework</p>
               <p>Completed through Spring 2026</p>
@@ -387,7 +439,7 @@
           </div>
         </section>
 
-        <section class="about-section section-wrap section-space" id="about" aria-labelledby="about-title">
+        <section class="about-section section-wrap section-space" id="about" data-folder-view="about" aria-labelledby="about-title">
           <div class="section-heading" data-reveal>
             <div>
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>About</p>
@@ -397,7 +449,7 @@
           <div class="about-layout" data-reveal>
             <div class="about-copy">
               <p>I work close to the problem: understand the workflow, model the data, build the service, and connect the interface. I care about dependable software under real use, clear data models, and features that make complex work easier.</p>
-              <div class="education-block">
+              <div class="education-block" id="education-block">
                 <p class="education-label">Education</p>
                 <h3>Kazakh-British Technical University</h3>
                 <p>Information Systems · Bachelor’s degree · 2024–2028</p>
@@ -405,7 +457,7 @@
                 <p>Secondary education · Sep 2019 — May 2024</p>
               </div>
             </div>
-            <div class="skills-panel" aria-label="Technical skills">
+            <div class="skills-panel" id="skills-panel" aria-label="Technical skills">
               <div class="skill-row"><h3>Backend &amp; APIs</h3><p>Python, FastAPI, Django, Django REST Framework, REST APIs, JWT and OTP authentication, background workers</p></div>
               <div class="skill-row"><h3>Data &amp; delivery</h3><p>PostgreSQL, SQL optimization, Redis, ClickHouse, Docker, GitHub Actions, CI/CD</p></div>
               <div class="skill-row"><h3>AI &amp; real-time</h3><p>OpenAI, Claude, Gemini APIs, MCP servers, RAG, embeddings, WebRTC, browser extensions</p></div>
@@ -420,7 +472,7 @@
             <div class="recognition-item"><span class="recognition-mark">10</span><div><strong>Participant</strong><span>Republican Informatics Olympiad · Grade 10</span></div></div>
           </div>
 
-          <div class="beyond-section" data-reveal>
+          <div class="beyond-section" id="beyond-section" data-reveal>
             <div class="beyond-heading">
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Beyond work</p>
               <h3>Community, interests, and what’s next.</h3>
@@ -452,7 +504,7 @@
           <div class="languages-row"><span class="eyebrow">Languages</span><p>Kazakh <span>Native</span><i aria-hidden="true"></i> English <span>C1</span><i aria-hidden="true"></i> Russian <span>C1</span></p></div>
         </section>
 
-        <section class="contact-section section-wrap" id="contact" aria-labelledby="contact-title">
+        <section class="contact-section section-wrap" id="contact" data-folder-view="contact" aria-labelledby="contact-title">
           <div class="contact-frame" data-reveal>
             <div>
               <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span>Contact</p>
@@ -472,6 +524,7 @@
             </div>
           </div>
         </section>
+        </div>
       </main>
 
       <footer class="site-footer section-wrap">

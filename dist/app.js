@@ -1,4 +1,90 @@
 (() => {
+  const explorer = document.querySelector("[data-portfolio-explorer]");
+  const folderLinks = Array.from(document.querySelectorAll(".folder-tree [data-folder-target]"));
+  const folderTriggers = Array.from(document.querySelectorAll("[data-folder-target]"));
+  const folderViews = Array.from(document.querySelectorAll("[data-folder-view]"));
+  const folderBreadcrumb = document.querySelector("[data-folder-breadcrumb]");
+  const folderSidebar = document.querySelector(".folder-sidebar");
+  const folderToggle = document.querySelector(".folder-sidebar-toggle");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+  if (explorer && folderLinks.length && folderViews.length) {
+    const translate = (message) => window.portfolioI18n?.translate(message) || message;
+    const closeFolderMenu = () => {
+      folderSidebar?.classList.remove("is-open");
+      folderToggle?.setAttribute("aria-expanded", "false");
+    };
+
+    const activateFolder = (link, { updateHistory = false, scroll = true } = {}) => {
+      const view = document.getElementById(link?.dataset.folderTarget || "top");
+      if (!view?.matches("[data-folder-view]")) return;
+      const label = link?.dataset.folderLabel || view.dataset.folderLabel || view.id;
+      folderViews.forEach((item) => item.classList.toggle("is-folder-active", item === view));
+      folderLinks.forEach((item) => item.removeAttribute("aria-current"));
+      const matchingLink = folderLinks.includes(link)
+        ? link
+        : folderLinks.find((item) => item.dataset.folderTarget === view.id && !item.dataset.folderAnchor);
+      matchingLink?.setAttribute("aria-current", "page");
+      if (folderBreadcrumb) folderBreadcrumb.textContent = translate(label);
+      closeFolderMenu();
+
+      if (updateHistory && link?.getAttribute("href")) {
+        window.history.pushState({ portfolioFolder: view.id }, "", link.getAttribute("href"));
+      }
+      window.dispatchEvent(new CustomEvent("portfolio:folderchange", { detail: { view: view.id } }));
+
+      if (scroll) {
+        window.requestAnimationFrame(() => {
+          const anchor = link?.dataset.folderAnchor ? document.getElementById(link.dataset.folderAnchor) : view;
+          if (anchor) anchor.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth", block: "start" });
+        });
+      }
+    };
+
+    const linkForHash = () => {
+      const hash = decodeURIComponent(window.location.hash.slice(1));
+      const target = hash && document.getElementById(hash);
+      if (target) {
+        const exactLink = folderLinks.find((item) => item.dataset.folderAnchor === target.id || item.dataset.folderTarget === target.id);
+        if (exactLink) return exactLink;
+        const view = target.closest("[data-folder-view]");
+        if (view) return folderLinks.find((item) => item.dataset.folderTarget === view.id && !item.dataset.folderAnchor);
+      }
+      return folderLinks.find((item) => item.dataset.folderTarget === "top");
+    };
+
+    folderTriggers.forEach((link) => {
+      link.addEventListener("click", (event) => {
+        const targetView = document.getElementById(link.dataset.folderTarget);
+        if (!targetView?.matches("[data-folder-view]")) return;
+        event.preventDefault();
+        activateFolder(link, { updateHistory: true });
+      });
+    });
+
+    folderToggle?.addEventListener("click", () => {
+      const isOpen = folderToggle.getAttribute("aria-expanded") === "true";
+      folderToggle.setAttribute("aria-expanded", String(!isOpen));
+      folderSidebar?.classList.toggle("is-open", !isOpen);
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && folderToggle?.getAttribute("aria-expanded") === "true") {
+        closeFolderMenu();
+        folderToggle.focus();
+      }
+    });
+
+    window.addEventListener("popstate", () => activateFolder(linkForHash(), { scroll: true }));
+    window.addEventListener("hashchange", () => activateFolder(linkForHash(), { scroll: true }));
+    document.body.classList.add("explorer-ready");
+    activateFolder(linkForHash(), { scroll: Boolean(window.location.hash) });
+    window.addEventListener("portfolio:languagechange", () => {
+      const selected = folderLinks.find((item) => item.getAttribute("aria-current") === "page");
+      if (folderBreadcrumb && selected) folderBreadcrumb.textContent = translate(selected.dataset.folderLabel || "Overview");
+    });
+  }
+
   const menuButton = document.querySelector(".menu-toggle");
   const navigation = document.querySelector(".primary-navigation");
 
@@ -25,7 +111,6 @@
     });
   }
 
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const decodeFrames = new WeakMap();
   window.addEventListener("portfolio:languagechange", () => {
     document.querySelectorAll("[data-decrypt]").forEach((item) => {
@@ -473,6 +558,20 @@
   const requestRender = () => {
     if (!paused && heroVisible && !frame) frame = requestAnimationFrame(render);
   };
+  window.addEventListener("portfolio:folderchange", (event) => {
+    heroVisible = event.detail?.view === "top";
+    if (!heroVisible) {
+      activeTarget = 0;
+      active = 0;
+      speedTarget = 0;
+      speed = 0;
+      if (frame) cancelAnimationFrame(frame);
+      frame = 0;
+      return;
+    }
+    resize();
+    requestRender();
+  });
 
   const resize = () => {
     const ratio = Math.min(window.devicePixelRatio || 1, 1.25) * 0.72;
