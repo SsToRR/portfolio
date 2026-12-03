@@ -1,6 +1,7 @@
 # Test plan, traceability, and results
 
-**Run date:** 1 December 2026 (Asia/Almaty)  
+**Run date:** 3 December 2026 (Asia/Almaty)
+
 **Static test command:** `python3 scripts/verify_site.py`  
 **JavaScript syntax check:** JavaScriptCore parses `dist/app.js` and `dist/translations.js` without executing browser globals.
 
@@ -12,8 +13,8 @@
 | FR-02 / US-02: project evidence and metrics | TC-12, TC-13, TC-17; current Chrome Work section walkthrough | Pass: DapMeet section visible and flow control changes selected state |
 | FR-03 / US-03: current-first experience | TC-16; current Chrome desktop/mobile walkthrough | Pass: Arqa CC current role visible on desktop and at 320px |
 | FR-04: secondary/university education, course history, and applied learning | TC-17, TC-18, TC-28 | Pass |
-| FR-05 / US-04: three complete locales and language state | TC-05, TC-06, TC-07; current Chrome Russian switch, earlier Kazakh switch | Pass: Russian title and page copy updated in current build; Kazakh runtime and fluent-speaker review pending |
-| FR-06 / US-06: navigation, project flow, email/profile controls | TC-04, TC-10, TC-11, TC-12; current Chrome Work navigation and DapMeet flow; earlier email-copy interaction | Pass for Work navigation and flow; email-copy passed earlier; full-page interaction sweep pending |
+| FR-05 / US-04: three complete locales and language state | TC-05, TC-06, TC-07; current Chrome Russian switch, earlier Kazakh switch; owner reports Kazakh/Russian review was good | Pass by source/browser checks and owner-reported language review; reviewer identities and detailed notes not retained |
+| FR-06 / US-06: navigation, project flow, email/profile controls | TC-04, TC-10, TC-11, TC-12; current Chrome Work navigation and DapMeet flow; earlier email-copy interaction; owner-reported second-person usability test | Pass for tested actions; owner reports successful second-person usability test. Tester notes and full-page interaction sweep were not retained |
 | FR-07 / US-05: cursor shield and decryption | TC-09, TC-13, TC-21, TC-22, TC-25; current Chrome hero and grid rendering | Pass: hero and grid render in current build; pointer displacement and decryption timing not measured in this walkthrough |
 | FR-08: privacy/contact behavior | TC-10, TC-14 | Pass by source inspection |
 | FR-09: personal-data minimization | TC-15, TC-16, TC-18 | Pass by source/content inspection |
@@ -61,7 +62,7 @@
 28. Four completed course terms through Spring 2026 and the separate in-progress Fall 2026 term.
 29. Telegram teaching, TikTok audience, interests, and future focus.
 
-JavaScriptCore reported syntax OK for both `app.js` and `translations.js`. A current Chrome walkthrough over `http://localhost:8000/` verified the desktop hero, Software Engineer title, current Arqa CC role, and grid background. Work navigation reached `#work`; selecting a DapMeet flow node changed its selected state. Switching to Russian changed the page copy and browser title. At 390px and 320px the hero and current role wrapped within the viewport. At 320px the mobile menu opened and its links stayed readable. Chrome showed zero console messages. An earlier walkthrough had also checked localized email-copy feedback and Kazakh switching. This does not establish a full interaction, pointer-response, keyboard, or cross-browser pass.
+JavaScriptCore reported syntax OK for both `app.js` and `translations.js`. A current Chrome walkthrough over `http://localhost:8000/` verified the desktop hero, Software Engineer title, current Arqa CC role, and grid background. Work navigation reached `#work`; selecting a DapMeet flow node changed its selected state. Switching to Russian changed the page copy and browser title. At 390px and 320px the hero and current role wrapped within the viewport. At 320px the mobile menu opened and its links stayed readable. Chrome showed zero console messages. An earlier walkthrough had also checked localized email-copy feedback and Kazakh switching. On 3 December, the owner reported a successful second-person usability test and positive feedback on Kazakh and Russian. No tester/reviewer identities, test tasks, issue notes, or language-review notes were supplied, so those results are recorded as owner-reported rather than independently audited. Keyboard-only and cross-browser checks remain open.
 
 The owner-only hosted preview remains on the previous release. The current local server was used for visual checks; the public InfinityFree URL has not been configured or tested. The source suite and JavaScript syntax checks cover the latest code. See the pending list below for the checks not yet performed.
 
@@ -79,8 +80,8 @@ The owner-only hosted preview remains on the previous release. The current local
 - Walk the full page with keyboard only and confirm the skip-link focus in the supported browsers.
 - Toggle the operating-system reduced-motion setting and verify the final animation state.
 - Check a second browser (Safari or Firefox) and the final public HTTPS URL.
-- Ask one other person to test whether the page and project responsibilities are clear.
-- Ask a fluent Kazakh and Russian reader to check the translations.
+- Preserve the second-person usability test's tasks and findings if the assessor needs detailed evidence; the owner reports that the test succeeded.
+- Preserve reviewer identities and language feedback if the assessor needs detailed translation-review evidence; the owner reports that Kazakh and Russian were judged good.
 - Upload the archive to the user’s InfinityFree free subdomain and test links, assets, languages, and mobile layout there. No InfinityFree account or selected subdomain is available yet.
 
 These checks are not marked complete until evidence is recorded.

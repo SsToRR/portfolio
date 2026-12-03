@@ -119,7 +119,7 @@ func finishPage() {
     context.move(to: CGPoint(x: left, y: 34))
     context.addLine(to: CGPoint(x: pageWidth - right, y: 34))
     context.strokePath()
-    drawSingleLine("SOFTWARE ENGINEERING PORTFOLIO  •  1 DECEMBER 2026", x: left, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
+    drawSingleLine("SOFTWARE ENGINEERING PORTFOLIO  •  3 DECEMBER 2026", x: left, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
     drawSingleLine("PAGE \(pageNumber)", x: pageWidth - right - 42, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
     context.endPDFPage()
 }

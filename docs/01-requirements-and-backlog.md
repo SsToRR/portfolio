@@ -14,7 +14,7 @@
 - The CV did not include high school, university course history, hobbies, teaching-channel reach, or future study focus. Miras supplied these details on 1 December 2026; course records are shown through Spring 2026 as completed and Fall 2026 as in progress.
 - External IBM Plex Mono font loading requires a network request to Google Fonts. Local monospace fallbacks remain available.
 - WebGL support and clipboard permissions vary by browser; neither is needed to read the content or use mail/social links.
-- No external/manual tester or teacher checkpoint has been supplied; those items remain pending.
+- On 3 December 2026, the owner reported that a second-person usability test succeeded and that the Kazakh and Russian translations were judged good. Tester/reviewer identities, task script, and detailed notes were not recorded. Teacher checkpoint feedback remains pending.
 
 ## Functional requirements
 
@@ -114,12 +114,12 @@ This is a self-audit, not teacher feedback. No teacher comments or checkpoint ap
 |---|---|---|
 | 1 — Requirements | Requirements, user stories, risks, and two-iteration backlog are documented. | This plan and `submission/01_Report.pdf`; teacher review not recorded. |
 | 2 — Design | Sitemap, desktop/mobile wireframes, language sequence, component diagram, architecture, and trade-offs are documented. | `docs/03-design-architecture.md`; teacher review not recorded. |
-| 3 — Prototype | Three-language static portfolio is implemented and pushed. | `dist/`; the latest visual rendering is not confirmed in Chrome. |
-| 4 — Quality | 29 structural checks and JavaScript syntax checks pass. The current build was also checked in Chrome at desktop, 390px, and 320px, including Work navigation, a DapMeet flow control, Russian switching, and the mobile menu. | `docs/05-testing.md`; keyboard-only, runtime reduced-motion, cross-browser, public-host, human-language, and external usability checks remain open. |
+| 3 — Prototype | Three-language static portfolio is implemented and pushed. | `dist/`; current Chrome hero and mobile layouts were checked. |
+| 4 — Quality | 29 structural checks and JavaScript syntax checks pass. Chrome checks covered desktop and mobile, Work navigation, a DapMeet flow control, Russian switching, and the mobile menu. The owner reports successful second-person usability testing and positive Kazakh/Russian feedback. | `docs/05-testing.md`; keyboard-only, runtime reduced-motion, cross-browser, and public-host checks remain open. Detailed user-test notes were not retained. |
 | 5 — Launch | Static upload archive and demo checklist are prepared. | Public InfinityFree HTTPS deployment, live tests, screenshots, release tag, and teacher review are not complete. |
 
 Additional project-state records:
 
 - The owner-only preview still serves the previous release. Automatic approval review rejected exporting the updated source to the separate Sites artifact repository. This action must not be retried through another route without explicit authorization.
 - The assignment's named host is InfinityFree with its free HTTPS subdomain. GitHub is the source repository and does not, by itself, satisfy that hosting criterion.
-- No second-person usability result, teacher checkpoint feedback, or native-speaker review has been supplied.
+- The owner reports a successful second-person usability test and good Kazakh/Russian translation feedback. The tester/reviewer identities and detailed evidence were not supplied. Teacher checkpoint feedback has not been supplied.

@@ -4,9 +4,9 @@
 
 **Role shown on my site:** Software Engineer
 
-**Review date:** 1 December 2026 (Asia/Almaty)
+**Review date:** 3 December 2026 (Asia/Almaty)
 
-**Project status:** I completed the static site, documentation, source checks, and GitHub push. My public InfinityFree deployment and final public-host walkthrough, teacher checkpoint reviews, and a second-person usability test are still pending.
+**Project status:** I completed the static site, documentation, source checks, and GitHub push. My public InfinityFree deployment and final public-host walkthrough, teacher checkpoint reviews, and keyboard/reduced-motion checks are still pending.
 
 ## 1. Goal and scope
 
@@ -34,7 +34,7 @@ The portfolio has English, Kazakh, and Russian language states. The language swi
 
 I ran `python3 scripts/verify_site.py` after the latest content update. All 29 structural checks passed. I also parsed `dist/app.js` and `dist/translations.js` with JavaScriptCore syntax checks. The structural checks cover locale text and labels, document language, navigation targets, responsive breakpoints, focus and reduced-motion rules, clipboard fallback, safe external links, project controls, WebGL lifecycle fallbacks, privacy behavior, biography facts, course status, the submission archive, and AI-evidence records. An independent read-only source review prompted fixes to idle GPU rendering, mobile touch-target size, skip-link focus, and the ResizeObserver fallback.
 
-I checked the current build in Chrome over a local HTTP server. On desktop, the hero, cursor-reactive grid, Software Engineer title, current Arqa CC role, calls to action, and navigation rendered. I opened Work and confirmed the DapMeet flow control changes state when selected. I switched to Russian and confirmed that the visible page copy and browser title changed. At 390px and 320px, the hero and current role wrapped within the viewport; at 320px I opened the mobile menu and confirmed its links remained readable. Chrome reported zero console messages. This was a local browser check, not a public deployment test. I have not completed keyboard-only navigation, a runtime reduced-motion check, Safari/Firefox review, human usability review, or fluent-speaker review of Kazakh and Russian. I recorded those limits in `docs/05-testing.md`.
+I checked the current build in Chrome over a local server. The desktop hero, grid, title, Arqa role, and navigation rendered. Work navigation and DapMeet flow selection worked, and switching to Russian updated the copy and title. At 390px and 320px, the hero and role fit; the 320px menu links remained readable. The console showed zero messages. I also received positive feedback that a second-person usability test succeeded and Kazakh/Russian read well. Those results are owner-reported; tester details were not retained. Keyboard-only, reduced-motion runtime, Safari/Firefox, and public-host checks remain open. See `docs/05-testing.md`.
 
 ## 5. Checkpoint self-audit
 
@@ -45,7 +45,7 @@ This is my evidence-based self-review of the assignment checkpoints. It is not t
 | 1 — Requirements | I documented the audience, scope, 10 functional requirements, 8 non-functional requirements, 7 user stories, risks, and two-iteration backlog. | Evidence prepared; teacher review not recorded. |
 | 2 — Design | I prepared the sitemap, desktop/mobile wireframes, language sequence, component diagram, architecture, and design trade-offs. | Evidence prepared; teacher review not recorded. |
 | 3 — Prototype | I built the static three-language portfolio with the grid shield, title decryption, project details, coursework, and profile sections. | Local Chrome desktop and mobile rendering checked; teacher review not recorded. |
-| 4 — Quality | I passed 29 structural checks and JavaScript syntax parsing. I checked navigation, a DapMeet flow control, Russian language switching, the mobile menu at 320px, and the hero at 320px/390px in Chrome. | Local browser and source checks pass; keyboard-only, runtime reduced-motion, cross-browser, fluent-speaker, and independent usability checks remain open. |
+| 4 — Quality | I passed 29 structural checks and JavaScript syntax parsing. I checked navigation, a DapMeet flow control, Russian language switching, the mobile menu at 320px, and the hero at 320px/390px in Chrome. I also report positive second-person usability and Kazakh/Russian feedback. | Local browser and source checks pass; user-test details were not retained. Keyboard-only, runtime reduced-motion, cross-browser, and public-host checks remain open. |
 | 5 — Launch | I prepared the static upload archive and demo checklist. | Not complete: I still need the specified public HTTPS InfinityFree deployment, live tests, screenshots, and launch evidence. |
 
 ## 6. Deployment and remaining limitations
@@ -54,7 +54,7 @@ I pushed the source and submission materials to `https://github.com/SsToRR/portf
 
 My owner-only preview at `https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site` is stale. An automatic approval review rejected copying the update to the separate Sites artifact repository that feeds that preview. The public InfinityFree launch is also still pending because no account or chosen free subdomain was available in this project. I have not included an account password or claimed a public deployment. The demo instructions and upload archive are prepared, but the deployed URL, live checks, screenshots, and release tag are not.
 
-My Kazakh and Russian translations are machine-assisted and still need fluent-speaker review. I also need to complete a keyboard-only walkthrough, check a tablet layout in a browser, verify reduced-motion behavior at runtime, test Safari or Firefox, and ask at least one other person to assess navigation and project clarity. My AI register contains real user-prompt excerpts and concise outcome summaries, but it is not a complete verbatim export of every assistant response. I cannot reconstruct missing responses accurately; the raw chat transcript must be attached if the assessor requires complete prompt-and-response evidence.
+I received positive usability and Kazakh/Russian language feedback, but retained no detailed review notes. Keyboard-only, tablet, reduced-motion, and Safari/Firefox checks remain. My AI appendix summarizes prompts and outcomes rather than full responses; I can attach the original chat export if required.
 
 ## 7. Reflection
 
@@ -66,8 +66,8 @@ For the visual direction, I kept a warm-black background, restrained lime accent
 
 The assignment’s Kazakh, Russian, and English requirement expanded the work beyond translating a few headings. Navigation, project descriptions, metadata, accessible labels, and button feedback all need to follow the selected language. The language choice is stored only in the visitor’s browser when storage is available. I also added my teaching channel, TikTok audience, sports and technical interests, Informatics Olympiad participation, and goal to develop deeper expertise in backend engineering, AI, and system design. I kept contact simple: a mail link, a copy button, and public profiles instead of a form that would collect submitted messages.
 
-Testing covered the structural suite, JavaScript syntax, and a local Chrome walkthrough of the desktop and mobile build. The source checks can verify structure and interaction wiring, but they do not replace a native-speaker review of the translations or a second person’s manual usability test. Those remain follow-ups. The assignment also requires the public site to run on InfinityFree over HTTPS. I did not have the account and chosen free subdomain during implementation, so the upload package and demo steps are prepared, but I cannot claim a public deployment or test of that URL yet.
+Testing covered the structural suite, JavaScript syntax, and a local Chrome walkthrough of the desktop and mobile build. I also received positive feedback on the Kazakh and Russian copy and confirmation that a second-person usability test succeeded, though detailed review records were not preserved. The assignment also requires the public site to run on InfinityFree over HTTPS. I did not have the account and chosen free subdomain during implementation, so the upload package and demo steps are prepared, but I cannot claim a public deployment or test of that URL yet.
 
-The main lesson from this work is that a portfolio has to be both expressive and accountable. Motion and visual style can earn attention, but specific work, accurate dates, and transparent evidence are what help a visitor judge the engineering. Before I submit this as complete, I need to review the translations with fluent readers, run the tests with another person, and validate every route on the deployed HTTPS site. I also need to show this evidence to my teacher and record feedback at the required checkpoints.
+The main lesson from this work is that a portfolio has to be both expressive and accountable. Motion and visual style can earn attention, but specific work, accurate dates, and transparent evidence are what help a visitor judge the engineering. Before I submit this as complete, I need to complete keyboard and reduced-motion checks, validate every route on the deployed HTTPS site, and show this evidence to my teacher for feedback at the required checkpoints.
 
 *This first-person report was drafted from the project record and the details I supplied. I should review the reflection and correct any wording that does not match my experience before submitting it.*

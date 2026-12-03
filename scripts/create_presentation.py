@@ -68,7 +68,7 @@ def slide_xml(kicker: str, title: str, body: list[str], slide_number: int,
         shapes.append(text_shape(5, "Cover summary", 740_000, 3_800_000, 8_900_000, 1_100_000,
                                  body, 1900, "B3B7AE", False, inset=0))
         shapes.append(text_shape(6, "Cover date", 740_000, 5_900_000, 8_000_000, 350_000,
-                                 ["Assignment portfolio  •  1 December 2026"], 1100, "858A80", False, inset=0))
+                                 ["Assignment portfolio  •  3 December 2026"], 1100, "858A80", False, inset=0))
     elif callouts:
         gap = 180_000
         card_w = int((10_800_000 - 2 * gap) / 3)
@@ -140,21 +140,21 @@ slides = [
      "callouts": [
          ("MISSING CV DETAILS", "I supplied school, course, interest, teaching, and future-plan details separately. I omitted GPA and never invented profile URLs."),
          ("MOTION + ACCESS", "I kept the grid decorative, added reduced-motion behavior, paused idle rendering, improved focus, and raised touch-target sizes."),
-         ("VERIFICATION + HOSTING", "I checked the current build in local Chrome at desktop, 390px, and 320px, including the mobile menu. The preview is stale; InfinityFree HTTPS and human reviews remain pending."),
+         ("VERIFICATION + HOSTING", "I checked the current build in local Chrome at desktop, 390px, and 320px, including the mobile menu. I report positive usability and language feedback; InfinityFree HTTPS and teacher review remain pending."),
      ]},
     {"kicker": "Quality + privacy", "title": "Checked, documented, and honest about limits",
      "body": [
          "29 structural checks passed; JavaScript syntax checks passed. Current Chrome review covered the hero, current role, Work navigation, DapMeet flow selection, Russian switch, 320px/390px layout, mobile menu, and zero console messages.",
          "Independent review prompted fixes to idle rendering, 44px touch targets, skip-link focus, and ResizeObserver fallback.",
          "No analytics, contact form, backend, credentials, or unnecessary personal identifiers. Language preference is local to the visitor’s browser.",
-         "Mobile performance, tablet width, Safari/Firefox, reduced-motion runtime, human usability review, and public URL are pending.",
+         "The owner reports successful usability testing and good Kazakh/Russian copy; detailed notes were not retained. Mobile performance, tablet width, Safari/Firefox, reduced-motion runtime, and public URL remain pending.",
      ]},
     {"kicker": "Release + next steps", "title": "GitHub updated; deployments need follow-up",
      "body": [
          "Source repository: github.com/SsToRR/portfolio (main branch), with the updated site and assignment files.",
          "The owner-only preview at miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site still shows the previous release. Automatic approval review rejected copying source to its separate Sites artifact repository; explicit authorization is needed to refresh it.",
          "Assignment host: InfinityFree free subdomain over HTTPS. No account or selected subdomain was available; no public URL is claimed.",
-         "To complete: set up InfinityFree, upload the static archive, test public routes, collect screenshots, and get a second-person and native-speaker review.",
+         "To complete: set up InfinityFree, upload the static archive, test public routes, collect screenshots, and get teacher checkpoint feedback.",
          "TikTok and Telegram appear as text because no public profile URLs or handles were provided.",
      ]},
 ]
@@ -197,7 +197,7 @@ def main() -> None:
     layout_rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/slideMaster" Target="../slideMasters/slideMaster1.xml"/></Relationships>'
     theme = '''<a:theme xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" name="Miras Portfolio"><a:themeElements><a:clrScheme name="Portfolio"><a:dk1><a:srgbClr val="0B0C0A"/></a:dk1><a:lt1><a:srgbClr val="F2F4EF"/></a:lt1><a:dk2><a:srgbClr val="10120F"/></a:dk2><a:lt2><a:srgbClr val="B3B7AE"/></a:lt2><a:accent1><a:srgbClr val="C6FF4A"/></a:accent1><a:accent2><a:srgbClr val="858A80"/></a:accent2><a:accent3><a:srgbClr val="272A23"/></a:accent3><a:accent4><a:srgbClr val="536B2B"/></a:accent4><a:accent5><a:srgbClr val="5D6652"/></a:accent5><a:accent6><a:srgbClr val="DCE2D4"/></a:accent6><a:hlink><a:srgbClr val="C6FF4A"/></a:hlink><a:folHlink><a:srgbClr val="A9D84A"/></a:folHlink></a:clrScheme><a:fontScheme name="Portfolio"><a:majorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:majorFont><a:minorFont><a:latin typeface="Arial"/><a:ea typeface=""/><a:cs typeface=""/></a:minorFont></a:fontScheme><a:fmtScheme name="Portfolio"><a:fillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:fillStyleLst><a:lnStyleLst><a:ln w="6350"><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val="phClr"/></a:solidFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements></a:theme>'''
     root_rels = '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="ppt/presentation.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/><Relationship Id="rId3" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/extended-properties" Target="docProps/app.xml"/></Relationships>'
-    core = '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Miras Ibrayev — Software Engineer Portfolio</dc:title><dc:creator>Miras Ibrayev</dc:creator><dc:subject>Software Engineering Assignment</dc:subject><dcterms:created xsi:type="dcterms:W3CDTF">2026-12-01T00:00:00Z</dcterms:created></cp:coreProperties>'
+    core = '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><dc:title>Miras Ibrayev — Software Engineer Portfolio</dc:title><dc:creator>Miras Ibrayev</dc:creator><dc:subject>Software Engineering Assignment</dc:subject><dcterms:created xsi:type="dcterms:W3CDTF">2026-12-03T00:00:00Z</dcterms:created></cp:coreProperties>'
     app = f'<Properties xmlns="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" xmlns:vt="http://schemas.openxmlformats.org/officeDocument/2006/docPropsVTypes"><Application>Microsoft PowerPoint</Application><PresentationFormat>Widescreen</PresentationFormat><Slides>{len(slides)}</Slides></Properties>'
 
     with ZipFile(OUTPUT, "w", compression=ZIP_DEFLATED) as archive:

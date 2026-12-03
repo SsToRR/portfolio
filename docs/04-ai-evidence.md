@@ -108,7 +108,7 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My prompt:** “check it yourself in browser, some things might be off place, maybe some buttons don't work well or the UI looks bad. Look, fix and in the end give me ready website”
 
-**Outcome summary:** An independent code review prompted fixes to idle rendering, touch targets, skip-link focus, and ResizeObserver fallback. I then checked the current build in local Chrome: desktop hero and navigation, DapMeet flow state, Russian translation/title, 390px and 320px layouts, and the 320px mobile menu. Chrome showed zero console messages. The owner-only hosted preview is still stale, and public deployment and human reviews remain pending.
+**Outcome summary:** An independent code review prompted fixes to idle rendering, touch targets, skip-link focus, and ResizeObserver fallback. I then checked the current build in local Chrome: desktop hero and navigation, DapMeet flow state, Russian translation/title, 390px and 320px layouts, and the 320px mobile menu. Chrome showed zero console messages. The owner later reported a successful second-person usability test and good Kazakh/Russian translation feedback. Public deployment and detailed test/review records remain pending.
 
 **My evaluation:** Accepted and documented with limits. Evidence: `docs/05-testing.md`. I count the local Chrome desktop/mobile checks as passed, but not as public-host or cross-browser evidence.
 
@@ -116,33 +116,28 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 ### Accepted
 
-1. I kept one distinctive cursor-reactive 3D moment in the hero and left the project evidence visually calm.
-2. I used a concise hero, project summaries with implementation details and scale, and direct navigation to Work, Experience, Learning, About, and Contact.
-3. I used reduced-motion handling, visible keyboard focus, larger touch targets, and static fallbacks for the decorative effect.
+1. I kept one cursor-reactive hero and calm project sections.
+2. I used clear project evidence, accessible focus states, reduced motion, and larger touch targets.
 
 ### Corrected
 
-1. I explicitly corrected the role wording to **Software Engineer** and removed the Full Stack label. I also asked for my current Arqa CC role to be reflected accurately.
-2. I reviewed the content added from my course screenshots, kept Spring 2026 as the last completed term, and labeled Fall 2026 in progress.
-3. Translation behavior was refined so locale changes also update dynamic title text and copy-email feedback.
+1. I enforced the **Software Engineer** title, added my current Arqa CC role, and corrected dates.
+2. I added supplied school and course facts, labeled Fall 2026 in progress, and updated dynamic translations.
 
 ### Rejected or withheld
 
-1. I did not let the AI fill CV gaps with guessed school, coursework, hobbies, or goals. I supplied those facts before they were added.
-2. I omitted GPA and credit totals from the public portfolio because they were not needed for the assignment's portfolio purpose.
-3. I did not invent a TikTok or Telegram URL/handle, teacher feedback, external usability result, or public deployment. I recorded the actual local Chrome walkthrough and its limits.
-4. A suggested refresh of the separate owner-only Sites artifact preview was not carried out after automatic approval review rejected copying source to that destination. I recorded the preview as stale and did not attempt a workaround.
+1. I supplied missing personal facts myself and omitted GPA; I did not invent social links or teacher feedback.
+2. I recorded the local browser pass and owner-reported usability/language feedback without claiming a public launch.
+3. I did not retry the owner-only preview write after automatic approval review rejected it.
 
 ## Independent AI source review
 
-An independent AI source reviewer performed a read-only review of `dist/index.html`, `dist/styles.css`, `dist/app.js`, `dist/translations.js`, and the structural test script. Its exact model/version and timestamp are not retained in the local record. The findings recorded were continuous WebGL repainting while idle, small mobile tap targets, a skip link that did not move focus to `<main>`, and unguarded ResizeObserver use. I accepted the fixes: stop drawing when the hero is idle or off-screen, keep a one-time static grid, add a window-resize fallback, make `<main>` focusable, and raise the relevant tap targets to at least 44px. The reviewer did not make edits.
+An independent AI source reviewer checked the HTML, CSS, JavaScript, translations, and tests. I did not retain its model/version or timestamp. It found idle WebGL repainting, small tap targets, a skip link that did not focus `<main>`, and unguarded ResizeObserver use. I fixed these with idle/off-screen pausing, a static grid fallback, 44px targets, a focusable `<main>`, and a resize fallback. The reviewer did not edit files.
 
-After those changes, 27 earlier structural checks and JavaScript syntax parsing passed. Following my additional education, coursework, and community content, the 29-check suite and syntax parsing passed. A current local Chrome walkthrough also passed for the cases recorded in `docs/05-testing.md`; public-host, keyboard-only, runtime reduced-motion, cross-browser, and human reviews remain open.
+After those changes, 27 earlier checks passed; the updated suite passed 29/29 with JavaScript parsing. Chrome checks covered the hero, DapMeet flow, Russian switch, mobile menu, and 320/390px widths. Public hosting, keyboard, reduced-motion runtime, and cross-browser checks remain open. Usability and locale results are owner-reported; detailed records were not retained.
 
 ## Evidence still required for a complete AI appendix
 
-- Export and attach the complete conversation so the full original assistant responses can be preserved beside the prompts.
-- Add the visible AI tool/model/version and timestamps from that export if the interface includes them.
-- Keep my evaluation of suggestions and final factual corrections with the transcript.
+- If required, attach the original chat export with full assistant responses and any available model/version/timestamps; keep these prompt evaluations with it.
 
 The information in this register is a transparent summary based on the conversation prompts and project artifacts available to me. It is not a claim that a complete chat transcript is included.
