@@ -19,7 +19,7 @@ python3 scripts/verify_site.py            # 34 structural checks, no dependencie
 python3 scripts/browser_check.py          # optional: Playwright + local Chrome, all 3 languages, desktop + mobile
 python3 scripts/browser_extra_check.py    # optional: keyboard, reduced motion, error handling, Chromium/Firefox/WebKit
 python3 scripts/build_pdfs.py             # report (with appendices) and AI-evidence PDFs
-python3 scripts/package_site.py           # builds the InfinityFree upload zip
+python3 scripts/package_site.py           # builds an upload zip for any static host
 ```
 
 ## Source map
@@ -38,7 +38,7 @@ Facts come from Miras's CV and details he supplied (see `docs/02-content-privacy
 
 ## Deployment
 
-Target: InfinityFree free subdomain over HTTPS — upload the contents of `dist/` to `htdocs`. Deployment evidence is recorded in `submission/04_Demo.txt` once done.
+Hosting: GitHub Pages over HTTPS (https://sstorr.github.io/portfolio/), deployed by `.github/workflows/pages.yml` on every push to `main` (Settings → Pages → Source: GitHub Actions). The brief asks for InfinityFree, which did not work; the deviation is recorded in the report. Deployment evidence goes in `submission/04_Demo.txt`.
 
 ## License
 

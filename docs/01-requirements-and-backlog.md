@@ -14,7 +14,7 @@ Current baseline: iteration 3.2 ("Trace"), 4 December 2026. Earlier baselines (i
 | ID | Constraint / risk | Mitigation |
 |---|---|---|
 | R-01 | The only factual sources are the CV and details Miras supplied (`docs/02-content-privacy.md`). | Tests 10–12 check CV facts; no metric appears without a CV source. |
-| R-02 | Hosting must be a free InfinityFree subdomain over HTTPS; nothing may be bought. | Static site with no server code; upload archive at `submission/portfolio-static-upload.zip`. |
+| R-02 | The brief asks for a free InfinityFree subdomain over HTTPS; nothing may be bought. InfinityFree did not work for Miras (4 Dec 2026). | Static site with no server code, so it runs on any static host. Deployed to free GitHub Pages (HTTPS, no purchase) instead; the deviation is recorded in the report. The InfinityFree upload archive is kept at `submission/portfolio-static-upload.zip`. |
 | R-03 | Similar sites from other students are failed. | An original concept (the site as a system architecture); damir.top was used only as a bar for originality. |
 | R-04 | Fonts come from Google Fonts and the Medeo CDN and can fail. | System fallbacks; test T3-31 blocks both CDNs. |
 | R-05 | Rich motion can hurt accessibility and slow devices. | Reduced-motion path, canvas renders only on demand, every module wrapped in `safe()`. |
@@ -49,7 +49,7 @@ Current baseline: iteration 3.2 ("Trace"), 4 December 2026. Earlier baselines (i
 | NFR-05 | Performance | No framework; canvas draws only while something moves; works when third-party fonts fail. |
 | NFR-06 | Privacy and security | No analytics, cookies, forms, secrets or private identifiers; external links use `noopener noreferrer`; only the language choice is stored locally. |
 | NFR-07 | Internationalisation | UTF-8; correct `lang`; Kazakh letters render in every font used. |
-| NFR-08 | Hosting | Published on a free InfinityFree subdomain over HTTPS. |
+| NFR-08 | Hosting | Published on free hosting over HTTPS with nothing bought: GitHub Pages (`https://sstorr.github.io/portfolio/`), replacing InfinityFree, which did not work. |
 | NFR-09 | Usability | A first-time visitor can see who Miras is and how to reach every section without scrolling or instructions. |
 | NFR-10 | Compatibility | Works in current Chromium, Firefox and WebKit (Safari) engines. |
 
@@ -86,7 +86,7 @@ Current baseline: iteration 3.2 ("Trace"), 4 December 2026. Earlier baselines (i
 - **AC-12** — *Given* the privacy note, *when* I read it, *then* it states local language storage and both font sources, and the site contains no phone, address, grades or documents.
 
 **US-10 — Open the public site (anyone).** As anyone, I want to open the public site securely.
-- **AC-13** — *Given* the InfinityFree HTTPS URL, *when* I open it on desktop and phone, *then* every language, section and asset loads with no broken links.
+- **AC-13** — *Given* the public HTTPS URL on GitHub Pages, *when* I open it on desktop and phone, *then* every language, section and asset loads with no broken links.
 - **AC-14** — *Given* the site, *when* the font CDNs fail or JavaScript is disabled, *then* the content is still readable.
 
 ## Prioritized backlog and iterations
@@ -98,13 +98,13 @@ Current baseline: iteration 3.2 ("Trace"), 4 December 2026. Earlier baselines (i
 | 3 | 4 Dec 2026 | "Trace" redesign for originality: trace navigation, timeline, SQL console, service-graph home | Done (`0166a2f`, `c90025f`) |
 | 3.1 | 4 Dec 2026 | Spine, chaos mode, 429 limiter, x-ray, build stamp, pixel accents; fixed the BFS click bug | Done |
 | 3.2 | 4 Dec 2026 | First-visitor design audit, 11 items (`docs/07-design-audit.md`); assignment compliance pass | Done |
-| 4 | by 6 Dec 2026 | Launch: InfinityFree deploy, live checks, screenshots, release tag, second-person test | Pending (Miras) |
+| 4 | by 6 Dec 2026 | Launch: GitHub Pages deploy, live checks, screenshots, release tag | Pending (Miras) |
 
 Open backlog (priority order):
-1. P0 — Deploy to InfinityFree over HTTPS; run the live checks for AC-13; take screenshots; tag `v1.0`; fill in `submission/04_Demo.txt`.
-2. P0 — Manual test with another person on iteration 3.2; record it in `docs/05-testing.md`.
-3. P0 — Miras reviews the Kazakh and Russian wording added in iterations 3.1–3.2.
-4. P1 — A printable one-page CV view generated from the same content (next improvement).
+1. P0 — Enable GitHub Pages (Source: GitHub Actions); run the live checks for AC-13; take screenshots; tag `v1.0`; fill in `submission/04_Demo.txt`.
+2. P1 — A printable one-page CV view generated from the same content (next improvement).
+
+Done on 4 Dec 2026: Miras reviewed the Kazakh and Russian wording of iterations 3.1–3.2 and approved it; Miras reported that a manual test of iteration 3.2 with another person went well.
 
 ## Checkpoint log
 
@@ -115,8 +115,8 @@ No teacher comments or checkpoint approvals have been supplied, so none are reco
 | 1 — Requirements | Brief, 12 FR, 10 NFR, 10 user stories with AC-01…AC-14, risks, backlog | Teacher approval not recorded |
 | 2 — Design | Sitemap, desktop and mobile wireframes, sequence and component diagrams, decisions (`docs/03`) | Teacher approval not recorded |
 | 3 — Prototype | Iteration 3.2 running locally; repository structure; risks R-01…R-07 | Public deploy pending |
-| 4 — Quality | Traceability for every AC; 34 structural checks plus browser checks in 3 engines; AI review with accepted, corrected and rejected findings | Second-person test of 3.2 pending |
-| 5 — Launch | Upload archive and demo script ready | InfinityFree URL, live checks, screenshots, tag |
+| 4 — Quality | Traceability for every AC; 34 structural checks plus browser checks in 3 engines; AI review with accepted, corrected and rejected findings; second-person test and KK/RU review reported good by Miras | — |
+| 5 — Launch | GitHub Pages workflow and demo script ready | Live checks, screenshots, tag |
 
 ## History: iterations 1–2
 

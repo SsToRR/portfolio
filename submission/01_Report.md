@@ -8,9 +8,11 @@
 
 **Report date:** 4 December 2026 (Asia/Almaty)
 
-**Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.2 (4 December 2026). Iterations 1–2 were built in an earlier AI-assistant session; the repository's `.openai/hosting.json` shows OpenAI tooling was used, but the exact tool and model name were not recorded in the project files. *[Miras: name the tool here before submitting.]*
+**Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.2 (4 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
 
-**Project status:** Iteration 3.2 ("Trace") is built and tested locally in Chrome, Firefox and WebKit and committed to GitHub. The InfinityFree HTTPS deployment, the deployed-site checks, a manual test of this version with another person, and teacher checkpoint feedback are still pending and are not claimed here.
+**Project status:** Iteration 3.2 ("Trace") is built, tested locally in Chrome, Firefox and WebKit, tested by another person, and committed to GitHub. The GitHub Pages deployment, the deployed-site checks and teacher checkpoint feedback are still pending and are not claimed here.
+
+**Hosting deviation:** TSIS #01 asks for an InfinityFree free subdomain. InfinityFree did not work for me, so I am hosting the site on GitHub Pages instead, which is also free, needs no purchased domain and serves HTTPS. This differs from the brief and is recorded as a hosting limitation.
 
 **Contents:** sections 1–7 are the report. The appendices reproduce the full engineering records: A requirements, user stories and backlog; B content, privacy and ethics; C design, UML diagrams and decisions; D traceability, tests and security review; E design-audit log.
 
@@ -18,7 +20,7 @@
 
 The site introduces me to recruiters, engineering teams, collaborators and my course assessor in Kazakh, Russian and English. It must show who I am and what I build, then give a clear route to the evidence: projects, experience, education, achievements, interests, future plans and contact.
 
-Scope: a dependency-free static site (HTML, CSS, JavaScript) hosted on a free InfinityFree subdomain over HTTPS. Out of scope: accounts and authentication, analytics, contact forms, a backend, paid hosting and private identifiers (phone, address, grades, documents).
+Scope: a dependency-free static site (HTML, CSS, JavaScript) hosted for free over HTTPS (GitHub Pages; see the hosting deviation above). Out of scope: accounts and authentication, analytics, contact forms, a backend, paid hosting and private identifiers (phone, address, grades, documents).
 
 ## 2. Requirements, planning and content decisions
 
@@ -57,7 +59,7 @@ Content comes from my CV and details I supplied (see `docs/02-content-privacy.md
 - Accessibility: skip link, visible focus, semantic landmarks, one `h1`, decorative layers `aria-hidden`, keyboard-operable tabs and timeline (arrow keys), Escape closes the menu, 44px touch targets, and no custom cursor or heavy motion for touch or reduced-motion users.
 - Security and privacy: static site with no input, forms or secrets; external links use `noopener noreferrer`; only the language choice is stored locally.
 
-Earlier, I reported that a second-person usability test succeeded and that the Kazakh and Russian copy read well (iteration 2). Iteration 3.2 still needs a manual test with another person and my own review of the new Kazakh and Russian wording.
+Earlier, I reported that a second-person usability test succeeded and that the Kazakh and Russian copy read well (iteration 2). For iteration 3.2, another person tested the site and it went well, and I reviewed the new Kazakh and Russian wording and approved it (4 December 2026). I did not record the tester's notes.
 
 ## 5. Checkpoint self-audit
 
@@ -68,12 +70,12 @@ This is my own evidence-based review, not teacher feedback.
 | 1 - Requirements | 12 FR, 10 NFR, 10 user stories, AC-01…AC-14, risks, backlog | Prepared; teacher review not recorded |
 | 2 - Design | Sitemap, desktop/mobile wireframes, Mermaid sequence and component diagrams, 8 decisions | Prepared; teacher review not recorded |
 | 3 - Prototype | Iteration 3.2 running locally, repository structure, identified risks | Done locally |
-| 4 - Quality | Traceability for every AC, 34 structural checks, browser checks in 3 languages and 3 engines, security review, AI review with accepted, corrected and rejected findings | Done locally; manual test of iteration 3.2 pending |
-| 5 - Launch | Upload archive ready | Pending InfinityFree deployment, live checks and screenshots |
+| 4 - Quality | Traceability for every AC, 34 structural checks, browser checks in 3 languages and 3 engines, security review, AI review with accepted, corrected and rejected findings | Done; second-person test reported good |
+| 5 - Launch | GitHub Pages workflow ready | Pending deployment, live checks and screenshots |
 
 ## 6. Launch evidence and remaining limitations
 
-**Launch evidence:** not yet available. Once the site is deployed, this section will record the public HTTPS URL, launch date, final commit, release tag and screenshots, also kept in `04_Demo.txt`. Source: `https://github.com/SsToRR/portfolio` (branch `main`). The assessed deployment target is an InfinityFree free subdomain over HTTPS; the upload archive `submission/portfolio-static-upload.zip` contains the site with `index.html` at the root. I have not yet deployed it, so no public URL is claimed. Remaining work: deploy, test every language, route and asset on the public HTTPS URL, take launch screenshots, tag the release and record the final commit in `04_Demo.txt`. Known limitations: fonts depend on Google Fonts and the Medeo CDN (system fallbacks exist); TikTok and Telegram are mentioned as text because I did not publish their handles.
+**Launch evidence:** not yet available. Once the site is deployed, this section will record the public HTTPS URL, launch date, final commit, release tag and screenshots, also kept in `04_Demo.txt`. Source: `https://github.com/SsToRR/portfolio` (branch `main`). **Hosting limitation:** the brief asks for InfinityFree, which did not work for me, so the site is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`; the expected address is `https://sstorr.github.io/portfolio/`. The InfinityFree upload archive (`submission/portfolio-static-upload.zip`) is still included. The deployment has not been checked yet, so no live URL is claimed. Remaining work: deploy, test every language, route and asset on the public HTTPS URL, take launch screenshots, tag the release and record the final commit in `04_Demo.txt`. Known limitations: fonts depend on Google Fonts and the Medeo CDN (system fallbacks exist); TikTok and Telegram are mentioned as text because I did not publish their handles.
 
 ## 7. Reflection
 
@@ -85,6 +87,6 @@ Working with an AI agent changed how I verified the work. In iteration 2 the bro
 
 Accuracy stayed the main constraint. Every metric on the site comes from my CV: 4,000+ meetings, 9.5M+ transcript segments, 27 business locations, 1,400+ reviews, the ₸1,850,000 grant. The future-plans queue repeats only goals I actually stated. The three-language requirement meant every label, button, page title and description needed Kazakh and Russian versions, and I kept official course titles in English rather than inventing translations.
 
-What I verified: the structural suite, browser checks without errors or overflow in all three languages, keyboard operation of the timeline and course tabs, and the reduced-motion path in code. What remains: my own review of the Kazakh and Russian text, a manual test of this version with another person, and the InfinityFree deployment with checks on the live HTTPS address. My next improvement would be a printable one-page CV view generated from the same content, so the site and my CV can never disagree.
+What I verified: the structural suite, browser checks without errors or overflow in all three languages, keyboard operation of the timeline and course tabs, and the reduced-motion path in code. Another person also tested this version, and I reviewed the Kazakh and Russian text. What remains: the deployment, on GitHub Pages because InfinityFree did not work for me, with checks on the live HTTPS address. My next improvement would be a printable one-page CV view generated from the same content, so the site and my CV can never disagree.
 
 *I reviewed this report against the project record. Where a statement describes my experience, I should confirm or edit it before submission.*

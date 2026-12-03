@@ -148,7 +148,7 @@ flowchart LR
 - **Navigation.** On the first screen, the graph nodes are ordinary links to `#sections`. While reading, the trace rail (desktop) or Menu sheet (under 1180px) offers every section, and the spine shows progress. A skip link jumps to the content. Hash routes make sections deep-linkable.
 - **Language switching.** See the sequence above. Priority: `?lang=` → saved choice → browser language → English.
 - **Storage.** Only the language code, in `localStorage` under `miras-trace-lang`. No cookies.
-- **Build.** `scripts/package_site.py` zips the five files for InfinityFree and writes the commit hash into the footer.
+- **Build and hosting.** On every push to `main`, `.github/workflows/pages.yml` writes the commit hash into the footer and publishes `dist/` to GitHub Pages. `scripts/package_site.py` produces the same five files as a zip for any other static host (it was made for InfinityFree).
 
 ## Design decisions and trade-offs
 

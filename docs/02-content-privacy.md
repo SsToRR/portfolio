@@ -48,7 +48,7 @@ Miras supplied the school name and attendance dates, course records, interests, 
 - **Copyright:** every visual (graph, canvas, icons drawn with text, favicon) is original code. The only third-party assets are three fonts under SIL OFL 1.1 (inventory below). Company and product names are used only as text, with no logos or screenshots.
 - **False claims:** every metric (4,000+ meetings, 9.5M+ segments, 27 locations, 1,400+ reviews, ₸1,850,000, 650+ problems) comes from the CV and is checked by tests V-10 to V-12. The olympiad entry says "participant", not a placing. Runtime numbers (load time, MTTR, request time) are measured, not invented.
 - **Bias in generated text:** AI drafted much of the copy. Risks are inflated tone ("world-class"), stereotyped wording, and Kazakh text that is grammatical but unnatural. Mitigation: plain first-person claims backed by facts, no superlatives about other people, and a human review of the KK/RU text by Miras before launch (still pending for the 3.1–3.2 additions).
-- **Account security:** the InfinityFree, GitHub and email accounts used for publishing are protected by Miras's own credentials; no passwords, tokens or FTP details are in the repository or the submission (`04_Demo.txt` states this). Two-factor authentication on GitHub and email is recommended to Miras.
+- **Account security:** the GitHub and email accounts used for publishing are protected by Miras's own credentials; no passwords or tokens are in the repository or the submission (`04_Demo.txt` states this). Two-factor authentication on GitHub and email is recommended to Miras.
 
 ## Asset and license inventory
 

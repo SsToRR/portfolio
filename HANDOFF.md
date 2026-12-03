@@ -201,9 +201,9 @@ Other ideas offered:
 
 ## 8. Remaining TSIS work (Miras's part, plus follow-up)
 
-1. Miras reviews the KK/RU wording on the site.
-2. A manual test with another person; record the result in `docs/05-testing.md` and the report.
-3. **InfinityFree:**
+1. Done 4 Dec: Miras approved the KK/RU wording.
+2. Done 4 Dec: Miras reported the second-person test went well (no notes recorded).
+3. **Hosting: GitHub Pages** (Miras's decision, 4 Dec 2026; InfinityFree did not work, recorded as a deviation from the brief). `.github/workflows/pages.yml` deploys `dist/` on push. Old InfinityFree notes:
    - Miras creates the account and free subdomain, then uploads the contents of `submission/portfolio-static-upload.zip` to `htdocs` and uses the HTTPS address.
    - Then: test every language, route and asset live; take screenshots; tag the release (`git tag v1.0`); write the URL, final commit and date into `submission/04_Demo.txt`; re-render the PDFs; push.
 4. Name the iteration 1–2 AI tool in `submission/01_Report.md` ("Vibe-coding platform" line); full AI transcripts could not be exported automatically (permission check), so attach a conversation export if the assessor requires one.

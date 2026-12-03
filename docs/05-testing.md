@@ -7,7 +7,7 @@
 - `python3 scripts/browser_check.py`: 3 languages × desktop/mobile
 - `python3 scripts/browser_extra_check.py`: keyboard, reduced motion, copy, error handling, cross-browser (T3-26 … T3-33)
 
-**Summary:** 34/34 structural checks pass; every executed browser check passes. Not yet done: the deployed-site checks (AC-13) and a manual test of iteration 3.2 with another person; both are listed under "Pending" below and are not claimed.
+**Summary:** 34/34 structural checks pass; every executed browser check passes. Not yet done: the deployed-site checks (AC-13), listed under "Pending" below and not claimed.
 
 ## Acceptance-criteria traceability
 
@@ -27,7 +27,7 @@ Every acceptance criterion from `docs/01-requirements-and-backlog.md` maps to at
 | AC-10 X-ray labels components with real functions | FR-10 | V-28, T3-17 | Pass |
 | AC-11 Packaged footer shows the commit hash | FR-11 | V-30, T3-35 | Pass |
 | AC-12 Privacy note accurate; no phone, address, grades or documents | FR-09, NFR-06 | V-19, V-20 | Pass |
-| AC-13 Public HTTPS URL: all languages, sections and assets load | NFR-08 | — | **Pending deployment** |
+| AC-13 Public HTTPS URL (GitHub Pages): all languages, sections and assets load | NFR-08 | — | **Pending deployment** |
 | AC-14 Readable when font CDNs fail or JavaScript is off | NFR-05, FR-10 | V-21, T3-31, T3-32 | Pass |
 | Compatibility across engines | NFR-10 | T3-33 (Chromium, Firefox, WebKit) | Pass |
 | Maintainability: separated content, style and behaviour | NFR-04 | V-21, V-25 | Pass |
@@ -78,7 +78,7 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 
 | Area | Finding |
 |---|---|
-| HTTPS | Required on InfinityFree; pending deployment (AC-13). The site loads its fonts only over `https://`. |
+| HTTPS | GitHub Pages serves HTTPS; pending deployment (AC-13). The site loads its fonts only over `https://`. |
 | Input validation | The site accepts no user input: no forms, no query parameters except `?lang=`, which is checked against an allow-list (`SITE.languages.includes`). |
 | Secret handling | No keys, tokens or passwords in the source (V-19); the demo file contains none. |
 | Authentication | None, by design; no private content exists. |
@@ -89,9 +89,15 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 
 ## Pending
 
-- **AC-13 deployed-site checks:** after upload to InfinityFree, open the HTTPS URL on desktop and phone, check each language, section and asset, and take screenshots.
-- **Manual test with another person** on iteration 3.2: record the tester's role (not name), the tasks, what was confusing and what was fixed.
+- **AC-13 deployed-site checks:** after GitHub Pages is enabled, open the HTTPS URL on desktop and phone, check each language, section and asset, and take screenshots.
 - Teacher checkpoint feedback: not supplied.
+
+## Manual review by people (reported by Miras, 4 Dec 2026)
+
+| Check | Result | Limits of the record |
+|---|---|---|
+| Manual test of iteration 3.2 with another person | Miras reported that it went well. | Tester identity, tasks and notes were not recorded. |
+| Kazakh and Russian wording of iterations 3.1–3.2 | Reviewed by Miras and approved without changes. | — |
 
 ## History: iteration 2 (folder explorer)
 

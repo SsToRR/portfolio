@@ -2,7 +2,7 @@
 
 ## Evidence method and limits
 
-I used an AI assistant for portfolio planning, CV-content comparison, design direction, implementation, and quality review. The exact user prompts below are quoted from the visible conversation record. The AI-action column is an outcome summary reconstructed from the current source files and documentation; it is not a verbatim copy of every assistant reply. The working directory does not contain the complete conversation export, exact per-message timestamps, or model/version labels. I have marked those gaps instead of recreating dialogue that is not available. If my assessor requires complete prompt-and-response transcripts, I must attach an export of the original conversation.
+I used an AI assistant for portfolio planning, CV-content comparison, design direction, implementation, and quality review. The exact user prompts below are quoted from the visible conversation record. The AI-action column is an outcome summary reconstructed from the current source files and documentation; it is not a verbatim copy of every assistant reply. The working directory does not contain the complete conversation export, exact per-message timestamps, or model/version labels. I have marked those gaps instead of recreating dialogue that is not available. **Complete transcripts:** for the Claude Code exchanges (AI-17 … AI-23) the exact prompts and complete visible responses are in [`docs/08-ai-transcripts.md`](08-ai-transcripts.md), exported from the session logs; they are also included in `03_AI_Evidence.pdf`. The iteration 1–2 exchanges (AI-01 … AI-16) were made with Codex Luna 6 MAX, whose full replies were not kept.
 
 ## Meaningful prompt and outcome register
 
@@ -168,7 +168,7 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **Defects the agent found while testing:** the background BFS never ran, because the click filter `[tabindex]` also matched `<main tabindex="-1">` (fixed and covered by test 26); a downed node became invisible because a new animation replaced its entrance animation (fixed); X-ray labels overlapped the top bar and ran off the screen edge (fixed).
 
-**My evaluation:** Pending my own look at the new features and the KK/RU wording of the new strings.
+**My evaluation:** Accepted after my review on 4 Dec 2026, including the KK/RU wording of the new strings.
 
 ### AI-21 - First-visitor design audit and fixes (Claude Code, Opus 5.5, 4 Dec 2026)
 
@@ -178,7 +178,7 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **Corrected during the work:** squeezing the graph to fit the viewport broke the layout at 1280×720, so the agent changed the plan and moved the control instead (A2 in the audit file).
 
-**My evaluation:** Pending my own review of the new texts in Kazakh and Russian.
+**My evaluation:** Accepted; I reviewed the new Kazakh and Russian texts on 4 Dec 2026.
 
 ### AI-22 - Assignment compliance check (Claude Code, Opus 5.5, 4 Dec 2026)
 
@@ -186,9 +186,17 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **Outcome summary:** The agent compared the project with the TSIS #01 brief and found these gaps: requirement, test and design documents still described iteration 2 (folder explorer, WebGL); acceptance criteria had no IDs and no traceability to tests; ten strings were still English on the KK/RU pages (`og:` metadata, a brand label, pipeline words, "Almaty", header values); the report PDF did not contain the required appendices; the slides file name differed from `05_presentation.pptx`; there was no licence information; the demo script was outdated; and keyboard, reduced-motion, error-handling and cross-browser tests had not been executed. It rewrote docs 01, 03 and 05 (FR/NFR/US with AC-01…AC-14, a traceability table, current sitemap and wireframes), translated the strings, added `scripts/browser_extra_check.py` (11/11 pass in Chromium, Firefox and WebKit), built the report PDF with appendices A–E, renamed and updated the slides, and added `LICENSE.md` and a new demo script.
 
-**Not done:** complete prompt-and-response transcripts. Exporting them from the local Claude Code session logs was blocked by the tool's permission check, so this log still has outcome summaries rather than full replies (see the method note above).
+**Transcripts:** the first export attempt was blocked by the tool's permission check. After I explicitly asked for the prompts and answers to be saved, they were exported to `docs/08-ai-transcripts.md` (see AI-23).
 
-**My evaluation:** Pending my review of the rewritten documents and the vibe-coding platform line in the report.
+**My evaluation:** Accepted. I named the earlier tool (Codex Luna 6 MAX) for the report and reviewed the KK/RU wording. InfinityFree did not work for me, so I chose GitHub Pages; the agent added a deployment workflow and recorded the deviation.
+
+### AI-23 - Final answers, GitHub Pages, push and transcripts (Claude Code, Opus 5.5, 4 Dec 2026)
+
+**My prompts:** “1. Codex Luna 6 MAX 2. they are alright 3. it is good bro 4. I will do it on github pages. InfinityFree not working 5. push it for me” and then “save the prompts and answers as the assignment asks”
+
+**Outcome summary:** The agent named Codex Luna 6 MAX as the iteration 1–2 platform in the report, recorded my KK/RU approval and the second-person test (without inventing tester details), and pointed out that the brief requires InfinityFree, so GitHub Pages is recorded as a hosting deviation in the requirements, report, demo file and slides. It added `.github/workflows/pages.yml`, which runs the structural checks, writes the commit hash into the footer and publishes `dist/`. The complete transcripts were exported to `docs/08-ai-transcripts.md`, and the PDFs were rebuilt, committed and pushed.
+
+**My evaluation:** Accepted. I still have to enable Pages (Source: GitHub Actions) and check the live site.
 
 ## Decisions on AI suggestions
 

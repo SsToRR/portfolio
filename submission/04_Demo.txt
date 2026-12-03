@@ -1,6 +1,7 @@
 Miras Ibrayev — portfolio (TSIS #01, iteration 3.2 "Trace")
 
-Public HTTPS URL: PENDING — InfinityFree free subdomain not yet created.
+Public HTTPS URL: https://sstorr.github.io/portfolio/ (GitHub Pages; expected address, not yet checked)
+Hosting note: the brief asks for InfinityFree; it did not work for me, so the site is on free GitHub Pages instead.
 Launch date: PENDING
 Final commit / release tag: see `git log -1` on main at https://github.com/SsToRR/portfolio (tag v1.0 after launch)
 Login / test credentials: none — the site has no login, accounts or forms.
@@ -21,11 +22,13 @@ Demo script (about 3 minutes)
 9. Contact: the response line says "request completed in N s" (your real reading time). Copy the email (feedback toast in your language), open GitHub or LinkedIn, read privacy.txt.
 10. Footer: real page load time and the build commit hash.
 
-Upload
-Upload the contents of submission/portfolio-static-upload.zip (index.html at the root) into htdocs on InfinityFree, then open the HTTPS version of the subdomain.
+Deploy
+GitHub Pages: repository Settings → Pages → Source: GitHub Actions. Every push to main runs .github/workflows/pages.yml, which stamps the commit hash into the footer and publishes dist/.
+Any other static host: upload the contents of submission/portfolio-static-upload.zip (index.html at the root).
 
 Known limitations
-- Not yet deployed; deployed-site checks (AC-13) and screenshots pending.
+- Hosted on GitHub Pages instead of InfinityFree (InfinityFree did not work).
+- Deployed-site checks (AC-13) and screenshots pending.
 - Fonts load from Google Fonts and the Medeo CDN (cdn.prtner.ai); system fallbacks exist and were tested with both blocked.
 - Course titles stay in official English on KK/RU pages (a translated note says so).
 - TikTok and Telegram are mentioned as text; handles are not published.
