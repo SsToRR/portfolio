@@ -104,7 +104,7 @@ func startPage() {
     context.beginPDFPage(nil)
     context.setFillColor(color(1, 1, 1))
     context.fill(CGRect(x: 0, y: 0, width: pageWidth, height: pageHeight))
-    drawSingleLine("MIRAS IBRAYEV  /  SOFTWARE ENGINEER", x: left, top: 27, size: 8, font: "HelveticaNeue-Bold", foreground: muted)
+    drawSingleLine("MIRAS IBRAYEV  /  FULL-STACK SOFTWARE ENGINEER", x: left, top: 27, size: 8, font: "HelveticaNeue-Bold", foreground: muted)
     context.setStrokeColor(lime)
     context.setLineWidth(1.2)
     context.move(to: CGPoint(x: left, y: pageHeight - 48))
@@ -119,7 +119,7 @@ func finishPage() {
     context.move(to: CGPoint(x: left, y: 34))
     context.addLine(to: CGPoint(x: pageWidth - right, y: 34))
     context.strokePath()
-    drawSingleLine("SOFTWARE ENGINEERING PORTFOLIO  •  3 DECEMBER 2026", x: left, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
+    drawSingleLine("SOFTWARE ENGINEERING PORTFOLIO  •  TSIS #01  •  4 DECEMBER 2026", x: left, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
     drawSingleLine("PAGE \(pageNumber)", x: pageWidth - right - 42, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
     context.endPDFPage()
 }

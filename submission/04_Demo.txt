@@ -1,32 +1,27 @@
-Miras Ibrayev — Software Engineer portfolio
+Miras Ibrayev — portfolio (TSIS #01, iteration 3 "Trace")
+
+Public HTTPS URL: PENDING — InfinityFree free subdomain not yet created.
+Final commit: see `git log -1` on main at https://github.com/SsToRR/portfolio
+Login / test credentials: none — the site has no login.
 
 Local preview
-1. From the source repository root, run:
-   python3 -m http.server 8000 --directory dist
-2. Open http://localhost:8000 in a desktop browser.
-3. Use EN / ҚАЗ / RU in the header to switch languages. The folder names, breadcrumb, experience copy, controls, and document language should follow the selection.
-4. Select a folder in the left tree. Overview, About me, Projects, Career, Education, Skills, Interests, and Contact open in the right content pane; Education includes Coursework and Learning lab subfolders.
-5. Open DapMeet and inspect its five-second data flow, flow stages, architecture disclosure, and production scale. Open 2GIS reviews to inspect its review volume and Collect / Process / Store states.
-6. Open Career and select KTL / School safety AI. Check the AI face-recognition safety system, the first-place exhibition result, ₸1,850,000 investment, and Python / NumPy / OpenCV / face-recognition / CMake stack. Select Olympiad coaching to review the Sep 2022–May 2023 coaching entry.
-7. Open Education to inspect KBTU, Bilim Innovation School, and coursework. Completed courses stop at Spring 2026; Fall 2026 is marked in progress. Open Skills and Interests from the folder tree.
-8. In Learning, run the breadth-first-search playground and use Reset. In Contact, use the email link or Copy email button.
-9. At a narrow viewport, use Browse folders to open the folder drawer; choose a folder and confirm the drawer closes. Check keyboard focus, Escape behavior, and reduced-motion preference.
+1. From the repository root: python3 -m http.server 8765 --directory dist
+2. Open http://localhost:8765  (deep links: ?lang=kk, ?lang=ru)
 
-Static host upload
-The archive `portfolio-static-upload.zip` contains the files with `index.html` at the archive root. Upload its contents to the InfinityFree account's `public_html` directory, enable the host's free HTTPS for the chosen free subdomain, and test the public URL. Do not include an account password in the assignment.
+Demo script
+1. Home: the service graph. Hover a node (its edge lights up), drag a node (edges follow), click a node to open its section. Click empty grid to run a breadth-first search.
+2. Switch ҚАЗ / РУС / ENG in the header: text re-transcribes, page title and <html lang> change, the choice persists after reload.
+3. Trace panel (right, desktop) or Menu (mobile): bars fill while scrolling; click a span to jump.
+4. Projects: hover or focus a card to see its response headers and data-flow.
+5. Experience: click a bar or use arrow keys to open each role.
+6. Education: switch semester tabs (arrow keys work); current term is marked in progress.
+7. Contact: copy email, GitHub, LinkedIn; read the privacy note.
 
-Deployment and verification state
-The owner-only preview is at https://miras-ibrayev-software-engineer.yellowbox4096.chatgpt.site, but it still shows the previous release. An InfinityFree account and chosen free subdomain were not available during this implementation. No public URL is claimed, and the public deployed-site check remains pending.
+Upload
+Upload the contents of submission/portfolio-static-upload.zip (index.html at the root) into htdocs on InfinityFree, then open the HTTPS version of the subdomain.
 
-Earlier local Chrome checks covered the prior single-page layout, including language switching, DapMeet's architecture disclosure, the BFS result (56 cells visited; path length 13), and 2GIS processing state. They do not verify this new folder explorer. During this revision the browser access host was unavailable, so the redesigned desktop/mobile layout, folder switching, direct-link behavior, and current rendered typography still need a fresh visual check. The source-level checks and their limits are in `docs/05-testing.md`. The owner reports that a second-person usability test succeeded and Kazakh/Russian copy was good; detailed notes were not retained.
-
-Demo checklist for the final public URL
-- English, Kazakh, and Russian, including language persistence and correct document language
-- Folder selection, breadcrumb, nested item links, browser back/forward, and mobile drawer
-- KTL school-safety and Olympiad-coaching entries, with matching dates and details
-- DapMeet details, project disclosures, flow controls, BFS playground, and 2GIS processing states
-- Email link, email-copy feedback, GitHub, LinkedIn
-- Desktop, tablet, and 320px/390px mobile layouts
-- Keyboard navigation, skip-link focus, reduced motion, and no console/runtime errors
-- CSS, JS, translations, SVG favicon, and public HTTPS
-- Coursework terms, current-semester status, school dates, and localized profile content
+Known limitations
+- Not yet deployed; deployed-site checks pending.
+- Fonts load from Google Fonts (system fallbacks exist).
+- TikTok and Telegram are mentioned as text; handles are not published.
+- No account passwords are included in this submission.

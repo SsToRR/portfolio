@@ -152,6 +152,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Pending my review of Kazakh and Russian wording and a manual test on my own phone before launch.
 
+### AI-19 - Service-graph home and submission refresh (Claude Code, Opus 5.5, 4 Dec 2026)
+
+**My prompt:** “yes. Also, maybe we should make it like in some graphs like here? [image of a microservice diagram] Like, in the main page, there is like blocks connected to each other, and in the center info about me, and the blocks that are connected are the sections. Like in railway you know? What do you think about this idea?”
+
+**Outcome summary:** The agent agreed the idea fits the Trace concept and built a service-graph hero (center card + eight numbered, draggable section nodes, packets on edges, queue-shaped `/next`, `200 OK` contact; tree layout on mobile). It first tried full-text edge labels, saw in screenshots that they clipped on short edges, and replaced them with numbered badges. It then rewrote the report, reflection, demo file and slides for iteration 3, regenerated the PDFs and presentation, and pushed to GitHub.
+
+**My evaluation:** Accepted the design. Report wording to be checked by me before submission.
+
 ## Decisions on AI suggestions
 
 ### Accepted
@@ -159,6 +167,20 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 1. I kept one cursor-reactive hero and calm project sections.
 2. After I found Tiny5 hard to read, I limited Medeo Pixel to the role title and kept IBM Plex Mono for section headings and supporting text.
 3. I retained project evidence, visible focus, reduced motion, and 44px touch targets.
+
+### Accepted (iteration 3)
+
+- Trace concept and service-graph home; numbered edge badges instead of long labels (screenshot evidence).
+- `.span-card[hidden]` fix after the browser check showed all cards at once.
+- Translucent cursor over cards so text stays readable.
+
+### Corrected (iteration 3)
+
+- An AI-written test asserted `role="tab"` in `app.js`, but the code sets it with `setAttribute("role", "tab")`. The test was wrong, not the code; I corrected the assertion.
+
+### Rejected (iteration 3)
+
+- Copying any of damir.top's signature ideas (terminal framing, shell-command contact links, numbered comment headers, uptime counter) was rejected to keep the site original as TSIS requires.
 
 ### Corrected
 

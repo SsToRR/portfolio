@@ -103,4 +103,8 @@ The owner reports that a second-person usability test succeeded and Kazakh/Russi
 | T3-06 | Endpoint card reveals response headers on hover | Playwright hover + screenshot | Pass |
 | T3-07 | Background click runs BFS wave | Playwright click + screenshot | Pass |
 
+| T3-08 | Service-graph hero: dragging a node moves it and redraws edges without navigating | Playwright mouse drag at 1440 and 1200 wide; URL unchanged | Pass |
+| T3-09 | Graph at 390px becomes a 2-column tree with no overflow (Kazakh) | Playwright screenshot | Pass |
+| T3-10 | Edge labels clipped into boxes on short edges | Screenshot review | Fail → replaced with numbered badges → Pass |
+
 Not yet done: manual test with another person, real phone test, deployed-site checks on InfinityFree over HTTPS.

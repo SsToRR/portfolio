@@ -71,24 +71,57 @@
         <span class="ok">→ 200</span> <span class="dim">· Almaty · UTC+5</span>
       </p>
 
-      <h1 class="name" id="hero-name" data-i18n="hero.name" data-weight>Miras Ibrayev</h1>
+      <div class="graph" data-graph>
+        <svg class="graph-edges" aria-hidden="true">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker>
+            <marker id="arrow-hot" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" /></marker>
+          </defs>
+        </svg>
 
-      <p class="role mono"><span class="tag" data-i18n="hero.role">Full-stack software engineer</span></p>
+        <div class="g-core" data-node="core">
+          <p class="g-core-top mono"><span class="g-icon" aria-hidden="true">M</span><span>miras-ibrayev</span><span class="g-online"><span class="status-dot" aria-hidden="true"></span><span data-i18n="g.online">online</span></span></p>
+          <h1 class="name" id="hero-name" data-i18n="hero.name" data-weight>Miras Ibrayev</h1>
+          <p class="role mono"><span class="tag" data-i18n="hero.role">Full-stack software engineer</span></p>
+          <p class="lede" data-i18n="hero.lede" data-caption>I design backends, data models and APIs — and take them all the way to production. Python and FastAPI on the server, React and Next.js on the screen, PostgreSQL underneath.</p>
+          <p class="g-core-foot mono dim"><span>region: almaty · utc+5</span><span data-i18n="ui.status">Building at Arqa CC</span></p>
+        </div>
 
-      <p class="lede" data-i18n="hero.lede" data-caption>I design backends, data models and APIs — and take them all the way to production. Python and FastAPI on the server, React and Next.js on the screen, PostgreSQL underneath.</p>
-
-      <dl class="facts">
-        <div><dt data-i18n="hero.nowLabel">Now</dt><dd data-i18n="hero.now">Software Engineer · Arqa CC</dd></div>
-        <div><dt data-i18n="hero.studyLabel">Study</dt><dd data-i18n="hero.study">KBTU · Information Systems · 2028</dd></div>
-        <div><dt data-i18n="hero.rankLabel">Contest</dt><dd data-i18n="hero.rank">ICPC quarterfinalist · 650+ Codeforces</dd></div>
-      </dl>
-
-      <div class="cta">
-        <a class="btn btn-solid magnetic" href="#work" data-cursor="open"><span data-i18n="hero.cta">Follow the request</span> <span aria-hidden="true">↓</span></a>
-        <button class="btn btn-ghost magnetic" type="button" data-copy="miras.ibraev.10@mail.ru" data-cursor="copy"><span data-i18n="hero.copy">Copy email</span></button>
+        <a class="g-node" href="#about" data-node="about" data-edge="1. GET /about" style="--x:13%;--y:15%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true">i</span>/about</span>
+          <b data-i18n="nav.about">About</b><span class="g-sub" data-i18n="g.about">how I work · stack</span>
+        </a>
+        <a class="g-node" href="#work" data-node="work" data-edge="2. GET /work" style="--x:50%;--y:7%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true">{}</span>/work</span>
+          <b data-i18n="nav.work">Projects</b><span class="g-sub" data-i18n="g.work">4 systems in production</span>
+        </a>
+        <a class="g-node" href="#experience" data-node="experience" data-edge="3. GET /experience" style="--x:87%;--y:15%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true">≡</span>/experience</span>
+          <b data-i18n="nav.experience">Experience</b><span class="g-sub" data-i18n="g.experience">7 roles · 2022 → now</span>
+        </a>
+        <a class="g-node" href="#education" data-node="education" data-edge="4. GET /education" style="--x:10%;--y:52%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true">∑</span>/education</span>
+          <b data-i18n="nav.education">Education</b><span class="g-sub" data-i18n="g.education">KBTU · Information Systems</span>
+        </a>
+        <a class="g-node" href="#achievements" data-node="achievements" data-edge="5. GET /achievements" style="--x:90%;--y:52%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true">★</span>/achievements</span>
+          <b data-i18n="nav.achievements">Achievements</b><span class="g-sub" data-i18n="g.achievements">ICPC quarterfinal · 650+ CF</span>
+        </a>
+        <a class="g-node" href="#beyond" data-node="beyond" data-edge="6. GET /beyond" style="--x:15%;--y:88%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true">♥</span>/beyond</span>
+          <b data-i18n="nav.beyond">Beyond code</b><span class="g-sub" data-i18n="g.beyond">teaching · sport · languages</span>
+        </a>
+        <a class="g-node g-queue" href="#next" data-node="next" data-edge="7. enqueue /next" style="--x:50%;--y:91%">
+          <span class="g-slots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="g-qtext"><span class="g-head mono">/next</span><b data-i18n="nav.next">Future plans</b><span class="g-sub" data-i18n="g.next">3 jobs queued</span></span>
+        </a>
+        <a class="g-node g-ok" href="#contact" data-node="contact" data-edge="8. 200 OK" style="--x:85%;--y:88%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true">✓</span>200 OK</span>
+          <b data-i18n="nav.contact">Contact</b><span class="g-sub" data-i18n="g.contact">email · GitHub · LinkedIn</span>
+        </a>
       </div>
 
-      <p class="hint mono" aria-hidden="true"><span data-i18n="hero.hint">click anywhere on the grid — it runs a breadth-first search</span></p>
+      <p class="hint mono" aria-hidden="true"><span data-i18n="hero.hint">drag the services · click one to open it · click empty grid to run a breadth-first search</span></p>
     </section>
 
     <!-- ============ ABOUT ============ -->

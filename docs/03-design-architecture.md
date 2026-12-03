@@ -162,3 +162,26 @@ flowchart LR
 5. *Typography.* Inter Tight (variable weight, enables the cursor-proximity weight effect) + JetBrains Mono, both SIL OFL via Google Fonts, both with Cyrillic-ext coverage for Kazakh letters.
 
 **Originality note.** damir.top was studied only as an example of a site with a single strong idea. Its terminal framing, shell-command contact links, `// 01` headers, bracketed nav and uptime counter were deliberately not used.
+
+
+### Iteration 3b — Service-graph home (4 Dec 2026)
+
+Requested by Miras with a reference sketch of a microservice diagram (Client → Order Service → Payment / Kafka / Success page). The hero became an architecture diagram: the central `miras-ibrayev` service card holds the name, role and summary; eight section nodes are connected by numbered edges (1 `/about` … 7 `/next` as a queue … 8 `200 OK` contact). Edges are SVG lines recomputed from real element positions, so they follow resizing, language changes and dragging. Packets use SVG `animateMotion` and are skipped with reduced motion. On screens under 900px the nodes form a two-column grid and edges are routed as a tree through the centre gutter.
+
+Trade-off: dragging conflicts with "click to open", so a drag of more than 5px cancels the click; keyboard users open nodes normally because they are plain links.
+
+```mermaid
+sequenceDiagram
+  actor V as Visitor
+  participant G as Service graph (hero)
+  participant A as app.js initGraph
+  participant S as Section
+  V->>G: hover node
+  G->>A: pointerenter
+  A-->>G: highlight edge + badge
+  V->>G: drag node
+  A-->>G: recompute edge paths (layout)
+  V->>G: click node (no drag)
+  G->>S: follow #fragment link
+  S-->>V: section scrolls into view, trace span becomes current
+```

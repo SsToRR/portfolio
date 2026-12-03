@@ -2,7 +2,7 @@
 
 A static, dependency-free personal website for TSIS #01 (Software Engineering, KBTU). It presents Miras Ibrayev — full-stack software engineer, KBTU Information Systems student — in **Kazakh, Russian and English**.
 
-**Concept:** the visitor's scroll is a request travelling through a backend. Navigation is a live trace waterfall, the hero name thickens toward the cursor, the background is a dot graph that runs a real breadth-first search when clicked, experience is drawn as a timeline waterfall, coursework is a SQL console, and contact is the final `200 OK`.
+**Concept:** the home page is a service diagram — Miras is the central service and every section is a connected, draggable node with numbered edges; scrolling then follows the request through a trace waterfall. Navigation is a live trace waterfall, the hero name thickens toward the cursor, the background is a dot graph that runs a real breadth-first search when clicked, experience is drawn as a timeline waterfall, coursework is a SQL console, and contact is the final `200 OK`.
 
 ## Run locally
 

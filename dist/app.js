@@ -289,17 +289,135 @@
     loop();
   }
 
-  /* ---------------- Magnetic buttons + card tilt ---------------- */
-  function initMagnetic() {
-    if (!finePointer || reduceMotion) return;
-    $$(".magnetic").forEach((el) => {
-      el.addEventListener("pointermove", (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.25}px, ${(e.clientY - r.top - r.height / 2) * 0.35}px)`;
-      });
-      el.addEventListener("pointerleave", () => { el.style.transform = ""; });
+  /* ---------------- Architecture graph (hero) ---------------- */
+  function initGraph() {
+    const graph = $("[data-graph]");
+    if (!graph) return;
+    const svg = $(".graph-edges", graph);
+    const core = $(".g-core", graph);
+    const nodes = $$(".g-node", graph);
+    const NS = "http://www.w3.org/2000/svg";
+    const mobile = () => window.matchMedia("(max-width: 900px)").matches;
+    const edges = nodes.map((node, i) => {
+      const path = document.createElementNS(NS, "path");
+      path.setAttribute("class", "edge");
+      path.id = `edge-${i}`;
+      path.setAttribute("marker-end", "url(#arrow)");
+      // Step badge: a numbered circle sitting on the edge, like a numbered sequence diagram.
+      const label = document.createElementNS(NS, "g");
+      label.setAttribute("class", "edge-label");
+      const ring = document.createElementNS(NS, "circle");
+      ring.setAttribute("r", "10");
+      const num = document.createElementNS(NS, "text");
+      num.setAttribute("text-anchor", "middle");
+      num.setAttribute("dy", "3.6");
+      num.textContent = String(i + 1);
+      label.append(ring, num);
+      svg.append(path, label);
+      if (!reduceMotion) {
+        const packet = document.createElementNS(NS, "circle");
+        packet.setAttribute("r", "2.6");
+        packet.setAttribute("class", "packet");
+        const move = document.createElementNS(NS, "animateMotion");
+        move.setAttribute("dur", `${2.6 + (i % 3) * 0.5}s`);
+        move.setAttribute("begin", `${1.2 + i * 0.35}s`);
+        move.setAttribute("repeatCount", "indefinite");
+        const mpath = document.createElementNS(NS, "mpath");
+        mpath.setAttribute("href", `#edge-${i}`);
+        move.appendChild(mpath);
+        packet.appendChild(move);
+        svg.appendChild(packet);
+      }
+      node.style.setProperty("--d", `${0.25 + i * 0.07}s`);
+      node.addEventListener("pointerenter", () => hot(i, true));
+      node.addEventListener("pointerleave", () => hot(i, false));
+      node.addEventListener("focus", () => hot(i, true));
+      node.addEventListener("blur", () => hot(i, false));
+      return { node, path, label };
     });
+    function hot(i, on) {
+      const e = edges[i];
+      e.path.classList.toggle("hot", on);
+      e.label.classList.toggle("hot", on);
+      e.path.setAttribute("marker-end", on ? "url(#arrow-hot)" : "url(#arrow)");
+    }
+    // Point where the ray from a rect's centre towards (tx, ty) leaves the rect.
+    const exitPoint = (r, tx, ty, pad) => {
+      const cx = r.x + r.w / 2, cy = r.y + r.h / 2, dx = tx - cx, dy = ty - cy;
+      const sx = dx ? (r.w / 2 + pad) / Math.abs(dx) : Infinity;
+      const sy = dy ? (r.h / 2 + pad) / Math.abs(dy) : Infinity;
+      const k = Math.min(sx, sy);
+      return [cx + dx * k, cy + dy * k];
+    };
+    const box = (el, g) => { const r = el.getBoundingClientRect(); return { x: r.left - g.left, y: r.top - g.top, w: r.width, h: r.height }; };
+    let first = true;
+    function layout() {
+      const g = graph.getBoundingClientRect();
+      const c = box(core, g);
+      const ccx = c.x + c.w / 2, ccy = c.y + c.h / 2;
+      edges.forEach((e, i) => {
+        const n = box(e.node, g);
+        const ncx = n.x + n.w / 2, ncy = n.y + n.h / 2;
+        let d, lx, ly;
+        if (mobile()) {
+          // Tree routing: down the gutter between the two columns, then across to the node.
+          const busY = n.y - 13;
+          d = `M ${ccx} ${c.y + c.h} V ${busY} H ${ncx} V ${n.y - 3}`;
+          lx = ncx; ly = busY;
+        } else {
+          const [x1, y1] = exitPoint(c, ncx, ncy, 4);
+          const [x2, y2] = exitPoint(n, ccx, ccy, 5);
+          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+          lx = x1 + (x2 - x1) * 0.45; ly = y1 + (y2 - y1) * 0.45;
+        }
+        e.path.setAttribute("d", d);
+        e.label.setAttribute("transform", `translate(${lx.toFixed(1)} ${ly.toFixed(1)})`);
+        if (first && !reduceMotion) {
+          e.path.style.setProperty("--len", e.path.getTotalLength().toFixed(0));
+          e.path.style.setProperty("--d", `${0.2 + i * 0.07}s`);
+          e.path.classList.add("draw");
+        }
+      });
+      first = false;
+    }
+    // Railway-style dragging on desktop. A drag never triggers navigation.
+    if (finePointer) {
+      nodes.forEach((node) => {
+        let sx = 0, sy = 0, ox = 0, oy = 0, moved = false, down = false;
+        node.addEventListener("pointerdown", (e) => {
+          if (mobile() || e.button !== 0) return;
+          down = true; moved = false; sx = e.clientX; sy = e.clientY;
+          ox = parseFloat(node.style.getPropertyValue("--dx")) || 0;
+          oy = parseFloat(node.style.getPropertyValue("--dy")) || 0;
+          node.setPointerCapture(e.pointerId);
+        });
+        node.addEventListener("pointermove", (e) => {
+          if (!down) return;
+          const dx = e.clientX - sx, dy = e.clientY - sy;
+          if (!moved && Math.hypot(dx, dy) < 5) return;
+          moved = true;
+          node.classList.add("dragging");
+          node.style.setProperty("--dx", `${ox + dx}px`);
+          node.style.setProperty("--dy", `${oy + dy}px`);
+          layout();
+        });
+        const end = () => { down = false; node.classList.remove("dragging"); };
+        node.addEventListener("pointerup", end);
+        node.addEventListener("pointercancel", end);
+        node.addEventListener("click", (e) => { if (moved) { e.preventDefault(); moved = false; } });
+        node.addEventListener("dragstart", (e) => e.preventDefault());
+      });
+    }
+    window.addEventListener("resize", layout);
+    if ("ResizeObserver" in window) {
+      const ro = new ResizeObserver(() => layout());
+      [graph, core, ...nodes].forEach((el) => ro.observe(el));
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+    layout();
   }
+
+  /* ---------------- Card tilt ---------------- */
   function initTilt() {
     $$("[data-tilt]").forEach((el) => {
       if (finePointer && !reduceMotion) {
@@ -524,8 +642,8 @@
   safe("language", initLanguage);
   safe("name", initNameWeight);
   safe("field", initField);
+  safe("graph", initGraph);
   safe("cursor", initCursor);
-  safe("magnetic", initMagnetic);
   safe("tilt", initTilt);
   safe("timeline", initTimeline);
   safe("reveal", initReveal);
