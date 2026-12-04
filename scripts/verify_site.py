@@ -232,9 +232,12 @@ class TraceSiteChecks(unittest.TestCase):
 
     # --- Iteration 3.3: sections show data instead of text rows -----------
     def test_35_sections_visualise_real_data(self) -> None:
-        # /about: stack as layers client → server → data, ai and ops as rails
-        self.assertEqual(3, HTML.count('<div class="layer">'))
-        self.assertEqual(2, HTML.count('<div class="rail">'))
+        # /about: the stack as a skill tree (3.4): one root, every other node names a real parent
+        self.assertEqual(1, HTML.count('class="tnode troot"'))
+        parents = re.findall(r'data-parent="([a-z0-9]+)"', HTML)
+        ids = set(re.findall(r'data-tid="([a-z0-9]+)"', HTML))
+        self.assertGreaterEqual(len(parents), 15)
+        self.assertTrue(set(parents) <= ids)
         # /work: every description sits behind a native <details> (works without JS)
         self.assertEqual(4, HTML.count('<details class="ep-more">'))
         # /beyond: real numbers, six hobby icons, CEFR levels from the CV
@@ -247,6 +250,19 @@ class TraceSiteChecks(unittest.TestCase):
         self.assertIn('<span class="stop-when mono">2028</span>', HTML)
         self.assertNotIn('class="procs', HTML)
         self.assertNotIn('class="queue', HTML)
+
+    # --- Iteration 3.4: player card + free-throw mini-game ------------------
+    def test_36_player_card_and_hoop_game(self) -> None:
+        self.assertIn('data-i18n="hero.p1"', HTML)
+        self.assertIn('data-since="2022"', HTML)
+        self.assertIn('<dialog class="hoop" id="hoop"', HTML)
+        self.assertIn('aria-haspopup="dialog"', HTML)
+        self.assertIn('safe("hoop", initHoop)', APP)
+        self.assertIn('safe("xp", initXp)', APP)
+        for key in ("hoop.ready", "hoop.swish", "hoop.bucket", "hoop.rimout", "hoop.airball"):
+            self.assertEqual(3, I18N.count(f'"{key}":'), key)
+        self.assertIn("free-throw streak", HTML)  # privacy text names the second localStorage value
+        self.assertIn("--display:", CSS)
 
     def test_34_request_completed_uses_real_time(self) -> None:
         self.assertIn('id="reqDone"', HTML)

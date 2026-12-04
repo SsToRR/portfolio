@@ -1,11 +1,11 @@
-Miras Ibrayev — portfolio (TSIS #01, release v1.0, iteration 3.3 "Trace")
+Miras Ibrayev — portfolio (TSIS #01, release v1.0.2, iteration 3.4 "Trace")
 
 Public HTTPS URL: https://ibrayev-miras.vercel.app/
 Language deep links: https://ibrayev-miras.vercel.app/?lang=kk · https://ibrayev-miras.vercel.app/?lang=ru · https://ibrayev-miras.vercel.app/?lang=en
 Hosting: Vercel, free Hobby plan, free vercel.app subdomain over HTTPS; nothing was bought.
 Hosting note: the brief asks for InfinityFree; it did not work for me, so the site is on Vercel instead (recorded as a deviation in the report).
 Launch date: 5 December 2026 (Asia/Almaty)
-Release tag: v1.0.1 (v1.0 plus the roadmap alignment fix)
+Release tag: v1.0.2 (iteration 3.4; earlier tags v1.0 and v1.0.1)
 Final commit: f7ceff4 (tag v1.0.1) — https://github.com/SsToRR/portfolio
 Site files last changed in commit 8992971 (roadmap alignment fix); the footer of the live site shows the commit it was deployed from.
 Login / test credentials: none — the site has no login, accounts or forms.
@@ -21,18 +21,18 @@ Local preview
 2. Open http://localhost:8765  (deep links: ?lang=kk, ?lang=ru)
 
 Demo script (about 3 minutes)
-1. Home = service graph. Hover a node (its edge and number light up), drag a node (edges follow), click a node to open its section. Click the empty grid to run a real breadth-first search; click it fast more than 6 times in 3 s to hit the "429 Too Many Requests" rate limiter.
-2. Press "inject a failure" (top row): one service goes down (503), traffic reroutes, it recovers; the incident line shows the real measured MTTR.
-3. Switch ҚАЗ / РУС / ENG in the top bar: text re-transcribes, the page title and <html lang> change, the choice persists after reload.
-4. Scroll: the spine carries the request down the page, each section header lights up as it is reached. On desktop the slim trace rail on the right expands on hover; on mobile use Menu (Escape closes it).
-5. Press X (or the x-ray button): every component is outlined and labelled with the file and function that implement it. Press X again or Escape to close.
-6. About: the tech stack is drawn as layers (client → server → data) with a packet running down them; AI and ops are side rails.
-7. Projects: four endpoints with pipeline and response headers (numbers from the CV); "+ details" opens each story.
-8. Experience: click a bar or use the arrow keys to open each role; "project details → /work" links back.
-9. Education: switch semester tabs (arrow keys work); the SQL query follows; Fall 2026 is marked in progress.
-10. Beyond code: audience counters (800+, 1,300+), hover the hobby icons (each moves differently), languages on the CEFR scale.
-11. Next: roadmap now → 2028 (KBTU graduation) → open roles.
-12. Contact: the response line says "request completed in N s" (your real reading time). Copy the email (feedback toast in your language), open GitHub or LinkedIn, read privacy.txt.
+1. Home = service graph around the Player 1 card (XP bar counted from 2022). Hover a pill (its edge lights up), drag it (edges follow), click it to open its section. Click the empty grid to run a real breadth-first search; click it more than 6 times in 3 s to hit the "429 Too Many Requests" rate limiter.
+2. Press "inject a failure": one service goes down (503), traffic reroutes, it recovers; the incident line shows the real measured MTTR.
+3. Press the ball in the top bar: free throws. Drag back from the ball and release (or arrows + Space). A basket is 200/201, a miss 409/404; the best streak is saved. Escape closes.
+4. Switch ҚАЗ / РУС / ENG: text re-transcribes, the page title and <html lang> change, the choice persists after reload.
+5. Scroll: the spine carries the request down the page; on desktop the slim trace rail on the right expands on hover; on mobile use Menu.
+6. Press X (x-ray): every component is labelled with the file and function that implements it. X or Escape closes.
+7. About: the skill tree — hover a tool (e.g. Kubernetes) and its path back to "Algorithms & data structures" lights up.
+8. Projects: Arqa CC first with its backend features; the other projects lead with their numbers; "+ details" opens each story.
+9. Experience: ◀ ▶ (or arrow keys) switch the role card; clicking a timeline bar does the same.
+10. Education: school logos; switch semester tabs and the SQL query follows.
+11. Beyond code: counters, hobby slots (hover), languages with greetings on the CEFR scale. Next: roadmap now → 2028 → open roles.
+12. Contact: "request completed in N s" (your real reading time), Copy email (toast in your language), GitHub, LinkedIn, "restart from GET /".
 13. Footer: real page load time and the build commit hash.
 
 Deploy

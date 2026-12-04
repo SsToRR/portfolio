@@ -214,6 +214,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted B1–B4; rejected the alternative of a second graph in /beyond (it would repeat the hero). Evidence: `dist/`, tests T3-37 … T3-41, screenshots in `docs/screenshots/`.
 
+### AI-26 - "Make it unique like hers, not a copy": identity pass, iteration 3.4 (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompts:** “This is my gf's website… niche, clean, aesthetic and unique… Not to copy her idea… How can we do it like that?”, “no, not ski trail map bro… redesign it a little bit… add something related to programming, gaming, basketball”, then section-by-section feedback (home overwhelming, /about icons like GitHub READMEs, Arqa CC first, role switching like in video games, school logos, /beyond plain, rename 200 OK, a NeetCode-like tree, “remove text… without [which a] person could intuitively understand”) and “push it”.
+
+**Outcome summary:** The agent screenshotted both sites, explained what makes hers work (one personal world, one strong typeface, two colours, hand-made art, theme in the copy) and warned that she is in the same course, so the site must borrow the approach, not the look (no pixel art, pink or terminal theme). After I rejected its ski-map concept it offered options; I chose the Player 1 card, the free-throw game and a warm palette refresh, then the section changes. It placed the tree in /about as a skill tree with logos, used Simple Icons (CC0) and drew the missing ones, used my logos for KBTU and the school and updated the privacy text, and found four layout defects in its own screenshot review (T3-49).
+
+**My evaluation:** Accepted, except a running character in /experience (I preferred a role card) and the ski-map concept. I supplied the Arqa CC feature list and the logos; no numbers were invented (the API card says “many endpoints”). Evidence: `dist/`, tests T3-46 … T3-49, `docs/07-design-audit.md` B6.
+
 ## Decisions on AI suggestions
 
 ### Accepted

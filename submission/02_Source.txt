@@ -1,7 +1,7 @@
 Source repository: https://github.com/SsToRR/portfolio
 Remote: https://github.com/SsToRR/portfolio.git
 Branch: main
-Release tag: v1.0.1
+Release tag: v1.0.2
 Live site: https://ibrayev-miras.vercel.app/ (Vercel; deployed from this repository)
 The latest commit on main contains the submitted site and assignment package. Git history records its development and review revisions.
 

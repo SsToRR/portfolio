@@ -1,6 +1,6 @@
 # Test plan, traceability and results
 
-**Current release under test:** iteration 3.3 ("Trace"), 5 December 2026 (Asia/Almaty).
+**Current release under test:** iteration 3.4 ("Trace", `v1.0.2`), 5 December 2026 (Asia/Almaty).
 **Who ran the tests:** Claude Code (Opus 5.5), driving Chrome, Firefox and WebKit through Playwright; results checked by Miras.
 **Commands:**
 - `python3 scripts/verify_site.py`: 35 structural checks (V-01 … V-35)
@@ -58,7 +58,8 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | 15 | Keyboard-operable widgets | 32 | Hero hint removed; calmer project cards |
 | 16 | Touch targets; cursor only for fine pointers | 33 | Rail, headline scale, orange discipline |
 | 17 | Split hero name keeps its accessible label | 34 | "Request completed" uses real time |
-|  |  | 35 | Iteration 3.3: layers, details, counters, icons, CEFR, roadmap |
+|  |  | 35 | Iteration 3.3/3.4: skill tree, details, counters, icons, CEFR, roadmap |
+|  |  | 36 | Iteration 3.4: player card, XP, free-throw dialog, privacy text |
 
 ## Iteration 3.2 compliance run (4 Dec 2026, `scripts/browser_extra_check.py` and runtime scan)
 
@@ -81,6 +82,10 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | T3-39 | Runtime scan of the new sections: only names and numbers identical across EN/KK/RU | Playwright DOM diff | Pass |
 | T3-40 | Project `details` opens with Enter and shows the translated text (RU) | Playwright keyboard | Pass |
 | T3-41 | Visual review EN/KK 1440px, RU/KK 390px | Screenshots | Fail (KK "ана тілі" wrapped; mobile bars misaligned) → fixed → Pass |
+| T3-46 | Iteration 3.4 structure: skill tree parents exist, player card, hoop dialog, runtime strings in 3 locales (V-35, V-36) | `verify_site.py` | Pass (36/36) |
+| T3-47 | Iteration 3.4 in 3 languages × desktop/mobile: no JS errors, no overflow; keyboard, reduced motion, no-JS, 3 engines | `browser_check.py`, `browser_extra_check.py` | Pass; 11/11 |
+| T3-48 | Free throws: keyboard shots at 10 power levels ×3; Escape closes; mobile tap opens | Playwright | Pass: 200, 201, 404 and 409 all reached; 10/25 made |
+| T3-49 | Visual review of every section EN 1440px and KK 390px | Screenshots | Fail (Redis chip double border; DapMeet numbers overlapped; "800 +" gap; email wrapped on phone) → fixed → Pass |
 | T3-45 | Roadmap dots sit on the track (owner report: dots below the line) | Playwright: dot centre − track centre at 1265px RU, 1440px KK, 390px EN | Fail (≈7px below; label height varied) → fixed label row height → Pass (0px, 0px, 0px) |
 | T3-42 | Deployed site https://ibrayev-miras.vercel.app/ (build `8992971`): HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, fragment links, HTTPS external links, real build stamp | `scripts/live_check.py` | Pass (27/27) |
 | T3-43 | Deployed site: 3 languages × desktop/mobile, no JS errors or overflow, timeline shows one card | `browser_check.py` against the public URL | Pass |

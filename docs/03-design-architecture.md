@@ -226,6 +226,20 @@ sequenceDiagram
 
 Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.
 
+### Iteration 3.4 — personal identity and calmer sections (5 Dec 2026)
+
+Owner feedback: make the site feel as personal as a "niche, clean, unique" portfolio without copying anyone, add programming, gaming and basketball, and cut what is overwhelming. Changes (all labels in EN/KK/RU, no invented facts or numbers):
+- **Look:** warm "hardwood at night" neutrals, basketball orange accent, Unbounded (variable, Kazakh Cyrillic) for the name and headings; counters use it too instead of the pixel face.
+- **Home:** the eight graph nodes are icon pills without subtitles or numbered edge labels; "inject a failure" is a quiet text button. The core card is a **Player 1** card with an XP bar computed from 2022 (`initXp`).
+- **Free throws:** a mini-game in a `<dialog>` (ball button in the top bar): drag-and-release or arrows + Space; outcomes are HTTP statuses (200 swish, 201 bucket, 409 rattled out, 404 airball); best streak in `localStorage` (privacy text updated).
+- **/about:** the layer diagram became a NeetCode-style **skill tree** (root → five branches → tools) with logos; edges are drawn by `initTree` and hovering a node lights its path to the root; on phones it is an indented list.
+- **/work:** Arqa CC first as a featured card with its backend features (registration/OTP, auth, roles, payments, integrations, AI agent, REST API, databases, DevOps) and an animated phone sketch; other projects lead with big numbers.
+- **/experience:** the detail is a role card with company badge, tech chips and ◀ ▶ buttons (also ←/→ keys).
+- **/education:** KBTU and school logos supplied by me, on white tiles.
+- **/beyond:** platform icons on the counters, hobbies as coloured inventory slots, greeting bubbles next to languages.
+- **/contact:** renamed from "200 OK"; centred light block with the response line, open-to-work badge, big email and buttons, plus "restart from GET /".
+- **Reuse note:** technology logos are Simple Icons (CC0); OpenAI, LinkedIn, Vue and Playwright glyphs were drawn here because Simple Icons does not ship them.
+
 ### Iteration 3.3 — data instead of text rows (5 Dec 2026)
 
 Owner feedback: below the hero the page felt overwhelming, because almost every section was a headline plus rows of text. Changes (all facts unchanged, all labels in EN/KK/RU):

@@ -129,6 +129,7 @@ slides = [
          "3. Trace redesign for originality: service-graph home, timeline, SQL coursework, BFS field.",
          "3.1 Spine, chaos mode, rate limiter, x-ray, build stamp.  3.2 First-visitor design audit: 11 fixes.",
          "3.3 Data instead of text: stack diagram, hobby icons, CEFR bars, roadmap.  Launch: Vercel, v1.0.",
+         "3.4 Identity: Player 1 card, free-throw game, skill tree with logos, role card, Arqa CC featured.",
      ]},
     {"kicker": "Architecture", "title": "Static, dependency-free, resilient",
      "callouts": [
@@ -144,7 +145,7 @@ slides = [
      ]},
     {"kicker": "Quality", "title": "Tested, with limits stated",
      "body": [
-         "Every acceptance criterion traced to tests; 35 structural checks pass (scripts/verify_site.py).",
+         "Every acceptance criterion traced to tests; 36 structural checks pass (scripts/verify_site.py).",
          "Browser checks in Chromium, Firefox and WebKit: 3 languages, desktop and mobile, keyboard, reduced motion, blocked CDNs, no JavaScript.",
          "No forms, analytics, cookies or secrets; only the language choice is stored locally.",
          "Second-person test passed; KK/RU wording reviewed; live site checks 27/27 + 11/11.",
@@ -153,7 +154,7 @@ slides = [
      "body": [
          "Source: github.com/SsToRR/portfolio (main).",
          "Live: ibrayev-miras.vercel.app — Vercel, HTTPS, free (InfinityFree did not work for me).",
-         "Released as v1.0 on 5 Dec 2026; screenshots and evidence in the report.",
+         "Released on 5 Dec 2026 (v1.0 → v1.0.2); screenshots and evidence in the report.",
          "Next improvement: a printable one-page CV generated from the same content.",
      ]},
 ]

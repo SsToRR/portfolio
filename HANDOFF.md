@@ -2,7 +2,7 @@
 
 Written 4 Dec 2026 at the end of a Claude Code session (Opus 5.5) so a new session can continue without re-deriving anything.
 
-**DEADLINE: 6 December 2026, 23:59:59.** Status 5 Dec 2026: released (`v1.0`), iteration 3.3 live on Vercel. The course fails students whose sites are identical or very similar to another student's, so originality matters.
+**DEADLINE: 6 December 2026, 23:59:59.** Status 5 Dec 2026: released (`v1.0.2`), iteration 3.4 live on Vercel. The course fails students whose sites are identical or very similar to another student's, so originality matters.
 
 ---
 

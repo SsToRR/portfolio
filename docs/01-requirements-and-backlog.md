@@ -1,6 +1,6 @@
 # Requirements and delivery plan
 
-Current baseline: iteration 3.3 ("Trace"), released as `v1.0` on 5 December 2026. Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
+Current baseline: iteration 3.4 ("Trace"), released as `v1.0.2` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
 
 ## Product brief
 
@@ -100,6 +100,7 @@ Current baseline: iteration 3.3 ("Trace"), released as `v1.0` on 5 December 2026
 | 3.2 | 4 Dec 2026 | First-visitor design audit, 11 items (`docs/07-design-audit.md`); assignment compliance pass | Done |
 | 3.3 | 5 Dec 2026 | Owner feedback "overwhelming": stack as layer diagram, /beyond counters + icons + CEFR bars, /next roadmap, project details collapsed (`docs/07`, B1–B4) | Done |
 | 4 | 5 Dec 2026 | Launch: Vercel deploy, live checks (AC-13), screenshots, release tag `v1.0` | Done |
+| 3.4 | 5 Dec 2026 | Owner feedback "make it ours, less overwhelming": warm palette + Unbounded headings, Player 1 card with XP bar, free-throw mini-game, home pills, /about skill tree with logos, Arqa CC featured in /work, ◀ ▶ role card, school logos, /beyond inventory, centred /contact block, instruction text removed (`docs/07`, B6) | Done; released as `v1.0.2` |
 
 Open backlog (priority order):
 1. P1 — A printable one-page CV view generated from the same content (next improvement).

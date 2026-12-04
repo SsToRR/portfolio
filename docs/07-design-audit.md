@@ -111,3 +111,9 @@ Owner feedback after launch on Vercel: "don't you think it is overwhelming? … 
 ### B5. Roadmap dots below the line (owner report, 5 Dec 2026) ✅
 **Problem:** the track was drawn at a fixed 37px while each dot's position depended on the height of the label above it, so the dots sat about 7px below the line.
 **Decision / result:** Done. The label row has a fixed 20px height and the track is drawn at `--track-y` through the dots' centres; measured offset 0px at 1265px, 1440px and on mobile (T3-45).
+
+### B6. "Make it ours" — identity pass, iteration 3.4 (owner request, 5 Dec 2026) ✅
+**Problem:** the site looked like a generic dark developer template and the first screen was crowded (9 boxes, 3 lines each, 8 numbered edges). Several sections explained how to use them instead of being obvious.
+**Decision / result:** Done; see `docs/03-design-architecture.md`, "Iteration 3.4". I rejected a ski-trail-map concept and a character that runs along the timeline (I preferred a role card). Kept from the old design: the service graph, spine, trace rail, SQL console and the "request → 200 OK" story.
+**Verification (local, 5 Dec 2026):** `verify_site.py` 36/36; `browser_check.py` pass; `browser_extra_check.py` 11/11; 30 scripted free throws produced every outcome (10/25 made).
+

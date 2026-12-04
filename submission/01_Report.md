@@ -8,9 +8,9 @@
 
 **Report date:** 5 December 2026 (Asia/Almaty)
 
-**Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.3 (4–5 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
+**Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.4 (4–5 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
 
-**Project status:** Released as `v1.0` (iteration 3.3, "Trace") at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. Teacher checkpoint feedback has not been received, so none is claimed.
+**Project status:** Released as `v1.0.2` (iteration 3.4, "Trace"; first release `v1.0`) at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. Teacher checkpoint feedback has not been received, so none is claimed.
 
 **Hosting deviation:** TSIS #01 asks for an InfinityFree free subdomain. InfinityFree did not work for me, so I host the site on Vercel's free Hobby plan instead, on a free `vercel.app` subdomain with HTTPS; nothing was bought. This differs from the brief and is recorded as a hosting limitation.
 
@@ -46,13 +46,15 @@ Content comes from my CV and details I supplied (see `docs/02-content-privacy.md
 
 **Iteration 3.3: data instead of text rows.** After launch I felt the lower sections were overwhelming: almost every one was a headline and rows of text. Now the tech stack is drawn as an architecture (client → server → data, with AI and ops as cross-cutting rails), my teaching and creator audiences are counters, hobbies are six original line icons that each move differently on hover, languages sit on the real CEFR scale, future plans are a roadmap to my 2028 graduation, and project stories open from a "details" button so the cards lead with the pipeline and numbers. I rejected an idea to show "time per hobby" because those numbers would be invented.
 
+**Iteration 3.4: making it mine.** The site still looked like a generic dark developer template, and the first screen was crowded. I kept the concept but gave it a personal identity: warm colours with basketball orange, a distinctive heading font, a **Player 1** card with an XP bar counted from 2022, and a hidden free-throws mini-game where a basket is `200 OK` and an airball is `404`. The home graph became small icon pills; /about became a NeetCode-style skill tree with technology logos; Arqa CC, my current job, leads /work with its real backend features; /experience became a game-style role card with ◀ ▶; the school logos, coloured hobby slots and a centred contact block followed, and instruction text that a visitor does not need was removed. I rejected a ski-map concept and a running character, and kept the design away from my classmate's pixel/terminal style.
+
 **Architecture.** `index.html` holds structure and English copy with `data-i18n` keys; `i18n.js` holds the Kazakh and Russian dictionaries and coursework data; `styles.css` holds tokens, layout and the reduced-motion path; `app.js` holds independent modules wrapped in a `safe()` guard so one failure cannot break the page. The sitemap, desktop and mobile wireframes, the language-switch sequence diagram and the component diagram (Mermaid source), with eight design decisions and their trade-offs, are in Appendix C.
 
 **Key trade-offs.** (1) A graph and trace-waterfall navigation are original but less conventional, so every node and span also carries a plain translated label, and on phones the graph becomes a tree and the waterfall a normal menu. (2) A 2D canvas replaced WebGL: simpler, renders only on demand, and cannot fail on GPUs without WebGL, at the cost of 3D depth. (3) I avoided every signature idea of the site I took inspiration from (damir.top: terminal framing, shell-command links, numbered comment headers, bracketed links, uptime counter).
 
 ## 4. Implementation and quality evidence
 
-- `python3 scripts/verify_site.py`: 35 structural checks pass, covering semantics, fragment links, Kazakh and Russian coverage of every key, CV facts and dates, safe external links, no forms, trackers or secrets, reduced motion, keyboard widgets and breakpoints.
+- `python3 scripts/verify_site.py`: 36 structural checks pass, covering semantics, fragment links, Kazakh and Russian coverage of every key, CV facts and dates, safe external links, no forms, trackers or secrets, reduced motion, keyboard widgets and breakpoints.
 - `scripts/browser_check.py` (Playwright with Chrome): all three languages at 1440×900 and 390×844 set the correct `<html lang>`, produce no JavaScript errors and no horizontal overflow.
 - `scripts/browser_extra_check.py`: keyboard operation (skip link, course tabs, timeline, Menu with Escape), reduced motion, copy feedback in Russian, error handling (font CDNs blocked, JavaScript disabled) and cross-browser runs in Chromium, Firefox and WebKit: 11/11 pass.
 - A runtime scan compared every visible string, label and metadata value in EN, KK and RU and found 10 untranslated strings, which were then translated (T3-34).
@@ -73,8 +75,8 @@ This is my own evidence-based review, not teacher feedback.
 | 1 - Requirements | 12 FR, 10 NFR, 10 user stories, AC-01…AC-14, risks, backlog | Prepared; teacher review not recorded |
 | 2 - Design | Sitemap, desktop/mobile wireframes, Mermaid sequence and component diagrams, 8 decisions | Prepared; teacher review not recorded |
 | 3 - Prototype | Iteration 3.2 running locally, repository structure, identified risks | Done locally |
-| 4 - Quality | Traceability for every AC, 35 structural checks, browser checks in 3 languages and 3 engines, security review, AI review with accepted, corrected and rejected findings | Done; second-person test reported good |
-| 5 - Launch | https://ibrayev-miras.vercel.app/, live checks, screenshots, tag `v1.0` | Done; teacher review not recorded |
+| 4 - Quality | Traceability for every AC, 36 structural checks, browser checks in 3 languages and 3 engines, security review, AI review with accepted, corrected and rejected findings | Done; second-person test reported good |
+| 5 - Launch | https://ibrayev-miras.vercel.app/, live checks, screenshots, tags `v1.0` → `v1.0.2` | Done; teacher review not recorded |
 
 ## 6. Launch evidence and remaining limitations
 
@@ -85,7 +87,7 @@ This is my own evidence-based review, not teacher feedback.
 | Public HTTPS URL | https://ibrayev-miras.vercel.app/ |
 | Hosting | Vercel, free Hobby plan, free `vercel.app` subdomain; redeploys from GitHub on every push to `main` |
 | Launch date | 5 December 2026 (first deploy 4 December, final design 5 December) |
-| Release | git tag `v1.0` (launch), then `v1.0.1` (roadmap alignment fix after my own review); the final commit identifier is recorded in `04_Demo.txt` |
+| Release | git tag `v1.0` (launch), then `v1.0.1` (roadmap alignment fix) and `v1.0.2` (iteration 3.4); the final commit identifier is recorded in `04_Demo.txt` |
 | Source | https://github.com/SsToRR/portfolio (branch `main`) |
 | Live checks | Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `8992971`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit. |
 
