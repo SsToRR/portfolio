@@ -6,8 +6,9 @@
 - `python3 scripts/verify_site.py`: 35 structural checks (V-01 … V-35)
 - `python3 scripts/browser_check.py`: 3 languages × desktop/mobile
 - `python3 scripts/browser_extra_check.py`: keyboard, reduced motion, copy, error handling, cross-browser (T3-26 … T3-33)
+- `python3 scripts/live_check.py https://ibrayev-miras.vercel.app/ docs/screenshots`: deployed-site checks and launch screenshots (AC-13)
 
-**Summary:** 35/35 structural checks pass; every executed browser check passes. Not yet done: the deployed-site checks (AC-13), listed under "Pending" below and not claimed.
+**Summary:** 35/35 structural checks pass; every executed browser check passes, locally and on the public HTTPS URL https://ibrayev-miras.vercel.app/ (AC-13, T3-42 … T3-44).
 
 ## Acceptance-criteria traceability
 
@@ -27,12 +28,12 @@ Every acceptance criterion from `docs/01-requirements-and-backlog.md` maps to at
 | AC-10 X-ray labels components with real functions | FR-10 | V-28, T3-17 | Pass |
 | AC-11 Packaged footer shows the commit hash | FR-11 | V-30, T3-35 | Pass |
 | AC-12 Privacy note accurate; no phone, address, grades or documents | FR-09, NFR-06 | V-19, V-20 | Pass |
-| AC-13 Public HTTPS URL (GitHub Pages): all languages, sections and assets load | NFR-08 | — | **Pending deployment** |
+| AC-13 Public HTTPS URL (Vercel): all languages, sections and assets load | NFR-08 | T3-42, T3-43, T3-44 | Pass |
 | AC-14 Readable when font CDNs fail or JavaScript is off | NFR-05, FR-10 | V-21, T3-31, T3-32 | Pass |
 | Compatibility across engines | NFR-10 | T3-33 (Chromium, Firefox, WebKit) | Pass |
 | Maintainability: separated content, style and behaviour | NFR-04 | V-21, V-25 | Pass |
 
-Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-26, T3-28); three-language switching (V-05…V-09, T3-03, T3-04, T3-34); responsive layouts (V-24, T3-02, T3-09, T3-33); links (V-03, V-18); forms (none exist by design, V-19 asserts that); accessibility (V-13…V-17, T3-26…T3-29); browser compatibility (T3-33); error handling (V-21, T3-31, T3-32); deployed-site checks (AC-13, pending).
+Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-26, T3-28); three-language switching (V-05…V-09, T3-03, T3-04, T3-34); responsive layouts (V-24, T3-02, T3-09, T3-33); links (V-03, V-18); forms (none exist by design, V-19 asserts that); accessibility (V-13…V-17, T3-26…T3-29); browser compatibility (T3-33); error handling (V-21, T3-31, T3-32); deployed-site checks (AC-13: T3-42 … T3-44).
 
 ## Structural checks (V-01 … V-35)
 
@@ -80,12 +81,15 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | T3-39 | Runtime scan of the new sections: only names and numbers identical across EN/KK/RU | Playwright DOM diff | Pass |
 | T3-40 | Project `details` opens with Enter and shows the translated text (RU) | Playwright keyboard | Pass |
 | T3-41 | Visual review EN/KK 1440px, RU/KK 390px | Screenshots | Fail (KK "ана тілі" wrapped; mobile bars misaligned) → fixed → Pass |
+| T3-42 | Deployed site https://ibrayev-miras.vercel.app/ (build `5ad8f2f`): HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, fragment links, HTTPS external links, real build stamp | `scripts/live_check.py` | Pass (27/27) |
+| T3-43 | Deployed site: 3 languages × desktop/mobile, no JS errors or overflow, timeline shows one card | `browser_check.py` against the public URL | Pass |
+| T3-44 | Deployed site: keyboard, reduced motion, copy, blocked CDNs, no JavaScript, Chromium/Firefox/WebKit | `browser_extra_check.py` against the public URL | Pass (11/11) |
 
 ## Security and dependability review
 
 | Area | Finding |
 |---|---|
-| HTTPS | GitHub Pages serves HTTPS; pending deployment (AC-13). The site loads its fonts only over `https://`. |
+| HTTPS | Vercel serves the site over HTTPS and redirects plain HTTP to HTTPS (T3-42). The site loads its fonts only over `https://`. |
 | Input validation | The site accepts no user input: no forms, no query parameters except `?lang=`, which is checked against an allow-list (`SITE.languages.includes`). |
 | Secret handling | No keys, tokens or passwords in the source (V-19); the demo file contains none. |
 | Authentication | None, by design; no private content exists. |
@@ -94,9 +98,8 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | Third parties | Google Fonts and the Medeo CDN only; no analytics or cookies; external links use `noopener noreferrer`. |
 | Backup of source | Git history on GitHub (`SsToRR/portfolio`) plus the release zip in `submission/`. |
 
-## Pending
+## Open items
 
-- **AC-13 deployed-site checks:** after GitHub Pages is enabled, open the HTTPS URL on desktop and phone, check each language, section and asset, and take screenshots.
 - Teacher checkpoint feedback: not supplied.
 
 ## Manual review by people (reported by Miras, 4 Dec 2026)

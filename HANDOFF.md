@@ -2,7 +2,7 @@
 
 Written 4 Dec 2026 at the end of a Claude Code session (Opus 5.5) so a new session can continue without re-deriving anything.
 
-**DEADLINE: 6 December 2026, 23:59:59.** The course fails students whose sites are identical or very similar to another student's, so originality matters.
+**DEADLINE: 6 December 2026, 23:59:59.** Status 5 Dec 2026: released (`v1.0`), iteration 3.3 live on Vercel. The course fails students whose sites are identical or very similar to another student's, so originality matters.
 
 ---
 
@@ -203,9 +203,7 @@ Other ideas offered:
 
 1. Done 4 Dec: Miras approved the KK/RU wording.
 2. Done 4 Dec: Miras reported the second-person test went well (no notes recorded).
-3. **Hosting: GitHub Pages** (Miras's decision, 4 Dec 2026; InfinityFree did not work, recorded as a deviation from the brief). `.github/workflows/pages.yml` deploys `dist/` on push. Old InfinityFree notes:
-   - Miras creates the account and free subdomain, then uploads the contents of `submission/portfolio-static-upload.zip` to `htdocs` and uses the HTTPS address.
-   - Then: test every language, route and asset live; take screenshots; tag the release (`git tag v1.0`); write the URL, final commit and date into `submission/04_Demo.txt`; re-render the PDFs; push.
+3. **Hosting: Vercel** (Miras's decision; InfinityFree did not work, GitHub Pages needed a public repo). Live at https://ibrayev-miras.vercel.app/, redeploys on every push to `main` via `vercel.json`. Launched and tagged `v1.0` on 5 Dec 2026; live checks: `scripts/live_check.py` (27/27), screenshots in `docs/screenshots/`.
 4. Name the iteration 1–2 AI tool in `submission/01_Report.md` ("Vibe-coding platform" line); full AI transcripts could not be exported automatically (permission check), so attach a conversation export if the assessor requires one.
 5. `05_presentation.pptx` has not been visually checked (no PowerPoint or LibreOffice here). Miras should open it once.
 6. After any new feature, update `docs/04-ai-evidence.md` (next entry is **AI-23**), `docs/05-testing.md` (next row **T3-36**), the traceability table in `docs/05`, `docs/03-design-architecture.md` and `submission/01_Report.md`, then regenerate the outputs.

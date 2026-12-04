@@ -1,6 +1,7 @@
 import CoreGraphics
 import CoreText
 import Foundation
+import ImageIO
 
 struct Block {
     let text: String
@@ -56,6 +57,18 @@ func parseMarkdown(_ markdown: String) -> [Block] {
             flushParagraph()
             let depth = line.prefix(while: { $0 == "#" }).count
             blocks.append(Block(text: plainMarkdown(String(line.dropFirst(depth + 1))), style: "h\(min(depth, 3))"))
+        } else if line.hasPrefix("![") {
+            // One or more images on a line: drawn side by side, scaled to fit. Text = "caption\tpath" per image, joined by "\n".
+            flushParagraph()
+            let pattern = #"!\[([^\]]*)\]\(([^)]+)\)"#
+            let regex = try! NSRegularExpression(pattern: pattern)
+            let range = NSRange(line.startIndex..<line.endIndex, in: line)
+            let items = regex.matches(in: line, range: range).map { m -> String in
+                let caption = String(line[Range(m.range(at: 1), in: line)!])
+                let path = String(line[Range(m.range(at: 2), in: line)!])
+                return caption + "\t" + path
+            }
+            blocks.append(Block(text: items.joined(separator: "\n"), style: "image"))
         } else if line.hasPrefix("|"), line.hasSuffix("|") {
             flushParagraph()
             if line.contains("---") { continue }
@@ -132,7 +145,7 @@ func finishPage() {
     context.move(to: CGPoint(x: left, y: 34))
     context.addLine(to: CGPoint(x: pageWidth - right, y: 34))
     context.strokePath()
-    drawSingleLine("SOFTWARE ENGINEERING PORTFOLIO  •  TSIS #01  •  4 DECEMBER 2026", x: left, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
+    drawSingleLine("SOFTWARE ENGINEERING PORTFOLIO  •  TSIS #01  •  5 DECEMBER 2026", x: left, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
     drawSingleLine("PAGE \(pageNumber)", x: pageWidth - right - 42, top: pageHeight - 26, size: 7.2, font: "HelveticaNeue", foreground: dim)
     context.endPDFPage()
 }
@@ -155,6 +168,51 @@ for (index, block) in blocks.enumerated() {
     if block.style == "pagebreak" {
         finishPage()
         startPage()
+        continue
+    }
+    if block.style == "image" {
+        let items = block.text.components(separatedBy: "\n").map { $0.components(separatedBy: "\t") }
+        let gap: CGFloat = 10
+        let maxHeight: CGFloat = 300
+        let images: [(CGImage, String)] = items.compactMap { item in
+            let url = URL(fileURLWithPath: item[1])
+            guard let src = CGImageSourceCreateWithURL(url as CFURL, nil),
+                  let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else {
+                FileHandle.standardError.write("missing image \(item[1])\n".data(using: .utf8)!)
+                return nil
+            }
+            return (img, item[0])
+        }
+        if images.isEmpty { continue }
+        let slot = (contentWidth - gap * CGFloat(images.count - 1)) / CGFloat(images.count)
+        var sizes: [CGSize] = images.map { (img, _) in
+            let ratio = CGFloat(img.height) / CGFloat(img.width)
+            return CGSize(width: slot, height: slot * ratio)
+        }
+        let tallest = sizes.map { $0.height }.max()!
+        if tallest > maxHeight {
+            let k = maxHeight / tallest
+            sizes = sizes.map { CGSize(width: $0.width * k, height: $0.height * k) }
+        }
+        let rowHeight = sizes.map { $0.height }.max()!
+        let captionHeight: CGFloat = 14
+        if cursorY + rowHeight + captionHeight + 8 > pageHeight - bottomMargin {
+            finishPage()
+            startPage()
+        }
+        cursorY += 4
+        var x = left
+        for (i, (img, caption)) in images.enumerated() {
+            let size = sizes[i]
+            let rect = CGRect(x: x, y: pageHeight - cursorY - size.height, width: size.width, height: size.height)
+            context.draw(img, in: rect)
+            context.setStrokeColor(rule)
+            context.setLineWidth(0.5)
+            context.stroke(rect)
+            drawSingleLine(caption, x: x, top: cursorY + rowHeight + 3, size: 7, font: "HelveticaNeue", foreground: muted)
+            x += size.width + gap
+        }
+        cursorY += rowHeight + captionHeight + 6
         continue
     }
     let style = metrics(for: block.style)

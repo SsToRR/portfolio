@@ -6,13 +6,13 @@
 
 **Role shown on my site:** Full-stack software engineer
 
-**Report date:** 4 December 2026 (Asia/Almaty)
+**Report date:** 5 December 2026 (Asia/Almaty)
 
-**Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.2 (4 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
+**Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.3 (4–5 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
 
-**Project status:** Iteration 3.2 ("Trace") is built, tested locally in Chrome, Firefox and WebKit, tested by another person, and committed to GitHub. The GitHub Pages deployment, the deployed-site checks and teacher checkpoint feedback are still pending and are not claimed here.
+**Project status:** Released as `v1.0` (iteration 3.3, "Trace") at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. Teacher checkpoint feedback has not been received, so none is claimed.
 
-**Hosting deviation:** TSIS #01 asks for an InfinityFree free subdomain. InfinityFree did not work for me, so I am hosting the site on GitHub Pages instead, which is also free, needs no purchased domain and serves HTTPS. This differs from the brief and is recorded as a hosting limitation.
+**Hosting deviation:** TSIS #01 asks for an InfinityFree free subdomain. InfinityFree did not work for me, so I host the site on Vercel's free Hobby plan instead, on a free `vercel.app` subdomain with HTTPS; nothing was bought. This differs from the brief and is recorded as a hosting limitation.
 
 **Contents:** sections 1–7 are the report. The appendices reproduce the full engineering records: A requirements, user stories and backlog; B content, privacy and ethics; C design, UML diagrams and decisions; D traceability, tests and security review; E design-audit log.
 
@@ -20,7 +20,7 @@
 
 The site introduces me to recruiters, engineering teams, collaborators and my course assessor in Kazakh, Russian and English. It must show who I am and what I build, then give a clear route to the evidence: projects, experience, education, achievements, interests, future plans and contact.
 
-Scope: a dependency-free static site (HTML, CSS, JavaScript) hosted for free over HTTPS (GitHub Pages; see the hosting deviation above). Out of scope: accounts and authentication, analytics, contact forms, a backend, paid hosting and private identifiers (phone, address, grades, documents).
+Scope: a dependency-free static site (HTML, CSS, JavaScript) hosted for free over HTTPS (Vercel; see the hosting deviation above). Out of scope: accounts and authentication, analytics, contact forms, a backend, paid hosting and private identifiers (phone, address, grades, documents).
 
 ## 2. Requirements, planning and content decisions
 
@@ -44,17 +44,20 @@ Content comes from my CV and details I supplied (see `docs/02-content-privacy.md
 
 **Iteration 3.2: design audit.** I asked the AI agent to review the site as a first-time visitor. Its findings and each fix are tracked in `docs/07-design-audit.md`. Projects were the most overwhelming part, so each card now has a short description, a one-line data pipeline and always-visible numbers. The side navigation became a slim progress rail, headlines got calmer, and orange now marks only live things: the moving request, the current section and hover. The page also closes its own story: the `GET /miras` from the first screen gets its answer at the contact, `200 OK · request completed in N s`, measured from the visitor's real time on the page.
 
+**Iteration 3.3: data instead of text rows.** After launch I felt the lower sections were overwhelming: almost every one was a headline and rows of text. Now the tech stack is drawn as an architecture (client → server → data, with AI and ops as cross-cutting rails), my teaching and creator audiences are counters, hobbies are six original line icons that each move differently on hover, languages sit on the real CEFR scale, future plans are a roadmap to my 2028 graduation, and project stories open from a "details" button so the cards lead with the pipeline and numbers. I rejected an idea to show "time per hobby" because those numbers would be invented.
+
 **Architecture.** `index.html` holds structure and English copy with `data-i18n` keys; `i18n.js` holds the Kazakh and Russian dictionaries and coursework data; `styles.css` holds tokens, layout and the reduced-motion path; `app.js` holds independent modules wrapped in a `safe()` guard so one failure cannot break the page. The sitemap, desktop and mobile wireframes, the language-switch sequence diagram and the component diagram (Mermaid source), with eight design decisions and their trade-offs, are in Appendix C.
 
 **Key trade-offs.** (1) A graph and trace-waterfall navigation are original but less conventional, so every node and span also carries a plain translated label, and on phones the graph becomes a tree and the waterfall a normal menu. (2) A 2D canvas replaced WebGL: simpler, renders only on demand, and cannot fail on GPUs without WebGL, at the cost of 3D depth. (3) I avoided every signature idea of the site I took inspiration from (damir.top: terminal framing, shell-command links, numbered comment headers, bracketed links, uptime counter).
 
 ## 4. Implementation and quality evidence
 
-- `python3 scripts/verify_site.py`: 34 structural checks pass, covering semantics, fragment links, Kazakh and Russian coverage of every key, CV facts and dates, safe external links, no forms, trackers or secrets, reduced motion, keyboard widgets and breakpoints.
+- `python3 scripts/verify_site.py`: 35 structural checks pass, covering semantics, fragment links, Kazakh and Russian coverage of every key, CV facts and dates, safe external links, no forms, trackers or secrets, reduced motion, keyboard widgets and breakpoints.
 - `scripts/browser_check.py` (Playwright with Chrome): all three languages at 1440×900 and 390×844 set the correct `<html lang>`, produce no JavaScript errors and no horizontal overflow.
 - `scripts/browser_extra_check.py`: keyboard operation (skip link, course tabs, timeline, Menu with Escape), reduced motion, copy feedback in Russian, error handling (font CDNs blocked, JavaScript disabled) and cross-browser runs in Chromium, Firefox and WebKit: 11/11 pass.
 - A runtime scan compared every visible string, label and metadata value in EN, KK and RU and found 10 untranslated strings, which were then translated (T3-34).
-- Every acceptance criterion maps to executed tests in the traceability table (Appendix D), except AC-13 (the public URL), which waits for deployment.
+- Every acceptance criterion, including AC-13 (the public URL), maps to executed tests in the traceability table (Appendix D).
+- Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `5ad8f2f`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit.
 - Browser review by the AI agent with screenshots found and fixed four defects: all experience cards visible at once, a misaligned year axis, a cursor covering card text, and graph labels clipping into boxes. Dragging a node was verified not to trigger navigation. In iteration 3.1 it found that the background search had never actually run (the click filter matched `<main tabindex="-1">`), fixed it and added a regression test.
 - Accessibility: skip link, visible focus, semantic landmarks, one `h1`, decorative layers `aria-hidden`, keyboard-operable tabs and timeline (arrow keys), Escape closes the menu, 44px touch targets, and no custom cursor or heavy motion for touch or reduced-motion users.
 - Security and privacy: static site with no input, forms or secrets; external links use `noopener noreferrer`; only the language choice is stored locally.
@@ -70,12 +73,35 @@ This is my own evidence-based review, not teacher feedback.
 | 1 - Requirements | 12 FR, 10 NFR, 10 user stories, AC-01…AC-14, risks, backlog | Prepared; teacher review not recorded |
 | 2 - Design | Sitemap, desktop/mobile wireframes, Mermaid sequence and component diagrams, 8 decisions | Prepared; teacher review not recorded |
 | 3 - Prototype | Iteration 3.2 running locally, repository structure, identified risks | Done locally |
-| 4 - Quality | Traceability for every AC, 34 structural checks, browser checks in 3 languages and 3 engines, security review, AI review with accepted, corrected and rejected findings | Done; second-person test reported good |
-| 5 - Launch | GitHub Pages workflow ready | Pending deployment, live checks and screenshots |
+| 4 - Quality | Traceability for every AC, 35 structural checks, browser checks in 3 languages and 3 engines, security review, AI review with accepted, corrected and rejected findings | Done; second-person test reported good |
+| 5 - Launch | https://ibrayev-miras.vercel.app/, live checks, screenshots, tag `v1.0` | Done; teacher review not recorded |
 
 ## 6. Launch evidence and remaining limitations
 
-**Launch evidence:** not yet available. Once the site is deployed, this section will record the public HTTPS URL, launch date, final commit, release tag and screenshots, also kept in `04_Demo.txt`. Source: `https://github.com/SsToRR/portfolio` (branch `main`). **Hosting limitation:** the brief asks for InfinityFree, which did not work for me, so the site is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`; the expected address is `https://sstorr.github.io/portfolio/`. The InfinityFree upload archive (`submission/portfolio-static-upload.zip`) is still included. The deployment has not been checked yet, so no live URL is claimed. Remaining work: deploy, test every language, route and asset on the public HTTPS URL, take launch screenshots, tag the release and record the final commit in `04_Demo.txt`. Known limitations: fonts depend on Google Fonts and the Medeo CDN (system fallbacks exist); TikTok and Telegram are mentioned as text because I did not publish their handles.
+**Launch evidence**
+
+| Item | Value |
+|---|---|
+| Public HTTPS URL | https://ibrayev-miras.vercel.app/ |
+| Hosting | Vercel, free Hobby plan, free `vercel.app` subdomain; redeploys from GitHub on every push to `main` |
+| Launch date | 5 December 2026 (first deploy 4 December, final design 5 December) |
+| Release | git tag `v1.0`; the final commit identifier is recorded in `04_Demo.txt` |
+| Source | https://github.com/SsToRR/portfolio (branch `main`) |
+| Live checks | Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `5ad8f2f`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit. |
+
+Screenshots of the deployed site (taken by `scripts/live_check.py` and Playwright on 5 December 2026; files in `docs/screenshots/`):
+
+![Desktop, English](../docs/screenshots/desktop-en.png) ![Desktop, Kazakh](../docs/screenshots/desktop-kk.png)
+
+![Desktop, Russian](../docs/screenshots/desktop-ru.png) ![/beyond, desktop, English](../docs/screenshots/section-d-en-beyond.png)
+
+![Mobile, EN](../docs/screenshots/mobile-en.png) ![Mobile, KK](../docs/screenshots/mobile-kk.png) ![Mobile, RU](../docs/screenshots/mobile-ru.png) ![/beyond, mobile, RU](../docs/screenshots/section-m-ru-beyond.png)
+
+![/about stack diagram, EN](../docs/screenshots/section-d-en-about.png) ![/work, EN](../docs/screenshots/section-d-en-work.png)
+
+![/next roadmap, Kazakh](../docs/screenshots/section-d-kk-next.png)
+
+**Hosting limitation:** the brief asks for InfinityFree, which did not work for me, so the site runs on Vercel instead (free, HTTPS, nothing bought). The InfinityFree upload archive (`submission/portfolio-static-upload.zip`) is still included. **Known limitations:** fonts depend on Google Fonts and the Medeo CDN (system fallbacks exist and were tested); TikTok and Telegram are mentioned as text because I did not publish their handles; course titles stay in official English on the KK/RU pages.
 
 ## 7. Reflection
 
@@ -87,6 +113,6 @@ Working with an AI agent changed how I verified the work. In iteration 2 the bro
 
 Accuracy stayed the main constraint. Every metric on the site comes from my CV: 4,000+ meetings, 9.5M+ transcript segments, 27 business locations, 1,400+ reviews, the ₸1,850,000 grant. The future-plans queue repeats only goals I actually stated. The three-language requirement meant every label, button, page title and description needed Kazakh and Russian versions, and I kept official course titles in English rather than inventing translations.
 
-What I verified: the structural suite, browser checks without errors or overflow in all three languages, keyboard operation of the timeline and course tabs, and the reduced-motion path in code. Another person also tested this version, and I reviewed the Kazakh and Russian text. What remains: the deployment, on GitHub Pages because InfinityFree did not work for me, with checks on the live HTTPS address. My next improvement would be a printable one-page CV view generated from the same content, so the site and my CV can never disagree.
+What I verified: the structural suite, browser checks without errors or overflow in all three languages, keyboard operation of the timeline and course tabs, and the reduced-motion path in code. Another person also tested this version, and I reviewed the Kazakh and Russian text. After launch on Vercel, which I used because InfinityFree did not work for me, the same checks ran against the public HTTPS address in Chrome, Firefox and WebKit. One more round of my own feedback, that the lower sections felt like walls of text, turned them into a stack diagram, icons, a language scale and a roadmap. What remains: teacher checkpoint feedback, and the fonts still come from external CDNs. My next improvement would be a printable one-page CV view generated from the same content, so the site and my CV can never disagree.
 
 *I reviewed this report against the project record. Where a statement describes my experience, I should confirm or edit it before submission.*

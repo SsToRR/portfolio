@@ -36,12 +36,12 @@ def render(markdown: str, out: str) -> None:
     with tempfile.NamedTemporaryFile("w", suffix=".md", encoding="utf-8", delete=False) as tmp:
         tmp.write(markdown)
     try:
-        subprocess.run(["swift", str(RENDER), tmp.name, str(ROOT / out)], check=True)
+        subprocess.run(["swift", str(RENDER), tmp.name, str(ROOT / out)], check=True, cwd=ROOT)  # image paths are repo-relative
     finally:
         Path(tmp.name).unlink(missing_ok=True)
 
 
-report = [(ROOT / "submission/01_Report.md").read_text(encoding="utf-8").strip()]
+report = [(ROOT / "submission/01_Report.md").read_text(encoding="utf-8").strip().replace("](../docs/", "](docs/")]
 for letter, title, path in APPENDICES:
     report += ["", "<!-- pagebreak -->", "", f"# Appendix {letter} — {title}", "", f"Source: `{path}`", "", body(path)]
 render("\n".join(report) + "\n", "submission/01_Report.pdf")

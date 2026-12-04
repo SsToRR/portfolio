@@ -1,10 +1,20 @@
-Miras Ibrayev — portfolio (TSIS #01, iteration 3.2 "Trace")
+Miras Ibrayev — portfolio (TSIS #01, release v1.0, iteration 3.3 "Trace")
 
-Public HTTPS URL: https://sstorr.github.io/portfolio/ (GitHub Pages; expected address, not yet checked)
-Hosting note: the brief asks for InfinityFree; it did not work for me, so the site is on free GitHub Pages instead.
-Launch date: PENDING
-Final commit / release tag: see `git log -1` on main at https://github.com/SsToRR/portfolio (tag v1.0 after launch)
+Public HTTPS URL: https://ibrayev-miras.vercel.app/
+Language deep links: https://ibrayev-miras.vercel.app/?lang=kk · https://ibrayev-miras.vercel.app/?lang=ru · https://ibrayev-miras.vercel.app/?lang=en
+Hosting: Vercel, free Hobby plan, free vercel.app subdomain over HTTPS; nothing was bought.
+Hosting note: the brief asks for InfinityFree; it did not work for me, so the site is on Vercel instead (recorded as a deviation in the report).
+Launch date: 5 December 2026 (Asia/Almaty)
+Release tag: v1.0
+Final commit: the commit tagged v1.0 (git rev-parse v1.0) — https://github.com/SsToRR/portfolio
+Site files last changed in commit 5ad8f2f; the footer of the live site shows the commit it was deployed from.
 Login / test credentials: none — the site has no login, accounts or forms.
+
+Live checks (5 Dec 2026, against the public URL)
+- scripts/live_check.py: 27/27 pass (HTTP → HTTPS, every request succeeds, html lang + UTF-8 + Kazakh letters + translated title in KK/RU/EN on desktop and mobile, all in-page links resolve, external links HTTPS, real build stamp).
+- scripts/browser_check.py: pass (3 languages × desktop 1440 / mobile 390, no JS errors, no horizontal overflow).
+- scripts/browser_extra_check.py: 11/11 pass (keyboard, reduced motion, copy feedback, blocked font CDNs, JavaScript off, Chromium / Firefox / WebKit).
+- Screenshots: docs/screenshots/ in the repository and section 6 of 01_Report.pdf.
 
 Local preview
 1. From the repository root: python3 -m http.server 8765 --directory dist
@@ -16,20 +26,23 @@ Demo script (about 3 minutes)
 3. Switch ҚАЗ / РУС / ENG in the top bar: text re-transcribes, the page title and <html lang> change, the choice persists after reload.
 4. Scroll: the spine carries the request down the page, each section header lights up as it is reached. On desktop the slim trace rail on the right expands on hover; on mobile use Menu (Escape closes it).
 5. Press X (or the x-ray button): every component is outlined and labelled with the file and function that implement it. Press X again or Escape to close.
-6. Projects: four endpoints with pipeline and response headers (numbers from the CV).
-7. Experience: click a bar or use the arrow keys to open each role; "project details → /work" links back.
-8. Education: switch semester tabs (arrow keys work); the SQL query follows; Fall 2026 is marked in progress.
-9. Contact: the response line says "request completed in N s" (your real reading time). Copy the email (feedback toast in your language), open GitHub or LinkedIn, read privacy.txt.
-10. Footer: real page load time and the build commit hash.
+6. About: the tech stack is drawn as layers (client → server → data) with a packet running down them; AI and ops are side rails.
+7. Projects: four endpoints with pipeline and response headers (numbers from the CV); "+ details" opens each story.
+8. Experience: click a bar or use the arrow keys to open each role; "project details → /work" links back.
+9. Education: switch semester tabs (arrow keys work); the SQL query follows; Fall 2026 is marked in progress.
+10. Beyond code: audience counters (800+, 1,300+), hover the hobby icons (each moves differently), languages on the CEFR scale.
+11. Next: roadmap now → 2028 (KBTU graduation) → open roles.
+12. Contact: the response line says "request completed in N s" (your real reading time). Copy the email (feedback toast in your language), open GitHub or LinkedIn, read privacy.txt.
+13. Footer: real page load time and the build commit hash.
 
 Deploy
-GitHub Pages: repository Settings → Pages → Source: GitHub Actions. Every push to main runs .github/workflows/pages.yml, which stamps the commit hash into the footer and publishes dist/.
-Any other static host: upload the contents of submission/portfolio-static-upload.zip (index.html at the root).
+Vercel imports the GitHub repository; every push to main redeploys. vercel.json serves dist/ and writes the commit hash into the footer build stamp.
+Any other static host (e.g. InfinityFree htdocs): upload the contents of submission/portfolio-static-upload.zip (index.html at the root).
 
 Known limitations
-- Hosted on GitHub Pages instead of InfinityFree (InfinityFree did not work).
-- Deployed-site checks (AC-13) and screenshots pending.
+- Hosted on Vercel instead of InfinityFree (InfinityFree did not work).
 - Fonts load from Google Fonts and the Medeo CDN (cdn.prtner.ai); system fallbacks exist and were tested with both blocked.
 - Course titles stay in official English on KK/RU pages (a translated note says so).
 - TikTok and Telegram are mentioned as text; handles are not published.
+- Teacher checkpoint feedback has not been recorded.
 - No account passwords, FTP details or tokens are included in this submission.

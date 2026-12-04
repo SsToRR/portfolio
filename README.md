@@ -15,9 +15,10 @@ Open `http://localhost:8765` (add `?lang=kk` or `?lang=ru` to deep-link a langua
 ## Check
 
 ```sh
-python3 scripts/verify_site.py            # 34 structural checks, no dependencies
+python3 scripts/verify_site.py            # 35 structural checks, no dependencies
 python3 scripts/browser_check.py          # optional: Playwright + local Chrome, all 3 languages, desktop + mobile
 python3 scripts/browser_extra_check.py    # optional: keyboard, reduced motion, error handling, Chromium/Firefox/WebKit
+python3 scripts/live_check.py https://ibrayev-miras.vercel.app/ docs/screenshots   # deployed-site checks + screenshots
 python3 scripts/build_pdfs.py             # report (with appendices) and AI-evidence PDFs
 python3 scripts/package_site.py           # builds an upload zip for any static host
 ```
@@ -38,7 +39,7 @@ Facts come from Miras's CV and details he supplied (see `docs/02-content-privacy
 
 ## Deployment
 
-Hosting: GitHub Pages over HTTPS (https://sstorr.github.io/portfolio/), deployed by `.github/workflows/pages.yml` on every push to `main` (Settings → Pages → Source: GitHub Actions). The brief asks for InfinityFree, which did not work; the deviation is recorded in the report. Deployment evidence goes in `submission/04_Demo.txt`.
+Live: **https://ibrayev-miras.vercel.app/** — Vercel (free Hobby plan) over HTTPS, redeployed on every push to `main`; `vercel.json` serves `dist/` and stamps the commit hash into the footer. Release tag: `v1.0`. The brief asks for InfinityFree, which did not work; the deviation is recorded in the report. Deployment evidence: `submission/04_Demo.txt` and `docs/screenshots/`.
 
 ## License
 

@@ -152,7 +152,7 @@ flowchart LR
 - **Navigation.** On the first screen, the graph nodes are ordinary links to `#sections`. While reading, the trace rail (desktop) or Menu sheet (under 1180px) offers every section, and the spine shows progress. A skip link jumps to the content. Hash routes make sections deep-linkable.
 - **Language switching.** See the sequence above. Priority: `?lang=` → saved choice → browser language → English.
 - **Storage.** Only the language code, in `localStorage` under `miras-trace-lang`. No cookies.
-- **Build and hosting.** On every push to `main`, `.github/workflows/pages.yml` writes the commit hash into the footer and publishes `dist/` to GitHub Pages. `scripts/package_site.py` produces the same five files as a zip for any other static host (it was made for InfinityFree).
+- **Build and hosting.** Vercel (free Hobby plan) imports the GitHub repository and redeploys on every push to `main`. `vercel.json` serves `dist/` with no build step except writing the commit hash into the footer build stamp. `scripts/package_site.py` produces the same five files as a zip for any other static host (it was made for InfinityFree).
 
 ## Design decisions and trade-offs
 
