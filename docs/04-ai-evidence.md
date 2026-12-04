@@ -150,7 +150,7 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **Outcome summary:** Previous iteration committed (`5cb5ca8`). New static build: trace-waterfall navigation, proximity-weight hero name, dot-graph canvas with a real breadth-first search on click, live-caption hero text, endpoint cards with response headers and 3D tilt, experience timeline waterfall, SQL-console coursework, KK/RU/EN dictionaries in `dist/i18n.js`. Agent-found defects fixed during its own browser review: all experience cards visible at once (`hidden` overridden by `display:grid`), misaligned year axis, opaque cursor covering card text, and one wrong test assertion.
 
-**My evaluation:** Pending my review of Kazakh and Russian wording and a manual test on my own phone before launch.
+**My evaluation:** Accepted after my review of the Kazakh and Russian wording on 4 Dec 2026 (see AI-19 to AI-22 and `docs/05-testing.md`).
 
 ### AI-19 - Service-graph home and submission refresh (Claude Code, Opus 5.5, 4 Dec 2026)
 
