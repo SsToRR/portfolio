@@ -12,7 +12,7 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist"
 OUTPUT = ROOT / "submission/portfolio-static-upload.zip"
-FILES = ["index.html", "styles.css", "app.js", "i18n.js", "favicon.svg"]
+FILES = ["index.html", "styles.css", "app.js", "i18n.js", "favicon.svg", "img/kbtu.png", "img/school.png"]
 STAMP = "<code class=\"build\" data-build>dev</code>"
 
 

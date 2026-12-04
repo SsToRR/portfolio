@@ -87,7 +87,7 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | T3-48 | Free throws: keyboard shots at 10 power levels ×3; Escape closes; mobile tap opens | Playwright | Pass: 200, 201, 404 and 409 all reached; 10/25 made |
 | T3-49 | Visual review of every section EN 1440px and KK 390px | Screenshots | Fail (Redis chip double border; DapMeet numbers overlapped; "800 +" gap; email wrapped on phone) → fixed → Pass |
 | T3-45 | Roadmap dots sit on the track (owner report: dots below the line) | Playwright: dot centre − track centre at 1265px RU, 1440px KK, 390px EN | Fail (≈7px below; label height varied) → fixed label row height → Pass (0px, 0px, 0px) |
-| T3-42 | Deployed site https://ibrayev-miras.vercel.app/ (build `8992971`): HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, fragment links, HTTPS external links, real build stamp | `scripts/live_check.py` | Pass (27/27) |
+| T3-42 | Deployed site https://ibrayev-miras.vercel.app/ (build `0ae107b`): HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, fragment links, HTTPS external links, real build stamp | `scripts/live_check.py` | Pass (27/27) |
 | T3-43 | Deployed site: 3 languages × desktop/mobile, no JS errors or overflow, timeline shows one card | `browser_check.py` against the public URL | Pass |
 | T3-44 | Deployed site: keyboard, reduced motion, copy, blocked CDNs, no JavaScript, Chromium/Firefox/WebKit | `browser_extra_check.py` against the public URL | Pass (11/11) |
 
