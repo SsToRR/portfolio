@@ -257,6 +257,8 @@ class TraceSiteChecks(unittest.TestCase):
         self.assertNotIn('hero.p1', HTML)  # 3.6: card is name, role and request line only
         self.assertIn('data-req-status', HTML)
         self.assertEqual(6, HTML.count('class="tnode tcat"'))  # stack grouped into six categories
+        self.assertEqual(6, HTML.count('class="ic chev"'))  # each category opens and closes
+        self.assertIn('aria-expanded', APP)
         self.assertIn('<dialog class="hoop" id="hoop"', HTML)
         self.assertIn('aria-haspopup="dialog"', HTML)
         self.assertIn('safe("hoop", initHoop)', APP)

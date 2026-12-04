@@ -238,6 +238,8 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **Outcome summary:** The agent cut the card to three typographic levels (name, role with an orange rule, one footer meta row with a status pill and a location pin) and kept the 429 inside the pill. It regrouped the stack into six categories with a one-line purpose for each tool in all three languages, and drew the edges as a file tree. Its first 3-column layout drew lines through the tools; it caught this in screenshots and fixed it. It re-read the brief and found that FR-01/AC-01 still promised a summary and FR-07 still promised spoken languages, and updated both.
 
+**Follow-up prompt:** “Maybe we should change font/color? Make it more accent. Also, I don't like how Full-stack engineer looks… maybe it would be cool to open or close the tech stack parts?… And why tech stack is not connected to AI, DevOps, Testing blocks?” The agent moved the role into an orange uppercase eyebrow above the name, coloured the surname orange, and turned the categories into a one-row accordion so every category connects to the root.
+
 **My evaluation:** Accepted. Evidence: `dist/`, T3-54 … T3-56, `docs/07-design-audit.md` B8.
 
 ## Decisions on AI suggestions

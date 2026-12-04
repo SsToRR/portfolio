@@ -27,7 +27,7 @@ Demo script (about 3 minutes)
 4. Switch ҚАЗ / РУС / ENG: text re-transcribes, the page title and <html lang> change, the choice persists after reload.
 5. Scroll: the spine carries the request down the page; on desktop the slim trace rail on the right expands on hover; on mobile use Menu.
 6. Press X (x-ray): every component is labelled with the file and function that implements it. X or Escape closes.
-7. About: the tech stack tree — six categories, each tool with what it is used for; hover a tool (e.g. Kubernetes) and its path to "Tech stack" lights up.
+7. About: the tech stack tree — six categories; click one (e.g. DevOps) to open its tools, each with what it is used for; hover a tool and its path to "Tech stack" lights up.
 8. Projects: Arqa CC first with its backend features and architecture diagram; the other projects lead with their numbers; "+ details" opens each story.
 9. Experience: ◀ ▶ (or arrow keys) switch the role card; clicking a timeline bar does the same.
 10. Education: school logos; switch semester tabs and the SQL query follows.

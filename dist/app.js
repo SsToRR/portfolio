@@ -819,37 +819,65 @@
   function initTree() {
     const box = $(".skilltree");
     if (!box) return;
-    const svg = $(".tree-edges", box), NS = "http://www.w3.org/2000/svg";
+    const tree = $(".tree", box), svg = $(".tree-edges", box), NS = "http://www.w3.org/2000/svg";
     const nodes = $$(".tnode", box);
     const byId = new Map(nodes.map((n) => [n.dataset.tid, n]));
+    const cats = nodes.filter((n) => n.classList.contains("tcat"));
+    const leavesOf = (cat) => nodes.filter((n) => n.dataset.parent === cat.dataset.tid);
     const edges = new Map();
+    const narrow = window.matchMedia("(max-width: 900px)");
+    let open = null;
     const draw = () => {
       const b = box.getBoundingClientRect();
       svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
       svg.textContent = "";
+      edges.clear();
       nodes.forEach((n) => {
         const parent = byId.get(n.dataset.parent);
-        if (!parent) return;
+        if (!parent || n.hidden) return;
         const p = parent.getBoundingClientRect(), c = n.getBoundingClientRect();
         const path = document.createElementNS(NS, "path");
-        const stacked = n.classList.contains("tleaf") && getComputedStyle(svg).display !== "none";
-        if (stacked) {
-          // Tools hang off their category like a file tree: down the left rail, then across.
+        if (narrow.matches) {
+          // Phones: a file-tree elbow down the parent's left rail, then across.
           const x = p.left - b.left + 18, y1 = p.bottom - b.top, y2 = c.top + c.height / 2 - b.top, x2 = c.left - b.left;
           path.setAttribute("d", `M${x} ${y1} V${y2 - 6} Q${x} ${y2} ${x + 6} ${y2} H${x2}`);
         } else {
-          // When categories wrap onto a second row, the root's lines would cut through the tools above.
-          if (c.top - p.bottom > 120) return;
           const x1 = p.left + p.width / 2 - b.left, y1 = p.bottom - b.top;
           const x2 = c.left + c.width / 2 - b.left, y2 = c.top - b.top;
           const my = (y1 + y2) / 2;
           path.setAttribute("d", `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`);
         }
-        path.setAttribute("class", "tedge");
+        path.setAttribute("class", "tedge" + (open && (n === open || parent === open) ? " on" : ""));
         svg.appendChild(path);
         edges.set(n.dataset.tid, path);
       });
     };
+    // Categories open and close like an accordion; one is open at a time so the tree stays readable.
+    const setOpen = (cat) => {
+      open = cat;
+      cats.forEach((c) => {
+        const on = c === cat;
+        c.classList.toggle("open", on);
+        $(".tcat-btn", c).setAttribute("aria-expanded", String(on));
+        const cols = Number(getComputedStyle(tree).getPropertyValue("--cols")) || 6;
+        const kids = leavesOf(c);
+        // Tools line up under their own category, shifted left or right only to stay inside the grid.
+        const col = cats.indexOf(c) + 1;
+        const start = Math.min(Math.max(1, col - Math.floor((kids.length - 1) / 2)), Math.max(1, cols - kids.length + 1));
+        kids.forEach((k, i) => { k.hidden = !on; k.style.setProperty("--pc", start + i); k.style.setProperty("--i", i); });
+      });
+      draw();
+    };
+    cats.forEach((c) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tcat-btn";
+      btn.setAttribute("aria-controls", leavesOf(c).map((k) => k.id).join(" "));
+      while (c.firstChild) btn.appendChild(c.firstChild);
+      c.appendChild(btn);
+      btn.addEventListener("click", () => setOpen(open === c ? null : c));
+    });
+    tree.classList.add("acc");
     // Hover or focus a skill: light up its path back to the root, like a roadmap.
     const light = (n, on) => {
       for (let cur = n; cur; cur = byId.get(cur.dataset.parent)) {
@@ -862,7 +890,7 @@
       n.addEventListener("pointerenter", () => light(n, true));
       n.addEventListener("pointerleave", () => light(n, false));
     });
-    draw();
+    setOpen(cats[0]);
     if ("ResizeObserver" in window) new ResizeObserver(draw).observe(box);
     else window.addEventListener("resize", draw);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);

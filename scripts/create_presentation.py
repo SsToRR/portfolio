@@ -130,7 +130,7 @@ slides = [
          "3.1 Spine, chaos mode, rate limiter, x-ray, build stamp.  3.2 First-visitor design audit: 11 fixes.",
          "3.3 Data instead of text: stack diagram, hobby icons, CEFR bars, roadmap.  Launch: Vercel, v1.0.",
          "3.4 Identity: free-throw game, skill tree with logos, role card, Arqa CC featured.",
-         "3.5–3.6 Calmer: hero card = name, role, GET /miras → 200; stack in 6 categories; 5th project.",
+         "3.5–3.6 Calmer: hero card = role, name, GET /miras → 200; stack as 6 open/close categories; 5th project.",
      ]},
     {"kicker": "Architecture", "title": "Static, dependency-free, resilient",
      "callouts": [
