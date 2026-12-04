@@ -57,7 +57,7 @@ Content comes from my CV and details I supplied (see `docs/02-content-privacy.md
 - `scripts/browser_extra_check.py`: keyboard operation (skip link, course tabs, timeline, Menu with Escape), reduced motion, copy feedback in Russian, error handling (font CDNs blocked, JavaScript disabled) and cross-browser runs in Chromium, Firefox and WebKit: 11/11 pass.
 - A runtime scan compared every visible string, label and metadata value in EN, KK and RU and found 10 untranslated strings, which were then translated (T3-34).
 - Every acceptance criterion, including AC-13 (the public URL), maps to executed tests in the traceability table (Appendix D).
-- Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `5ad8f2f`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit.
+- Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `8992971`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit.
 - Browser review by the AI agent with screenshots found and fixed four defects: all experience cards visible at once, a misaligned year axis, a cursor covering card text, and graph labels clipping into boxes. Dragging a node was verified not to trigger navigation. In iteration 3.1 it found that the background search had never actually run (the click filter matched `<main tabindex="-1">`), fixed it and added a regression test.
 - Accessibility: skip link, visible focus, semantic landmarks, one `h1`, decorative layers `aria-hidden`, keyboard-operable tabs and timeline (arrow keys), Escape closes the menu, 44px touch targets, and no custom cursor or heavy motion for touch or reduced-motion users.
 - Security and privacy: static site with no input, forms or secrets; external links use `noopener noreferrer`; only the language choice is stored locally.
@@ -85,9 +85,9 @@ This is my own evidence-based review, not teacher feedback.
 | Public HTTPS URL | https://ibrayev-miras.vercel.app/ |
 | Hosting | Vercel, free Hobby plan, free `vercel.app` subdomain; redeploys from GitHub on every push to `main` |
 | Launch date | 5 December 2026 (first deploy 4 December, final design 5 December) |
-| Release | git tag `v1.0`; the final commit identifier is recorded in `04_Demo.txt` |
+| Release | git tag `v1.0` (launch), then `v1.0.1` (roadmap alignment fix after my own review); the final commit identifier is recorded in `04_Demo.txt` |
 | Source | https://github.com/SsToRR/portfolio (branch `main`) |
-| Live checks | Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `5ad8f2f`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit. |
+| Live checks | Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `8992971`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit. |
 
 Screenshots of the deployed site (taken by `scripts/live_check.py` and Playwright on 5 December 2026; files in `docs/screenshots/`):
 
