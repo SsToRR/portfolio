@@ -87,16 +87,6 @@
     };
     window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(update); }, { passive: true });
     document.addEventListener("pointerleave", () => { px = py = -1e4; if (!raf) raf = requestAnimationFrame(update); });
-    // Hovering the name renders it "low-res" in the pixel face for a moment, then it snaps back to sharp.
-    let cool = 0;
-    nameEl.addEventListener("pointerenter", () => {
-      const now = performance.now();
-      if (now < cool) return;
-      cool = now + 1600;
-      nameEl.classList.add("lowres");
-      setTimeout(() => nameEl.classList.add("lowres-2"), 170);
-      setTimeout(() => nameEl.classList.remove("lowres", "lowres-2"), 380);
-    });
   }
 
   /* ---------------- Hero lede: live-caption stream ---------------- */
@@ -261,14 +251,24 @@
       window.addEventListener("pointermove", (e) => { px = e.clientX; py = e.clientY; lastMove = performance.now(); kick(); }, { passive: true });
       document.addEventListener("pointerleave", () => { px = py = -1e4; kick(); });
     }
-    // Rate limiter: a fixed window of 6 searches per 3 s; past that, 429 for 5 s.
-    const WINDOW = 3000, LIMIT = 6, PENALTY = 5000;
+    // Rate limiter: a fixed window of 5 searches per 4 s; past that, 429 for 5 s.
+    const WINDOW = 4000, LIMIT = 5, PENALTY = 5000;
+    // While throttled, the hero card's own request line answers 429 instead of 200.
+    const reqStatus = $("[data-req-status]"), core = $(".g-core");
+    const throttle = () => {
+      if (!reqStatus) return;
+      reqStatus.textContent = "429";
+      reqStatus.classList.add("bad");
+      if (core) core.classList.add("throttled");
+      setTimeout(() => { reqStatus.textContent = "200"; reqStatus.classList.remove("bad"); if (core) core.classList.remove("throttled"); }, PENALTY);
+    };
     let hits = [], blockedUntil = 0, countdown = 0;
     const limited = (now) => {
       if (now < blockedUntil) return true;
       hits = hits.filter((h) => now - h < WINDOW);
       if (hits.length < LIMIT) { hits.push(now); return false; }
       blockedUntil = now + PENALTY; hits = [];
+      throttle();
       clearInterval(countdown);
       const tick = () => {
         const left = Math.ceil((blockedUntil - performance.now()) / 1000);
@@ -831,11 +831,20 @@
         const parent = byId.get(n.dataset.parent);
         if (!parent) return;
         const p = parent.getBoundingClientRect(), c = n.getBoundingClientRect();
-        const x1 = p.left + p.width / 2 - b.left, y1 = p.bottom - b.top;
-        const x2 = c.left + c.width / 2 - b.left, y2 = c.top - b.top;
-        const my = (y1 + y2) / 2;
         const path = document.createElementNS(NS, "path");
-        path.setAttribute("d", `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`);
+        const stacked = n.classList.contains("tleaf") && getComputedStyle(svg).display !== "none";
+        if (stacked) {
+          // Tools hang off their category like a file tree: down the left rail, then across.
+          const x = p.left - b.left + 18, y1 = p.bottom - b.top, y2 = c.top + c.height / 2 - b.top, x2 = c.left - b.left;
+          path.setAttribute("d", `M${x} ${y1} V${y2 - 6} Q${x} ${y2} ${x + 6} ${y2} H${x2}`);
+        } else {
+          // When categories wrap onto a second row, the root's lines would cut through the tools above.
+          if (c.top - p.bottom > 120) return;
+          const x1 = p.left + p.width / 2 - b.left, y1 = p.bottom - b.top;
+          const x2 = c.left + c.width / 2 - b.left, y2 = c.top - b.top;
+          const my = (y1 + y2) / 2;
+          path.setAttribute("d", `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`);
+        }
         path.setAttribute("class", "tedge");
         svg.appendChild(path);
         edges.set(n.dataset.tid, path);
@@ -857,23 +866,6 @@
     if ("ResizeObserver" in window) new ResizeObserver(draw).observe(box);
     else window.addEventListener("resize", draw);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
-  }
-
-  /* ---------------- Player card: XP since the first shipped job (2022) ---------------- */
-  function initXp() {
-    const box = $("[data-xp]");
-    if (!box) return;
-    const since = Number(box.dataset.since) || 2022;
-    const now = new Date();
-    const start = new Date(since, 0, 1);
-    const years = (now - start) / (365.25 * 864e5);
-    const level = Math.max(0, Math.floor(years));
-    const pct = Math.round((years - level) * 100);
-    $("[data-xp-level]", box).textContent = String(level);
-    $("[data-xp-pct]", box).textContent = `${pct}%`;
-    const bar = $(".xp-bar i", box);
-    const fill = () => bar.style.setProperty("--xp", `${pct}%`);
-    reduceMotion ? fill() : setTimeout(fill, 600);
   }
 
   /* ---------------- Free throws: a basket is a 2xx, a miss is a 4xx ---------------- */
@@ -1092,7 +1084,6 @@
   safe("xray", initXray);
   safe("copy", initCopy);
   safe("served", initServed);
-  safe("xp", initXp);
   safe("tree", initTree);
   safe("hoop", initHoop);
 })();

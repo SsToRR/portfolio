@@ -98,7 +98,7 @@ async def error_handling(browser) -> None:
     await page.wait_for_timeout(1200)
     lang = await page.evaluate("document.documentElement.lang")
     h1 = await page.evaluate("document.querySelector('h1').getAttribute('aria-label')")
-    record("T3-31", "fonts and pixel-font CDN blocked: page renders in Kazakh with fallback fonts, no JS errors", lang == "kk" and h1 == "Мирас Ибраев" and not errors, f"errors={errors}")
+    record("T3-31", "font CDNs blocked: page renders in Kazakh with fallback fonts, no JS errors", lang == "kk" and h1 == "Мирас Ибраев" and not errors, f"errors={errors}")
     await ctx.close()
     # JavaScript disabled: every section is readable in English.
     ctx = await browser.new_context(viewport={"width": 1440, "height": 900}, java_script_enabled=False)

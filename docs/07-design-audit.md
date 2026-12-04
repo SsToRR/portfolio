@@ -117,3 +117,13 @@ Owner feedback after launch on Vercel: "don't you think it is overwhelming? … 
 **Decision / result:** Done; see `docs/03-design-architecture.md`, "Iteration 3.4". I rejected a ski-trail-map concept and a character that runs along the timeline (I preferred a role card). Kept from the old design: the service graph, spine, trace rail, SQL console and the "request → 200 OK" story.
 **Verification (local, 5 Dec 2026):** `verify_site.py` 36/36; `browser_check.py` pass; `browser_extra_check.py` 11/11; 30 scripted free throws produced every outcome (10/25 made).
 
+### B7. Review of iteration 3.4 (owner, 5 Dec 2026) ✅
+**Problem:** pills lost the "block" feel; the hero paragraph and pixel hover were noise; the rate limiter was invisible; Arqa tiles had uneven heights and the card looked plain; three small project cards left an empty slot; the role card was off-centre and felt slow; logos looked off-centre; languages felt extra.
+**Decision / result:** Done; see `docs/03-design-architecture.md`, "Iteration 3.5".
+**Follow-up:** I found the top row too wordy (request line, quota badge, failure button) and did not know what LVL meant. The request line moved into the card, the quota badge and XP bar were removed, and the 429 now shows inside the card.
+**Verification (local, 5 Dec 2026):** `verify_site.py` 36/36; `browser_check.py` pass; `browser_extra_check.py` 11/11; 6 clicks 250 ms apart → card line `→ 429` and toast; 5 fast ▶ clicks moved 1/7 → 6/7.
+
+### B8. Hero card and tech stack (owner, 5 Dec 2026) ✅
+**Problem:** the hero card still carried four small labels (PLAYER 1, handle, online, HTTP/2) competing with the name; the tech stack grouped tools loosely, so it read like a list of buzzwords.
+**Decision / result:** Done; see `docs/03-design-architecture.md`, "Iteration 3.6". The card is name → role → one meta row; the stack is six categories with a purpose line per tool.
+**Verification (local, 5 Dec 2026):** `verify_site.py` 36/36; `browser_check.py` pass; `browser_extra_check.py` 11/11; screenshots at 1440, 1100 and 390px; 429 still shown in the card.

@@ -186,7 +186,8 @@ class TraceSiteChecks(unittest.TestCase):
         self.assertIn("[tabindex]:not(#main)", APP)
 
     def test_27_rate_limiter_and_chaos_mode(self) -> None:
-        self.assertIn("const WINDOW = 3000, LIMIT = 6, PENALTY = 5000;", APP)
+        self.assertIn("const WINDOW = 4000, LIMIT = 5, PENALTY = 5000;", APP)
+        self.assertIn("data-req-status", HTML)  # the hero card answers 429 while throttled
         self.assertIn('safe("chaos", initChaos)', APP)
         self.assertIn("data-chaos", HTML)
         self.assertIn('role="status" aria-live="polite"', HTML)
@@ -239,12 +240,12 @@ class TraceSiteChecks(unittest.TestCase):
         self.assertGreaterEqual(len(parents), 15)
         self.assertTrue(set(parents) <= ids)
         # /work: every description sits behind a native <details> (works without JS)
-        self.assertEqual(4, HTML.count('<details class="ep-more">'))
+        self.assertEqual(5, HTML.count('<details class="ep-more">'))
         # /beyond: real numbers, six hobby icons, CEFR levels from the CV
         for n in ('data-count="800"', 'data-count="1300"'):
             self.assertIn(n, HTML)
         self.assertEqual(6, HTML.count('<li class="hobby '))
-        self.assertEqual(["7", "5", "5"], re.findall(r'--lvl:(\d)', HTML))
+        self.assertNotIn('class="cefr', HTML)  # languages block removed in 3.5 (owner request)
         # /next: three stops, the milestone is the real graduation year
         self.assertEqual(3, HTML.count('<li class="stop'))
         self.assertIn('<span class="stop-when mono">2028</span>', HTML)
@@ -253,12 +254,12 @@ class TraceSiteChecks(unittest.TestCase):
 
     # --- Iteration 3.4: player card + free-throw mini-game ------------------
     def test_36_player_card_and_hoop_game(self) -> None:
-        self.assertIn('data-i18n="hero.p1"', HTML)
-        self.assertIn('data-since="2022"', HTML)
+        self.assertNotIn('hero.p1', HTML)  # 3.6: card is name, role and request line only
+        self.assertIn('data-req-status', HTML)
+        self.assertEqual(6, HTML.count('class="tnode tcat"'))  # stack grouped into six categories
         self.assertIn('<dialog class="hoop" id="hoop"', HTML)
         self.assertIn('aria-haspopup="dialog"', HTML)
         self.assertIn('safe("hoop", initHoop)', APP)
-        self.assertIn('safe("xp", initXp)', APP)
         for key in ("hoop.ready", "hoop.swish", "hoop.bucket", "hoop.rimout", "hoop.airball"):
             self.assertEqual(3, I18N.count(f'"{key}":'), key)
         self.assertIn("free-throw streak", HTML)  # privacy text names the second localStorage value

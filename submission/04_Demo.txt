@@ -1,13 +1,13 @@
-Miras Ibrayev — portfolio (TSIS #01, release v1.0.2, iteration 3.4 "Trace")
+Miras Ibrayev — portfolio (TSIS #01, release v1.0.3, iteration 3.6 "Trace")
 
 Public HTTPS URL: https://ibrayev-miras.vercel.app/
 Language deep links: https://ibrayev-miras.vercel.app/?lang=kk · https://ibrayev-miras.vercel.app/?lang=ru · https://ibrayev-miras.vercel.app/?lang=en
 Hosting: Vercel, free Hobby plan, free vercel.app subdomain over HTTPS; nothing was bought.
 Hosting note: the brief asks for InfinityFree; it did not work for me, so the site is on Vercel instead (recorded as a deviation in the report).
 Launch date: 5 December 2026 (Asia/Almaty)
-Release tag: v1.0.2 (iteration 3.4; earlier tags v1.0 and v1.0.1)
-Final commit: 4c30474 (tag v1.0.2) — https://github.com/SsToRR/portfolio
-Site files last changed in commit 0ae107b (iteration 3.4); the footer of the live site shows the commit it was deployed from.
+Release tag: v1.0.3 (iteration 3.6; earlier tags v1.0, v1.0.1, v1.0.2)
+Final commit: PENDING (tag v1.0.3) — https://github.com/SsToRR/portfolio
+Site files last changed in the tagged commit; the footer of the live site shows the commit it was deployed from.
 Login / test credentials: none — the site has no login, accounts or forms.
 
 Live checks (5 Dec 2026, against the public URL)
@@ -21,17 +21,17 @@ Local preview
 2. Open http://localhost:8765  (deep links: ?lang=kk, ?lang=ru)
 
 Demo script (about 3 minutes)
-1. Home = service graph around the Player 1 card (XP bar counted from 2022). Hover a pill (its edge lights up), drag it (edges follow), click it to open its section. Click the empty grid to run a real breadth-first search; click it more than 6 times in 3 s to hit the "429 Too Many Requests" rate limiter.
+1. Home = service graph around the name card. Hover a block (its edge lights up), drag it (edges follow), click it to open its section. Click the empty grid to run a real breadth-first search; click it fast (more than 5 times in 4 s) and the status in the card's request line turns from 200 to a red 429, the card shakes and a "429 Too Many Requests" toast counts down.
 2. Press "inject a failure": one service goes down (503), traffic reroutes, it recovers; the incident line shows the real measured MTTR.
 3. Press the ball in the top bar: free throws. Drag back from the ball and release (or arrows + Space). A basket is 200/201, a miss 409/404; the best streak is saved. Escape closes.
 4. Switch ҚАЗ / РУС / ENG: text re-transcribes, the page title and <html lang> change, the choice persists after reload.
 5. Scroll: the spine carries the request down the page; on desktop the slim trace rail on the right expands on hover; on mobile use Menu.
 6. Press X (x-ray): every component is labelled with the file and function that implements it. X or Escape closes.
-7. About: the skill tree — hover a tool (e.g. Kubernetes) and its path back to "Algorithms & data structures" lights up.
-8. Projects: Arqa CC first with its backend features; the other projects lead with their numbers; "+ details" opens each story.
+7. About: the tech stack tree — six categories, each tool with what it is used for; hover a tool (e.g. Kubernetes) and its path to "Tech stack" lights up.
+8. Projects: Arqa CC first with its backend features and architecture diagram; the other projects lead with their numbers; "+ details" opens each story.
 9. Experience: ◀ ▶ (or arrow keys) switch the role card; clicking a timeline bar does the same.
 10. Education: school logos; switch semester tabs and the SQL query follows.
-11. Beyond code: counters, hobby slots (hover), languages with greetings on the CEFR scale. Next: roadmap now → 2028 → open roles.
+11. Beyond code: counters and hobby slots (hover). Next: roadmap now → 2028 → open roles.
 12. Contact: "request completed in N s" (your real reading time), Copy email (toast in your language), GitHub, LinkedIn, "restart from GET /".
 13. Footer: real page load time and the build commit hash.
 
@@ -41,7 +41,7 @@ Any other static host (e.g. InfinityFree htdocs): upload the contents of submiss
 
 Known limitations
 - Hosted on Vercel instead of InfinityFree (InfinityFree did not work).
-- Fonts load from Google Fonts and the Medeo CDN (cdn.prtner.ai); system fallbacks exist and were tested with both blocked.
+- Fonts load from Google Fonts; system fallbacks exist and were tested with the font CDNs blocked.
 - Course titles stay in official English on KK/RU pages (a translated note says so).
 - TikTok and Telegram are mentioned as text; handles are not published.
 - Teacher checkpoint feedback has not been recorded.

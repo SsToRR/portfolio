@@ -222,6 +222,24 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted, except a running character in /experience (I preferred a role card) and the ski-map concept. I supplied the Arqa CC feature list and the logos; no numbers were invented (the API card says “many endpoints”). Evidence: `dist/`, tests T3-46 … T3-49, `docs/07-design-audit.md` B6.
 
+### AI-27 - Review of iteration 3.4 (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompts:** “add icons for pills and make pills mini blocks like it used to be, just without description… remove this: I design backends… why when I navigate my cursor near my name, it suddenly becomes pixelated… Name the tree branch… tech stack… blocks look not same… Arqa block looks plain… center the role card. Where is rate limiting… no cooldown… logos not looks centered… remove languages… Add another block in /work… 2x2”, then “Fix these things”.
+
+**Outcome summary:** The agent explained the pixelation (a deliberate 0.4 s "low-res" easter egg in the Medeo Pixel face) and removed it together with the now-unused font request. It found the rate limiter still worked but was invisible, so it added a live quota badge instead of a hint sentence. It rebuilt the Arqa CC card with equal tiles and an animated architecture diagram drawn only from facts I gave, chose AMORIX client websites (already in my CV) as the fifth project, measured that role switching had no real cooldown but removed the 0.5 s entry animation and double-tap delay, re-cropped the KBTU logo, and recorded the Simple Icons, Unbounded and logo assets in `docs/02-content-privacy.md`, which it had missed in AI-26.
+
+**Follow-up prompt:** “there become lots of texts… there should be just inject a failure. GET /miras… put into main block, and what does lvl represent? Maybe we should remove it? Where is rate limiter when I click lots of times?” The agent explained LVL (years since 2022), removed it and the quota badge it had added, moved the request line into the card, lowered the limit to 5 per 4 s and made the card itself answer 429.
+
+**My evaluation:** Accepted, including dropping the agent's own quota badge. Evidence: `dist/`, T3-50 … T3-53, `docs/07-design-audit.md` B7.
+
+### AI-28 - Hero card and tech stack (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompt:** “PLAYER 1, miras-ibrayev, online, HTTP/2 remove this. Then my name, my job position and GET /miras -> 200 Almaty thing polish it. Use techniques that best UX/UI designers use… tech stack part looks good, but info distribution is not correct… it feels like some buzz words. Maybe categorize them better?… check the assignment and docs, maybe some of them needs update. Push changes to github.”
+
+**Outcome summary:** The agent cut the card to three typographic levels (name, role with an orange rule, one footer meta row with a status pill and a location pin) and kept the 429 inside the pill. It regrouped the stack into six categories with a one-line purpose for each tool in all three languages, and drew the edges as a file tree. Its first 3-column layout drew lines through the tools; it caught this in screenshots and fixed it. It re-read the brief and found that FR-01/AC-01 still promised a summary and FR-07 still promised spoken languages, and updated both.
+
+**My evaluation:** Accepted. Evidence: `dist/`, T3-54 … T3-56, `docs/07-design-audit.md` B8.
+
 ## Decisions on AI suggestions
 
 ### Accepted

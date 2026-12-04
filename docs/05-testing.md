@@ -1,9 +1,9 @@
 # Test plan, traceability and results
 
-**Current release under test:** iteration 3.4 ("Trace", `v1.0.2`), 5 December 2026 (Asia/Almaty).
+**Current release under test:** iteration 3.6 ("Trace", `v1.0.3`), 5 December 2026 (Asia/Almaty).
 **Who ran the tests:** Claude Code (Opus 5.5), driving Chrome, Firefox and WebKit through Playwright; results checked by Miras.
 **Commands:**
-- `python3 scripts/verify_site.py`: 35 structural checks (V-01 … V-35)
+- `python3 scripts/verify_site.py`: 36 structural checks (V-01 … V-36)
 - `python3 scripts/browser_check.py`: 3 languages × desktop/mobile
 - `python3 scripts/browser_extra_check.py`: keyboard, reduced motion, copy, error handling, cross-browser (T3-26 … T3-33)
 - `python3 scripts/live_check.py https://ibrayev-miras.vercel.app/ docs/screenshots`: deployed-site checks and launch screenshots (AC-13)
@@ -86,6 +86,13 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | T3-47 | Iteration 3.4 in 3 languages × desktop/mobile: no JS errors, no overflow; keyboard, reduced motion, no-JS, 3 engines | `browser_check.py`, `browser_extra_check.py` | Pass; 11/11 |
 | T3-48 | Free throws: keyboard shots at 10 power levels ×3; Escape closes; mobile tap opens | Playwright | Pass: 200, 201, 404 and 409 all reached; 10/25 made |
 | T3-49 | Visual review of every section EN 1440px and KK 390px | Screenshots | Fail (Redis chip double border; DapMeet numbers overlapped; "800 +" gap; email wrapped on phone) → fixed → Pass |
+| T3-50 | Rate limiter: 6 clicks on the grid 250 ms apart → hero card line changes `→ 200` to `→ 429`, card turns red, 429 toast; resets after 5 s | Playwright (local) | Pass |
+| T3-51 | Role card: 5 fast clicks on ▶ advance 1/7 → 6/7 with no delay | Playwright (local) | Pass |
+| T3-52 | Iteration 3.5 structure and runtime: 5 project details, no CEFR block, no pixel-font request; 3 languages × desktop/mobile, keyboard, reduced motion, no-JS, 3 engines | `verify_site.py`, `browser_check.py`, `browser_extra_check.py` | Pass (36/36; pass; 11/11) |
+| T3-53 | Visual review EN 1440px and RU 390px of home, work, experience, education | Screenshots | Fail (RU "мобильное приложение" overflowed its diagram box) → shortened → Pass |
+| T3-54 | Iteration 3.6 hero card: no PLAYER 1, handle, online dot or HTTP/2; name → role → request/location row; 6 clicks on the grid turn the status pill to red `429` | `verify_site.py` (V-36), Playwright (local) | Pass |
+| T3-55 | Tech stack: 6 categories, 25 tools each with a caption in EN/KK/RU; edges drawn as columns at 1440px, 3 columns at 1100px with no edge crossing a tool, indented list at 390px | `verify_site.py` (V-06/07, V-36), screenshots | Fail (at 1100px the root's lines to the second category row crossed the tools) → those edges skipped → Pass |
+| T3-56 | Iteration 3.6 runtime: 3 languages × desktop/mobile, no JS errors or overflow; keyboard, reduced motion, no-JS, 3 engines | `browser_check.py`, `browser_extra_check.py` | Pass (11/11) |
 | T3-45 | Roadmap dots sit on the track (owner report: dots below the line) | Playwright: dot centre − track centre at 1265px RU, 1440px KK, 390px EN | Fail (≈7px below; label height varied) → fixed label row height → Pass (0px, 0px, 0px) |
 | T3-42 | Deployed site https://ibrayev-miras.vercel.app/ (build `0ae107b`): HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, fragment links, HTTPS external links, real build stamp | `scripts/live_check.py` | Pass (27/27) |
 | T3-43 | Deployed site: 3 languages × desktop/mobile, no JS errors or overflow, timeline shows one card | `browser_check.py` against the public URL | Pass |
@@ -101,7 +108,7 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | Authentication | None, by design; no private content exists. |
 | Injection | Dynamic text is set with `textContent`, never `innerHTML` (V-19 asserts `innerhtml` is absent). |
 | Graceful failure | Each module runs inside `safe()`; blocked CDNs (T3-31), disabled JavaScript (T3-32) and blocked localStorage (V-08) still leave a usable page. |
-| Third parties | Google Fonts and the Medeo CDN only; no analytics or cookies; external links use `noopener noreferrer`. |
+| Third parties | Google Fonts only (the Medeo CDN was dropped in iteration 3.5); no analytics or cookies; external links use `noopener noreferrer`. |
 | Backup of source | Git history on GitHub (`SsToRR/portfolio`) plus the release zip in `submission/`. |
 
 ## Open items

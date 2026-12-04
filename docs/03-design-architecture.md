@@ -11,13 +11,13 @@ One page with hash routes, so every section is deep-linkable and the language sw
 ```mermaid
 flowchart TD
   Home["/ (hero: service graph)"] --> About["/about: how I work + tech stack"]
-  Home --> Work["/work: 4 projects as endpoints"]
+  Home --> Work["/work: Arqa CC featured + 4 projects as endpoints"]
   Home --> Exp["/experience: 7 roles on a timeline"]
   Home --> Edu["/education: KBTU, school, SQL coursework console"]
   Home --> Ach["/achievements: ICPC, Codeforces, exhibition, olympiad"]
-  Home --> Beyond["/beyond: audience counters, hobby icons, CEFR language bars"]
+  Home --> Beyond["/beyond: audience counters, hobby inventory"]
   Home --> Next["/next: future plans on a roadmap (now → 2028 → open)"]
-  Home --> Contact["200 OK: contact + privacy.txt"]
+  Home --> Contact["/contact: email, GitHub, LinkedIn + privacy"]
   Exp -. "project details" .-> Work
   Chrome["Top bar on every screen: brand · status · x-ray · ҚАЗ / РУС / ENG · Menu (mobile)"] -.-> Home
   Rail["Trace rail (desktop) / Menu sheet (mobile): jump to any section"] -.-> Home
@@ -52,7 +52,7 @@ flowchart TD
 │ ■── (/experience) timeline: label │ bars on a year axis → one detail card    │
 │ ■── (/education) 2 school cards + SQL console with semester tabs            │
 │ ■── (/achievements) 4 pixel-numeral tiles                                   │
-│ ■── (/beyond) [800+][1,300+] counters · 3×2 hobby icons · CEFR bars        │
+│ ■── (/beyond) [800+][1,300+] counters · 3×2 hobby inventory               │
 │ ■── (/next) roadmap ●now ──── ◆2028 ──── ◌open (dashed)                    │
 │ ■── (200 OK) headline + response block (x-email copy, GitHub, LinkedIn)     │
 │        "· request completed in N s"   + privacy.txt                         │
@@ -137,7 +137,7 @@ flowchart LR
   end
   PKG["scripts/package_site.py<br/>zip + build stamp"]
   Store[("localStorage<br/>language only")]
-  Ext["Google Fonts · Medeo CDN<br/>mailto · GitHub · LinkedIn"]
+  Ext["Google Fonts<br/>mailto · GitHub · LinkedIn"]
   HTML --> CSS
   HTML --> I18N --> L
   HTML --> Behaviour
@@ -158,7 +158,7 @@ flowchart LR
 
 1. **The site as a system diagram, not a classic navbar.** It is original and true to a backend engineer. Trade-off: it is less familiar, so every node and span also carries a plain translated label, and on phones the graph becomes a tree.
 2. **A 2D canvas instead of WebGL** (iteration 2 used a WebGL shader). It is simpler, draws only while something moves, and cannot fail on GPUs without WebGL. Trade-off: no 3D depth.
-3. **A real breadth-first search, not a fake ripple.** Clicking the background runs BFS over the dot grid (an ICPC nod), rate-limited to 6 searches per 3 seconds. Trade-off: slightly more code.
+3. **A real breadth-first search, not a fake ripple.** Clicking the background runs BFS over the dot grid (an ICPC nod), rate-limited to 5 searches per 4 seconds (6 per 3 s until iteration 3.5). Trade-off: slightly more code.
 4. **Course titles stay in official English.** Trade-off: some English on KK/RU pages, so a translated note explains it and every surrounding label is translated.
 5. **Pixel type only where it is large.** Medeo Pixel reads as pixels only from about 40px, so it is used for the benchmark numerals and the name's hover. Trade-off: a third font request, with a fallback.
 6. **A visible chaos button instead of a hidden gesture.** It is discoverable and works with touch and keyboard. Trade-off: less of an easter egg.
@@ -225,6 +225,21 @@ sequenceDiagram
 ### Iteration 3.2 — design audit
 
 Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.
+
+### Iteration 3.6 — hero card and tech stack (5 Dec 2026)
+
+- **Hero card hierarchy.** The card now holds only three levels, each in a different typeface and size so the eye reads them in order: the name (Unbounded, largest), the role (Inter Tight, body size, with a short orange rule as its marker), and one quiet meta row in a darker footer strip (JetBrains Mono). Removed as noise: the PLAYER 1 badge, the `miras-ibrayev` handle, the "online" dot and `HTTP/2`. The meta row is `GET /miras → [200]` on the left and a pin icon with `Almaty · UTC+5` on the right; the status is a small green pill that turns red with `429` while the rate limiter is active.
+- **Tech stack as six categories.** The old tree mixed levels (a language next to a protocol next to a concept), so it read like buzzwords. It now goes Tech stack → **Backend** (Python, FastAPI, Django · DRF, JWT · OTP) · **Data** (PostgreSQL, Redis, ClickHouse) · **Frontend** (React, Next.js, Vue, Flutter Web, Figma, WebRTC) · **AI** (LLM APIs, RAG, MCP servers, AI agents) · **DevOps** (Docker, GitHub Actions, Kubernetes, Vercel) · **Testing & automation** (Playwright, Selenium, Postman, Swagger). Every tool has a short line saying what I use it for, translated into KK/RU. Desktop shows six columns drawn like a file tree; between 901 and 1240px three columns; on phones an indented list. Every tool is still one I used in a CV role or project.
+- **Decision and trade-off:** captions add text, but they turn a logo wall into evidence ("cache · job queues" instead of just "Redis"); they are 11px and muted so the names still scan first.
+
+### Iteration 3.5 — review of 3.4 (5 Dec 2026)
+
+- **Home:** nodes are mini blocks again (icon + route + title, no description), with drawn icons instead of text glyphs. The hero paragraph was removed; the name's pixel "low-res" hover was removed (it felt like a glitch), and with it the Medeo Pixel font request.
+- **Calmer hero, visible rate limiter:** the top row keeps only "inject a failure". The request line `GET /miras HTTP/2 → 200 · Almaty · UTC+5` moved into the main card, replacing the XP bar (removed: "LVL" needed explaining). The limiter is now 5 searches per 4 s (easier to reach); while throttled the card's own line answers `→ 429`, the card flashes red and the 429 toast counts down. A quota badge was tried and removed as extra text.
+- **/about:** the tree root is "Tech stack".
+- **/work:** Arqa CC tiles have equal height and short labels; the phone sketch became an animated architecture diagram (mobile app and admin → FastAPI in Kubernetes → auth/OTP, payments, AI agent → PostgreSQL; GitHub Actions deploys). A fifth project, AMORIX client websites (from the CV), makes the rest a 2×2 grid.
+- **/experience:** the role card is centred; switching has no animation delay and the buttons use `touch-action: manipulation`.
+- **/education:** KBTU logo re-cropped around its content and both logos centred against the text. **/beyond:** the languages block was removed as extra.
 
 ### Iteration 3.4 — personal identity and calmer sections (5 Dec 2026)
 

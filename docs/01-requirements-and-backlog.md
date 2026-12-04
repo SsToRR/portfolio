@@ -1,6 +1,6 @@
 # Requirements and delivery plan
 
-Current baseline: iteration 3.4 ("Trace"), released as `v1.0.2` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
+Current baseline: iteration 3.6 ("Trace"), released as `v1.0.3` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
 
 ## Product brief
 
@@ -16,7 +16,7 @@ Current baseline: iteration 3.4 ("Trace"), released as `v1.0.2` on 5 December 20
 | R-01 | The only factual sources are the CV and details Miras supplied (`docs/02-content-privacy.md`). | Tests 10–12 check CV facts; no metric appears without a CV source. |
 | R-02 | The brief asks for a free InfinityFree subdomain over HTTPS; nothing may be bought. InfinityFree did not work for Miras (4 Dec 2026). | Static site with no server code, so it runs on any static host. Deployed to Vercel's free Hobby plan instead (HTTPS, free `*.vercel.app` subdomain, nothing bought); the deviation is recorded in the report. The InfinityFree upload archive is kept at `submission/portfolio-static-upload.zip`. |
 | R-03 | Similar sites from other students are failed. | An original concept (the site as a system architecture); damir.top was used only as a bar for originality. |
-| R-04 | Fonts come from Google Fonts and the Medeo CDN and can fail. | System fallbacks; test T3-31 blocks both CDNs. |
+| R-04 | Fonts come from Google Fonts and can fail. | System fallbacks; test T3-31 blocks the font CDNs (Medeo CDN until iteration 3.5). |
 | R-05 | Rich motion can hurt accessibility and slow devices. | Reduced-motion path, canvas renders only on demand, every module wrapped in `safe()`. |
 | R-06 | Machine translation can mislead. | Miras reviews KK/RU; course titles stay in official English. |
 | R-07 | AI-generated code or claims can be wrong. | Tests, screenshots and a recorded review of every AI change (`docs/04`). |
@@ -25,13 +25,13 @@ Current baseline: iteration 3.4 ("Trace"), released as `v1.0.2` on 5 December 20
 
 | ID | Requirement | Priority |
 |---|---|---:|
-| FR-01 | The home page introduces Miras: name, role "Full-stack software engineer", a short summary, and a service graph whose eight nodes link to every section. | Must |
+| FR-01 | The home page introduces Miras: name, role "Full-stack software engineer" and location as a one-card introduction, with a service graph whose eight nodes link to every section. | Must |
 | FR-02 | Projects show four production systems, each with route, organisation and dates, a short description, a data pipeline and CV-backed metrics. | Must |
 | FR-03 | Experience shows seven roles on a real timeline (Sep 2022 → present); selecting a role shows its details. Arqa CC is current. | Must |
 | FR-04 | Education shows KBTU (Information Systems, 2024–2028), the previous school, and completed coursework by semester, with Fall 2026 marked in progress. | Must |
 | FR-05 | Every screen offers a Kazakh / Russian / English switcher; the choice updates all content, title, meta description and accessible labels, sets `<html lang>`, persists locally and can be deep-linked with `?lang=`. | Must |
 | FR-06 | Navigation: graph nodes, a trace rail (desktop) or Menu sheet (mobile), a skip link and in-page anchors work with mouse, touch and keyboard. | Must |
-| FR-07 | Achievements, hobbies, extracurricular activities (teaching channel, TikTok) and spoken languages are presented. | Must |
+| FR-07 | Achievements, hobbies, extracurricular activities (teaching channel, TikTok) are presented. (Spoken languages were removed in iteration 3.5 as extra.) | Must |
 | FR-08 | Future study and career plans are presented. | Must |
 | FR-09 | Contact offers email (with copy and feedback), GitHub and LinkedIn, plus a short privacy statement, and no form. | Must |
 | FR-10 | Decorative engineering interactions (BFS background with a 429 rate limiter, chaos mode, architecture x-ray, spine, "request completed") never block content and have reduced-motion and no-JavaScript fallbacks. | Should |
@@ -56,7 +56,7 @@ Current baseline: iteration 3.4 ("Trace"), released as `v1.0.2` on 5 December 20
 ## User stories and acceptance criteria
 
 **US-01 — Understand the profile (recruiter).** As a recruiter, I want to see who Miras is immediately, so I can decide whether to read further.
-- **AC-01** — *Given* the home page loads at 1440×900 or 390×844, *when* I look at the first screen, *then* I see the name, the role "Full-stack software engineer", a summary, and links to every section.
+- **AC-01** — *Given* the home page loads at 1440×900 or 390×844, *when* I look at the first screen, *then* I see the name, the role "Full-stack software engineer", the location (Almaty), and links to every section; the full summary is one click away in /about.
 
 **US-02 — Inspect evidence (engineering lead).** As an engineering lead, I want to see real systems with scale, so I can assess relevant experience.
 - **AC-02** — *Given* I open Projects, *when* I scan the four cards, *then* each shows a description, a data pipeline and CV-backed numbers without needing hover.
@@ -101,6 +101,8 @@ Current baseline: iteration 3.4 ("Trace"), released as `v1.0.2` on 5 December 20
 | 3.3 | 5 Dec 2026 | Owner feedback "overwhelming": stack as layer diagram, /beyond counters + icons + CEFR bars, /next roadmap, project details collapsed (`docs/07`, B1–B4) | Done |
 | 4 | 5 Dec 2026 | Launch: Vercel deploy, live checks (AC-13), screenshots, release tag `v1.0` | Done |
 | 3.4 | 5 Dec 2026 | Owner feedback "make it ours, less overwhelming": warm palette + Unbounded headings, Player 1 card with XP bar, free-throw mini-game, home pills, /about skill tree with logos, Arqa CC featured in /work, ◀ ▶ role card, school logos, /beyond inventory, centred /contact block, instruction text removed (`docs/07`, B6) | Done; released as `v1.0.2` |
+| 3.5 | 5 Dec 2026 | Owner review of 3.4: home nodes back to mini blocks with icons, hero lede, XP bar and pixel hover removed, request line inside the card which answers 429 when throttled, tree root "Tech stack", Arqa CC architecture diagram + equal tiles, AMORIX project card (2×2), centred role card with instant switching, centred logos, languages removed (`docs/07`, B7) | Done (local) |
+| 3.6 | 5 Dec 2026 | Owner review: hero card reduced to name, role and one request/location row (PLAYER 1, handle, online dot and HTTP/2 removed); tech stack regrouped into six categories (Backend, Data, Frontend, AI, DevOps, Testing & automation) with a one-line purpose per tool; release `v1.0.3` | Done |
 
 Open backlog (priority order):
 1. P1 — A printable one-page CV view generated from the same content (next improvement).
