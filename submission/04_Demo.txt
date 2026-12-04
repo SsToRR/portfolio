@@ -6,7 +6,7 @@ Hosting: Vercel, free Hobby plan, free vercel.app subdomain over HTTPS; nothing 
 Hosting note: the brief asks for InfinityFree; it did not work for me, so the site is on Vercel instead (recorded as a deviation in the report).
 Launch date: 5 December 2026 (Asia/Almaty)
 Release tag: v1.0.1 (v1.0 plus the roadmap alignment fix)
-Final commit: 7c3f66b (tag v1.0) — https://github.com/SsToRR/portfolio
+Final commit: f7ceff4 (tag v1.0.1) — https://github.com/SsToRR/portfolio
 Site files last changed in commit 8992971 (roadmap alignment fix); the footer of the live site shows the commit it was deployed from.
 Login / test credentials: none — the site has no login, accounts or forms.
 
