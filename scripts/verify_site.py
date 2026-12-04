@@ -219,7 +219,7 @@ class TraceSiteChecks(unittest.TestCase):
         self.assertIn("data-chaos", top)
 
     def test_32_touch_hint_and_calmer_cards(self) -> None:
-        self.assertIn('data-i18n="hero.hintTouch"', HTML)
+        self.assertNotIn('data-i18n="hero.hint', HTML)  # hero hint removed in 3.3 (owner request)
         self.assertNotIn('class="chips', HTML)
         self.assertNotIn("max-height: 0; opacity: 0", CSS)  # headers no longer hover-only
         self.assertIn("flex-wrap: nowrap", CSS)

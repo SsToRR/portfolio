@@ -73,6 +73,7 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | T3-33 | Chromium, Firefox and WebKit: load, switch to Kazakh, no overflow or errors at 1280 and 390 | Playwright, 3 engines | Pass |
 | T3-34 | Runtime scan: no human-language string left untranslated in KK/RU (labels, metadata, `aria-label`) | Playwright DOM diff EN vs KK vs RU | Fail (10 strings: brand label, `og:` metadata, "now", header values, pipeline words, "Almaty", TRACE, ops) → translated → Pass. Remaining identical strings are code (routes, `x-` headers, SQL, tech names) or official course titles. |
 | T3-35 | `package_site.py` writes the git commit into the footer of the zip (`-dirty` while uncommitted) | Run the script; read `index.html` from the zip | Pass (`ca12b2e-dirty` before commit; clean hash after commit) |
+| T3-36 | Hero hint removed (iteration 3.3): no `hero.hint*` keys in HTML or `i18n.js`, hero layout intact in RU desktop (1440px) and KK mobile | V-32 plus headless Chrome screenshots | Pass |
 
 ## Security and dependability review
 

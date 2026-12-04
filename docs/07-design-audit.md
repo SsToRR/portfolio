@@ -30,6 +30,7 @@ Audit written 4 Dec 2026 by Claude Code (Opus 5.5) after a first-time-visitor re
 **Problem:** the phone hint says "drag the services", but dragging is desktop-only. The bare "X" button in the mobile top bar means nothing.
 **Plan:** use a separate touch hint (3 languages); give the mobile x-ray button a recognisable label or icon.
 **Decision / result:** Done. On touch devices (`hover: none`) the hint reads "tap a service to open it · tap the empty grid to run a breadth-first search" (new key `hero.hintTouch` in KK/RU/EN). The mobile x-ray button now shows its word ("x-ray" / "рентген") instead of a bare X, and the keyboard-key badge is hidden on touch, where there is no keyboard.
+**Update (iteration 3.3, 4 Dec 2026):** at my request the hero hint line was removed in all three languages (keys `hero.hint` and `hero.hintTouch`, the `.hint` styles and the `.hero-foot` wrapper). The graph nodes look clickable on their own, and the line added clutter under the graph.
 
 ## P1: overwhelming sections and visual taste
 

@@ -280,7 +280,7 @@
     };
     document.addEventListener("click", (e) => {
       if (reduceMotion) return;
-      if (e.target.closest("a, button, input, [tabindex]:not(#main), .endpoint, .trace, .topbar, .console, .timeline, .response, .hero-foot, .hero-top")) return;
+      if (e.target.closest("a, button, input, [tabindex]:not(#main), .endpoint, .trace, .topbar, .console, .timeline, .response, .hero-top")) return;
       if (limited(performance.now())) return;
       const sx = Math.min(cols - 1, Math.max(0, Math.round(e.clientX / GAP)));
       const sy = Math.min(rows - 1, Math.max(0, Math.round(e.clientY / GAP)));

@@ -198,6 +198,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted. I still have to enable Pages (Source: GitHub Actions) and check the live site.
 
+### AI-24 - Final compliance check, Vercel and hint removal (Claude Code, Opus 5.5, 4 Dec 2026)
+
+**My prompts:** “check my website […] with Lesson 14 - Software Engineering - TSIS 01.pdf […] tell me the status of website, can I deploy it and send to my teacher”, then “how to deploy on vercel?”, then “перетаскивайте сервисы · кликните, чтобы открыть · клик по пустой сетке запускает поиск в ширину (BFS) remove this”
+
+**Outcome summary:** The agent re-read the brief and checked every task. Documents and site passed; the blockers were launch evidence and hosting: the GitHub Pages deploy had failed because Pages was not enabled and the repository is private. It fixed two stale "KK/RU review pending" notes, explained Vercel deployment through the dashboard (no Node.js locally), and added `vercel.json` (serves `dist/`, stamps the commit hash). It then removed the hero hint line in all three languages and updated test V-32, T3-36 and the design audit.
+
+**My evaluation:** Accepted. I deployed to Vercel myself (`https://ibrayev-miras.vercel.app/`). The hint removal was my own design call.
+
 ## Decisions on AI suggestions
 
 ### Accepted

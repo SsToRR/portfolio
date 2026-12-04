@@ -266,11 +266,9 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 }
 .reqline { font-size: 13px; color: var(--mute); }
 .reqline .method { color: var(--acc); font-weight: 700; }
-.hint { font-size: 11.5px; color: var(--dim); }
 .hero-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; min-height: 40px; }
 .hero-top .incident { margin-left: auto; text-align: right; }
 .hero-top .incident:empty + .chaos-btn { margin-left: auto; }
-.hero-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
 .chaos-btn {
   font-family: var(--mono);
   min-height: 36px; padding: 0 12px; border: 1px dashed rgb(255 77 94 / .5); border-radius: 8px;
@@ -280,11 +278,7 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .incident { font-size: 12px; color: var(--mute); min-height: 1em; }
 .incident[data-state="down"] { color: var(--err); }
 .incident[data-state="ok"] { color: var(--ok); }
-.hint::before { content: "↳ "; color: var(--dim); }
-.hint-touch { display: none; }
 @media (hover: none) {
-  .hint-fine { display: none; }
-  .hint-touch { display: inline; }
   .xray-key { display: none; }
 }
 
