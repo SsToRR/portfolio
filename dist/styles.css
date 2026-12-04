@@ -599,11 +599,12 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 
 /* ---------- Next ---------- */
 /* A roadmap: now → 2028 (KBTU) → open roles. The packet runs along the solid part; the open future is dashed. */
-.roadmap { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding-top: 6px; }
-.roadmap::before { content: ""; position: absolute; left: 0; right: 33%; top: 37px; height: 2px; background: linear-gradient(90deg, var(--ok), var(--line-2)); }
-.roadmap::after { content: ""; position: absolute; left: 67%; right: 0; top: 37px; border-top: 2px dashed var(--line-2); }
+/* Geometry: label row 20px + 12px gap, so every dot's centre sits at 39px; the track is drawn through that line. */
+.roadmap { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; --track-y: 38px; }
+.roadmap::before { content: ""; position: absolute; left: 7px; right: 33%; top: var(--track-y); height: 2px; background: linear-gradient(90deg, var(--ok), var(--line-2)); }
+.roadmap::after { content: ""; position: absolute; left: 67%; right: 0; top: var(--track-y); border-top: 2px dashed var(--line-2); }
 .stop { position: relative; display: grid; align-content: start; justify-items: start; gap: 12px; }
-.stop-when { font-size: 12px; color: var(--mute); }
+.stop-when { height: 20px; font-size: 12px; line-height: 20px; color: var(--mute); }
 .stop-dot { position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--ok); }
 .stop:first-child .stop-dot { background: var(--ok); box-shadow: 0 0 0 6px rgb(69 212 131 / .15); animation: now-pulse 2.4s ease-in-out infinite; }
 .stop-mile .stop-dot { border-radius: 3px; transform: rotate(45deg); border-color: var(--fg); }

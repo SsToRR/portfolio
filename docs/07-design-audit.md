@@ -108,3 +108,6 @@ Owner feedback after launch on Vercel: "don't you think it is overwhelming? … 
 
 **Verification (local, 5 Dec 2026):** `verify_site.py` 35/35 (new test 35); `browser_check.py` pass; `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit; runtime scan shows only names and numbers identical across EN/KK/RU; `details` opens with Enter; screenshots reviewed in EN and KK at 1440px and RU at 390px. Two defects found in review and fixed: "ана тілі" wrapped in the Kazakh language meter, and on phones the bars did not line up when a language name wrapped.
 
+### B5. Roadmap dots below the line (owner report, 5 Dec 2026) ✅
+**Problem:** the track was drawn at a fixed 37px while each dot's position depended on the height of the label above it, so the dots sat about 7px below the line.
+**Decision / result:** Done. The label row has a fixed 20px height and the track is drawn at `--track-y` through the dots' centres; measured offset 0px at 1265px, 1440px and on mobile (T3-45).
