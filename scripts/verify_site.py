@@ -230,6 +230,24 @@ class TraceSiteChecks(unittest.TestCase):
         self.assertNotIn(".resp dt { color: var(--acc)", CSS)
         self.assertNotIn('class="pid"', HTML)
 
+    # --- Iteration 3.3: sections show data instead of text rows -----------
+    def test_35_sections_visualise_real_data(self) -> None:
+        # /about: stack as layers client → server → data, ai and ops as rails
+        self.assertEqual(3, HTML.count('<div class="layer">'))
+        self.assertEqual(2, HTML.count('<div class="rail">'))
+        # /work: every description sits behind a native <details> (works without JS)
+        self.assertEqual(4, HTML.count('<details class="ep-more">'))
+        # /beyond: real numbers, six hobby icons, CEFR levels from the CV
+        for n in ('data-count="800"', 'data-count="1300"'):
+            self.assertIn(n, HTML)
+        self.assertEqual(6, HTML.count('<li class="hobby '))
+        self.assertEqual(["7", "5", "5"], re.findall(r'--lvl:(\d)', HTML))
+        # /next: three stops, the milestone is the real graduation year
+        self.assertEqual(3, HTML.count('<li class="stop'))
+        self.assertIn('<span class="stop-when mono">2028</span>', HTML)
+        self.assertNotIn('class="procs', HTML)
+        self.assertNotIn('class="queue', HTML)
+
     def test_34_request_completed_uses_real_time(self) -> None:
         self.assertIn('id="reqDone"', HTML)
         self.assertIn("doneMs = performance.now()", APP)

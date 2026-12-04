@@ -206,6 +206,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted. I deployed to Vercel myself (`https://ibrayev-miras.vercel.app/`). The hint removal was my own design call.
 
+### AI-25 - "Is it overwhelming?": data instead of text (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompts:** “don't you think it is overwhelming? I think in /beyond for example we could show the info using diagramm or some icons i don't know. Maybe we can change how data is presented/showed in the website? What ideas you can propose?”, then “1. ok 2. ok 3. ok 4. good Do them”
+
+**Outcome summary:** The agent paused the launch work (no tag or final screenshots, so they would match the final design), screenshotted every section of the live site and diagnosed the problem: below the hero, /about, /beyond and /next all repeated "headline + rows of text". It proposed five options with ASCII mock-ups and a recommendation, warning that "time per hobby" bars would be invented data. After my choice it built them (see `docs/07-design-audit.md`, B1–B4): /beyond with counters, six original SVG hobby icons and CEFR language bars; the /about stack as a client → server → data layer diagram with ai/ops rails; /next as a roadmap to 2028; project descriptions behind `details`. It translated six stack terms that had stayed English, added structural test 35, and found and fixed two layout defects in its own screenshot review (Kazakh "ана тілі" wrapping; misaligned language bars on phones).
+
+**My evaluation:** Accepted B1–B4; rejected the alternative of a second graph in /beyond (it would repeat the hero). Evidence: `dist/`, tests T3-37 … T3-41, screenshots in `docs/screenshots/`.
+
 ## Decisions on AI suggestions
 
 ### Accepted

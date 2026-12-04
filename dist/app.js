@@ -544,7 +544,7 @@
     const start = performance.now(), dur = 1400;
     const step = (now) => {
       const p = Math.min(1, (now - start) / dur);
-      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3)));
+      el.textContent = Math.round(end * (1 - Math.pow(1 - p, 3))).toLocaleString("en-US");
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);

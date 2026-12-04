@@ -15,9 +15,9 @@
   <link rel="preconnect" href="https://cdn.prtner.ai" crossorigin />
   <link rel="stylesheet" href="https://cdn.prtner.ai/1.1.0/pixel.css" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&family=JetBrains+Mono:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=21" />
-  <script src="i18n.js?v=21" defer></script>
-  <script src="app.js?v=21" defer></script>
+  <link rel="stylesheet" href="styles.css?v=22" />
+  <script src="i18n.js?v=22" defer></script>
+  <script src="app.js?v=22" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main" data-i18n="ui.skip">Skip to content</a>
@@ -147,12 +147,19 @@
           <li><span class="mono dim">04</span><span data-i18n="about.b4">LLMs only where they truly help the product</span></li>
         </ul>
       </div>
-      <div class="stack reveal" data-src="index.html › #about .stack" aria-label="Tech stack" data-i18n-attr="aria-label:about.stack">
-        <div class="stack-row"><span class="stack-key mono" data-i18n="about.k1">server</span><p>Python · FastAPI · Django · DRF · REST · JWT / OTP · background workers</p></div>
-        <div class="stack-row"><span class="stack-key mono" data-i18n="about.k2">client</span><p>React · Next.js · Vue · JavaScript · HTML / CSS · Flutter Web · Figma</p></div>
-        <div class="stack-row"><span class="stack-key mono" data-i18n="about.k3">data</span><p>PostgreSQL · Redis · ClickHouse · SQL tuning · indexes · data modeling</p></div>
-        <div class="stack-row"><span class="stack-key mono" data-i18n="about.k4">ai</span><p>OpenAI · Claude · Gemini · MCP servers · RAG · embeddings · tool calling</p></div>
-        <div class="stack-row"><span class="stack-key mono" data-i18n="about.k5">ops</span><p>Docker · GitHub Actions · CI/CD · Playwright · Selenium · WebRTC · Vercel</p></div>
+      <div class="layers reveal" role="group" data-src="index.html › #about .layers" aria-label="Tech stack" data-i18n-attr="aria-label:about.stack">
+        <div class="layers-main">
+          <b class="layer-packet" aria-hidden="true"></b>
+          <div class="layer"><span class="layer-key mono" data-i18n="about.k2">client</span><ul class="techs"><li>React</li><li>Next.js</li><li>Vue</li><li>JavaScript</li><li>HTML / CSS</li><li>Flutter Web</li><li>Figma</li></ul></div>
+          <div class="layer-link mono" aria-hidden="true">REST · JWT / OTP</div>
+          <div class="layer"><span class="layer-key mono" data-i18n="about.k1">server</span><ul class="techs"><li>Python</li><li>FastAPI</li><li>Django</li><li>DRF</li><li>REST</li><li>JWT / OTP</li><li><span data-i18n="about.workers">background workers</span></li></ul></div>
+          <div class="layer-link mono" aria-hidden="true">SQL · cache · queue</div>
+          <div class="layer"><span class="layer-key mono" data-i18n="about.k3">data</span><ul class="techs"><li>PostgreSQL</li><li>Redis</li><li>ClickHouse</li><li><span data-i18n="about.tuning">SQL tuning</span></li><li><span data-i18n="about.indexes">indexes</span></li><li><span data-i18n="about.modeling">data modeling</span></li></ul></div>
+        </div>
+        <div class="layers-side">
+          <div class="rail"><span class="layer-key mono" data-i18n="about.k4">ai</span><ul class="techs"><li>OpenAI</li><li>Claude</li><li>Gemini</li><li><span data-i18n="about.mcp">MCP servers</span></li><li>RAG</li><li><span data-i18n="about.embed">embeddings</span></li><li><span data-i18n="about.tools">tool calling</span></li></ul></div>
+          <div class="rail"><span class="layer-key mono" data-i18n="about.k5">ops</span><ul class="techs"><li>Docker</li><li>GitHub Actions</li><li>CI/CD</li><li>Playwright</li><li>Selenium</li><li>WebRTC</li><li>Vercel</li></ul></div>
+        </div>
       </div>
     </section>
 
@@ -168,8 +175,8 @@
         <article class="endpoint reveal" data-card>
           <div class="ep-top mono"><span class="verb v-stream">STREAM</span><span>/dapmeet/captions</span><span class="ep-org dim">Robolabs AI · 2026</span></div>
           <h3 data-i18n="w1.title">DapMeet — meeting intelligence</h3>
-          <p data-i18n="w1.desc">Real-time captions from Zoom and Teams. Moving ingestion from one request per segment to 5-second batches stopped the server crashes; an MCP server lets Claude answer questions about any meeting.</p>
           <div class="flow mono" aria-hidden="true"><span>Zoom/Teams</span><i></i><span data-i18n="f.batch">batch 5s</span><i></i><span>PostgreSQL</span><i></i><span>MCP</span><i></i><span>Claude</span></div>
+          <details class="ep-more"><summary class="mono" data-i18n="work.more">details</summary><p data-i18n="w1.desc">Real-time captions from Zoom and Teams. Moving ingestion from one request per segment to 5-second batches stopped the server crashes; an MCP server lets Claude answer questions about any meeting.</p></details>
           <dl class="headers mono">
             <div><dt>x-meetings</dt><dd>4,000+</dd></div>
             <div><dt>x-segments</dt><dd>9.5M+</dd></div>
@@ -181,8 +188,8 @@
         <article class="endpoint reveal" data-card>
           <div class="ep-top mono"><span class="verb v-queue">QUEUE</span><span>/2gis/reviews</span><span class="ep-org dim">Robolabs AI · 2026</span></div>
           <h3 data-i18n="w2.title">2GIS review automation</h3>
-          <p data-i18n="w2.desc">An AI platform that replies to customer reviews on 2GIS — designed, built, tested and deployed by me alone.</p>
           <div class="flow mono" aria-hidden="true"><span>2GIS</span><i></i><span>Playwright</span><i></i><span data-i18n="f.queue">Redis queue</span><i></i><span>LLM</span><i></i><span data-i18n="f.reply">reply</span></div>
+          <details class="ep-more"><summary class="mono" data-i18n="work.more">details</summary><p data-i18n="w2.desc">An AI platform that replies to customer reviews on 2GIS — designed, built, tested and deployed by me alone.</p></details>
           <dl class="headers mono">
             <div><dt>x-locations</dt><dd>27</dd></div>
             <div><dt>x-reviews</dt><dd>1,400+</dd></div>
@@ -193,8 +200,8 @@
         <article class="endpoint reveal" data-card>
           <div class="ep-top mono"><span class="verb v-auth">AUTH</span><span>/arqa/mobile</span><span class="ep-org dim">Arqa CC · <span data-i18n="w3.when">2026 → now</span></span></div>
           <h3 data-i18n="w3.title">Mobile app backend</h3>
-          <p data-i18n="w3.desc">Sole owner of a mobile app's architecture and FastAPI backend: data model, OTP sign-in with tokens and sessions, a Flutter Web admin panel and Kaspi / Interpay payments.</p>
           <div class="flow mono" aria-hidden="true"><span data-i18n="f.mobile">mobile</span><i></i><span>OTP</span><i></i><span>FastAPI</span><i></i><span>Interpay · Kaspi</span></div>
+          <details class="ep-more"><summary class="mono" data-i18n="work.more">details</summary><p data-i18n="w3.desc">Sole owner of a mobile app's architecture and FastAPI backend: data model, OTP sign-in with tokens and sessions, a Flutter Web admin panel and Kaspi / Interpay payments.</p></details>
           <dl class="headers mono">
             <div><dt>x-role</dt><dd data-i18n="w3.role">sole backend owner</dd></div>
             <div><dt>x-auth</dt><dd data-i18n="w3.auth">OTP · tokens · sessions</dd></div>
@@ -205,8 +212,8 @@
         <article class="endpoint reveal" data-card>
           <div class="ep-top mono"><span class="verb v-vision">VISION</span><span>/school/gate</span><span class="ep-org dim">KTL Oskemen · 2023–24</span></div>
           <h3 data-i18n="w4.title">School safety AI</h3>
-          <p data-i18n="w4.desc">A face-recognition entry system for my school: it let students and staff in and flagged unregistered people and vehicles.</p>
           <div class="flow mono" aria-hidden="true"><span data-i18n="f.camera">camera</span><i></i><span>OpenCV</span><i></i><span data-i18n="f.face">face / OCR</span><i></i><span data-i18n="f.allow">allow · flag</span></div>
+          <details class="ep-more"><summary class="mono" data-i18n="work.more">details</summary><p data-i18n="w4.desc">A face-recognition entry system for my school: it let students and staff in and flagged unregistered people and vehicles.</p></details>
           <dl class="headers mono">
             <div><dt>x-award</dt><dd data-i18n="w4.award">1st place · regional</dd></div>
             <div><dt>x-grant</dt><dd>₸1,850,000</dd></div>
@@ -338,37 +345,39 @@
         <h2 id="beyond-title" data-i18n="beyond.title">Background processes.</h2>
         <p class="sec-sub" data-i18n="beyond.sub">What keeps running when I close the editor.</p>
       </header>
-      <div class="procs" data-src="index.html › #beyond .procs">
-        <article class="proc reveal">
-          <h3 data-i18n="beyond.teachT">Teaching for free</h3>
-          <div class="proc-body">
-            <p data-i18n="beyond.teach">A free Telegram channel on programming, algorithms and data structures — 800+ subscribers at its peak.</p>
-          </div>
-        </article>
-        <article class="proc reveal">
-          <h3 data-i18n="beyond.tiktokT">Creating</h3>
-          <div class="proc-body">
-            <p data-i18n="beyond.tiktok">A TikTok account with 1,300+ followers.</p>
-          </div>
-        </article>
-        <article class="proc reveal">
+      <div class="beyond" data-src="index.html › #beyond · app.js › countUp">
+        <div class="reach">
+          <article class="reach-card reveal">
+            <p class="reach-num"><span data-count="800">800</span>+</p>
+            <h3 data-i18n="beyond.teachT">Teaching for free</h3>
+            <p class="dim" data-i18n="beyond.teachU">subscribers at peak · a free Telegram channel on programming, algorithms and data structures</p>
+          </article>
+          <article class="reach-card reveal">
+            <p class="reach-num"><span data-count="1300">1,300</span>+</p>
+            <h3 data-i18n="beyond.tiktokT">Creating</h3>
+            <p class="dim" data-i18n="beyond.tiktokU">followers on TikTok</p>
+          </article>
+        </div>
+        <div class="hobbies reveal">
           <h3 data-i18n="beyond.hobbyT">Moving</h3>
-          <div class="proc-body">
-            <ul class="tags" aria-label="Hobbies" data-i18n-attr="aria-label:beyond.hobbyT">
-              <li data-i18n="h.basketball">basketball</li><li data-i18n="h.snowboard">snowboarding</li><li data-i18n="h.volleyball">volleyball</li><li data-i18n="h.mma">MMA</li><li data-i18n="h.gym">gym</li><li data-i18n="h.vibe">vibe coding</li>
-            </ul>
-          </div>
-        </article>
-        <article class="proc reveal">
+          <ul class="hobby-grid" aria-label="Hobbies" data-i18n-attr="aria-label:beyond.hobbyT">
+            <li class="hobby hb-basketball"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.7 5.7c3.1 3.4 3.1 9.2 0 12.6M18.3 5.7c-3.1 3.4-3.1 9.2 0 12.6"/></svg><span data-i18n="h.basketball">basketball</span></li>
+            <li class="hobby hb-snowboard"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.6 16.9 16.9 3.6a2.3 2.3 0 0 1 3.4 3.3L7 20.3a2.3 2.3 0 0 1-3.4-3.4Z"/><path d="m8.6 12.6 2.8 2.8M12.6 8.6l2.8 2.8"/></svg><span data-i18n="h.snowboard">snowboarding</span></li>
+            <li class="hobby hb-volleyball"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 12c.2-3.8 1.6-6.8 4.3-8M12 12c-3.3 1.9-6.7 2-8.9.9M12 12c3.3 1.9 5.2 4.8 5.3 7.8"/></svg><span data-i18n="h.volleyball">volleyball</span></li>
+            <li class="hobby hb-mma"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 11V7a4 4 0 0 1 4-4h2.5A4.5 4.5 0 0 1 18 7.5V13a5 5 0 0 1-5 5h-1.5A4.5 4.5 0 0 1 7 13.5Z"/><path d="M7 11H5.5a1.75 1.75 0 0 0 0 3.5H7M8.5 18v3h8v-4M10.5 8.5H15"/></svg><span data-i18n="h.mma">MMA</span></li>
+            <li class="hobby hb-gym"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 6v12M17.5 6v12M3.5 9v6M20.5 9v6M6.5 12h11"/></svg><span data-i18n="h.gym">gym</span></li>
+            <li class="hobby hb-vibe"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M13.5 5.5l-3 13"/></svg><span data-i18n="h.vibe">vibe coding</span></li>
+          </ul>
+        </div>
+        <div class="cefr reveal">
           <h3 data-i18n="beyond.langT">Languages</h3>
-          <div class="proc-body">
-            <ul class="langs">
-              <li><span data-i18n="l.kk">Kazakh</span><b data-i18n="l.native">native</b></li>
-              <li><span data-i18n="l.en">English</span><b>C1</b></li>
-              <li><span data-i18n="l.ru">Russian</span><b>C1</b></li>
-            </ul>
-          </div>
-        </article>
+          <div class="cefr-scale mono" aria-hidden="true"><span>A1</span><span>A2</span><span>B1</span><span>B2</span><span>C1</span><span>C2</span><span data-i18n="l.native">native</span></div>
+          <ul class="cefr-rows">
+            <li><span class="cefr-lang" data-i18n="l.kk">Kazakh</span><span class="cefr-track" aria-hidden="true"><i style="--lvl:7"></i></span><b class="mono" data-i18n="l.native">native</b></li>
+            <li><span class="cefr-lang" data-i18n="l.en">English</span><span class="cefr-track" aria-hidden="true"><i style="--lvl:5"></i></span><b class="mono">C1</b></li>
+            <li><span class="cefr-lang" data-i18n="l.ru">Russian</span><span class="cefr-track" aria-hidden="true"><i style="--lvl:5"></i></span><b class="mono">C1</b></li>
+          </ul>
+        </div>
       </div>
     </section>
 
@@ -378,10 +387,10 @@
         <code class="route">/next</code>
         <h2 id="next-title" data-i18n="next.title">Queued jobs.</h2>
       </header>
-      <ol class="queue" data-src="index.html › #next .queue">
-        <li class="job reveal"><span class="mono job-state run" data-i18n="next.s1">in progress</span><p data-i18n="next.j1">Grow deep expertise in backend engineering, AI systems and system design.</p></li>
-        <li class="job reveal"><span class="mono job-state run" data-i18n="next.s1">in progress</span><p data-i18n="next.j2">Finish my Information Systems degree at KBTU — class of 2028.</p></li>
-        <li class="job reveal"><span class="mono job-state wait" data-i18n="next.s2">open</span><p data-i18n="next.j3">Remote and international engineering roles where reliability matters.</p></li>
+      <ol class="roadmap" data-src="index.html › #next .roadmap">
+        <li class="stop reveal"><span class="stop-when mono" data-i18n="next.t1">now</span><span class="stop-dot" aria-hidden="true"></span><span class="mono job-state run" data-i18n="next.s1">in progress</span><p data-i18n="next.j1">Grow deep expertise in backend engineering, AI systems and system design.</p></li>
+        <li class="stop stop-mile reveal"><span class="stop-when mono">2028</span><span class="stop-dot" aria-hidden="true"></span><span class="mono job-state run" data-i18n="next.s1">in progress</span><p data-i18n="next.j2">Finish my Information Systems degree at KBTU — class of 2028.</p></li>
+        <li class="stop stop-open reveal"><span class="stop-when mono" data-i18n="next.t3">next</span><span class="stop-dot" aria-hidden="true"></span><span class="mono job-state wait" data-i18n="next.s2">open</span><p data-i18n="next.j3">Remote and international engineering roles where reliability matters.</p></li>
       </ol>
     </section>
 

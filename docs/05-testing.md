@@ -1,13 +1,13 @@
 # Test plan, traceability and results
 
-**Current release under test:** iteration 3.2 ("Trace"), local build, 4 December 2026 (Asia/Almaty).
+**Current release under test:** iteration 3.3 ("Trace"), 5 December 2026 (Asia/Almaty).
 **Who ran the tests:** Claude Code (Opus 5.5), driving Chrome, Firefox and WebKit through Playwright; results checked by Miras.
 **Commands:**
-- `python3 scripts/verify_site.py`: 34 structural checks (V-01 … V-34)
+- `python3 scripts/verify_site.py`: 35 structural checks (V-01 … V-35)
 - `python3 scripts/browser_check.py`: 3 languages × desktop/mobile
 - `python3 scripts/browser_extra_check.py`: keyboard, reduced motion, copy, error handling, cross-browser (T3-26 … T3-33)
 
-**Summary:** 34/34 structural checks pass; every executed browser check passes. Not yet done: the deployed-site checks (AC-13), listed under "Pending" below and not claimed.
+**Summary:** 35/35 structural checks pass; every executed browser check passes. Not yet done: the deployed-site checks (AC-13), listed under "Pending" below and not claimed.
 
 ## Acceptance-criteria traceability
 
@@ -34,9 +34,9 @@ Every acceptance criterion from `docs/01-requirements-and-backlog.md` maps to at
 
 Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-26, T3-28); three-language switching (V-05…V-09, T3-03, T3-04, T3-34); responsive layouts (V-24, T3-02, T3-09, T3-33); links (V-03, V-18); forms (none exist by design, V-19 asserts that); accessibility (V-13…V-17, T3-26…T3-29); browser compatibility (T3-33); error handling (V-21, T3-31, T3-32); deployed-site checks (AC-13, pending).
 
-## Structural checks (V-01 … V-34)
+## Structural checks (V-01 … V-35)
 
-`python3 scripts/verify_site.py` → **34 passed, 0 failed** (4 Dec 2026).
+`python3 scripts/verify_site.py` → **35 passed, 0 failed** (5 Dec 2026).
 
 | V | Check | V | Check |
 |---|---|---|---|
@@ -54,9 +54,10 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | 12 | Education and coursework | 29 | Spine; trace hidden on hero |
 | 13 | Skip link, focus, reduced motion | 30 | Build stamp placeholder; no card tilt |
 | 14 | Decorative layers hidden from assistive tech | 31 | Top-bar backdrop; chaos above the fold |
-| 15 | Keyboard-operable widgets | 32 | Touch hint; calmer project cards |
+| 15 | Keyboard-operable widgets | 32 | Hero hint removed; calmer project cards |
 | 16 | Touch targets; cursor only for fine pointers | 33 | Rail, headline scale, orange discipline |
 | 17 | Split hero name keeps its accessible label | 34 | "Request completed" uses real time |
+|  |  | 35 | Iteration 3.3: layers, details, counters, icons, CEFR, roadmap |
 
 ## Iteration 3.2 compliance run (4 Dec 2026, `scripts/browser_extra_check.py` and runtime scan)
 
@@ -74,6 +75,11 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | T3-34 | Runtime scan: no human-language string left untranslated in KK/RU (labels, metadata, `aria-label`) | Playwright DOM diff EN vs KK vs RU | Fail (10 strings: brand label, `og:` metadata, "now", header values, pipeline words, "Almaty", TRACE, ops) → translated → Pass. Remaining identical strings are code (routes, `x-` headers, SQL, tech names) or official course titles. |
 | T3-35 | `package_site.py` writes the git commit into the footer of the zip (`-dirty` while uncommitted) | Run the script; read `index.html` from the zip | Pass (`ca12b2e-dirty` before commit; clean hash after commit) |
 | T3-36 | Hero hint removed (iteration 3.3): no `hero.hint*` keys in HTML or `i18n.js`, hero layout intact in RU desktop (1440px) and KK mobile | V-32 plus headless Chrome screenshots | Pass |
+| T3-37 | Iteration 3.3 visual sections: layers, details, counters, hobby icons, CEFR bars, roadmap (V-35) | `verify_site.py` | Pass (35/35) |
+| T3-38 | Iteration 3.3 in 3 languages × desktop/mobile: no JS errors, no overflow; reduced motion, no-JS and 3 engines | `browser_check.py`, `browser_extra_check.py` | Pass (11/11) |
+| T3-39 | Runtime scan of the new sections: only names and numbers identical across EN/KK/RU | Playwright DOM diff | Pass |
+| T3-40 | Project `details` opens with Enter and shows the translated text (RU) | Playwright keyboard | Pass |
+| T3-41 | Visual review EN/KK 1440px, RU/KK 390px | Screenshots | Fail (KK "ана тілі" wrapped; mobile bars misaligned) → fixed → Pass |
 
 ## Security and dependability review
 

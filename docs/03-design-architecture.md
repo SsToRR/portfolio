@@ -15,8 +15,8 @@ flowchart TD
   Home --> Exp["/experience: 7 roles on a timeline"]
   Home --> Edu["/education: KBTU, school, SQL coursework console"]
   Home --> Ach["/achievements: ICPC, Codeforces, exhibition, olympiad"]
-  Home --> Beyond["/beyond: teaching, TikTok, hobbies, languages"]
-  Home --> Next["/next: future plans as queued jobs"]
+  Home --> Beyond["/beyond: audience counters, hobby icons, CEFR language bars"]
+  Home --> Next["/next: future plans on a roadmap (now → 2028 → open)"]
   Home --> Contact["200 OK: contact + privacy.txt"]
   Exp -. "project details" .-> Work
   Chrome["Top bar on every screen: brand · status · x-ray · ҚАЗ / РУС / ENG · Menu (mobile)"] -.-> Home
@@ -41,19 +41,19 @@ flowchart TD
 │               │ summary…                 │                                    │
 │        ╱   ⑥  └─────────────────────┘ ⑧ ╲                                    │
 │ ┌/beyond┐            ┌▤ /next┐            ┌200 OK contact┐                   │
-│ ↳ hint: drag · click to open · click grid for BFS                             │
 ├──────────────────────────────────────────────────────────────────────────────┤
 │ │                                                                     ┌──┐    │
 │ ■── (/about)  Section headline                                      │▬▬│ rail│
-│ │   content (text + list, stack table)                              │▬▬│    │
+│ │   text + list; stack drawn as layers client→server→data + ai/ops  │▬▬│    │
 │ ◆ packet rides the spine                                            │▬ │    │
 │ ■── (/work)   Systems running in production.                        │  │    │
-│ │   [card][card]  route · title · 1–2 lines · pipeline · x-headers   └──┘    │
+│ │   [card][card]  route · title · pipeline · [+ details] · x-headers └──┘    │
 │ │   [card][card]                                                             │
 │ ■── (/experience) timeline: label │ bars on a year axis → one detail card    │
 │ ■── (/education) 2 school cards + SQL console with semester tabs            │
 │ ■── (/achievements) 4 pixel-numeral tiles                                   │
-│ ■── (/beyond) 4 even rows   ■── (/next) 3 queued jobs                       │
+│ ■── (/beyond) [800+][1,300+] counters · 3×2 hobby icons · CEFR bars        │
+│ ■── (/next) roadmap ●now ──── ◆2028 ──── ◌open (dashed)                    │
 │ ■── (200 OK) headline + response block (x-email copy, GitHub, LinkedIn)     │
 │        "· request completed in N s"   + privacy.txt                         │
 ├──────────────────────────────────────────────────────────────────────────────┤
@@ -81,12 +81,16 @@ flowchart TD
 │   ③──────────┼──────────④    │
 │ [/experience]│ [/education]  │
 │   …          │     …         │
-│ ↳ tap a service · tap grid    │
 ├──────────────────────────────┤
 │▌■ (/about) headline           │  spine on the left edge
-│▌  text, stack rows stacked    │
+│▌  text, layers stacked, rails │
+│▌  below them                  │
 │▌■ (/work) cards one per row,  │
-│▌  pipeline scrolls sideways   │
+│▌  pipeline scrolls sideways,  │
+│▌  [+ details] opens the text  │
+│▌■ /beyond: counters, 2×3 icons│
+│▌  language name above its bar │
+│▌■ /next: vertical roadmap     │
 │▌■ timeline: label above bar   │
 │▌  …                           │
 │▌■ 200 OK · response block     │
@@ -160,10 +164,12 @@ flowchart LR
 6. **A visible chaos button instead of a hidden gesture.** It is discoverable and works with touch and keyboard. Trade-off: less of an easter egg.
 7. **A slim rail instead of a side panel (iteration 3.2 audit).** The content gets about 200px back. Trade-off: labels appear only on hover or focus, and the Menu sheet stays the explicit option on smaller screens.
 8. **Orange means "live".** Only the moving request, the current state and hover are orange. Trade-off: fewer colour accents on static labels.
+9. **Show data, not rows of text (iteration 3.3).** Every section below the hero now has its own visual form built only from real facts: the stack as an architecture diagram, audience numbers as counters, hobbies as icons, languages on the real CEFR scale, plans on a roadmap. Trade-off: more markup and CSS; invented quantities (for example "time spent per hobby") were rejected because they would be false claims.
+10. **Project descriptions behind a native `<details>`.** Cards show the pipeline and the numbers first; the paragraph opens on demand. Trade-off: one extra click to read the story, but it works without JavaScript and with the keyboard.
 
 ## Reuse and licences
 
-No code library is reused; all layout, effects and the favicon are original code. Reused assets are fonts only: Inter Tight and JetBrains Mono (Google Fonts, SIL OFL 1.1) and Medeo Pixel (Medeo CDN, SIL OFL 1.1). The asset inventory with sources is in `docs/02-content-privacy.md`; the project licence is in `LICENSE.md`.
+No code library is reused; all layout, effects, the favicon and the six hobby icons (inline SVG drawn for this site) are original code. Reused assets are fonts only: Inter Tight and JetBrains Mono (Google Fonts, SIL OFL 1.1) and Medeo Pixel (Medeo CDN, SIL OFL 1.1). The asset inventory with sources is in `docs/02-content-privacy.md`; the project licence is in `LICENSE.md`.
 
 **Originality note.** damir.top was studied only as an example of a site with one strong idea. Its terminal framing, shell-command contact links, `// 01` headers, bracketed nav and uptime counter were deliberately not used.
 
@@ -219,3 +225,12 @@ sequenceDiagram
 ### Iteration 3.2 — design audit
 
 Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.
+
+### Iteration 3.3 — data instead of text rows (5 Dec 2026)
+
+Owner feedback: below the hero the page felt overwhelming, because almost every section was a headline plus rows of text. Changes (all facts unchanged, all labels in EN/KK/RU):
+- **/about:** the five-row tech table became a layer diagram (client → server → data) with a packet travelling down it, and `ai` / `ops` as cross-cutting rails.
+- **/work:** each description moved into a `details` disclosure, so a card shows route, title, pipeline and numbers first.
+- **/beyond:** Telegram (800+) and TikTok (1,300+) are counters; hobbies are six original line icons with a small hover animation each; languages are bars on the CEFR scale (A1…C2, native).
+- **/next:** the list became a roadmap: now (in progress) → 2028 KBTU graduation (milestone) → open roles (dashed, no invented date).
+

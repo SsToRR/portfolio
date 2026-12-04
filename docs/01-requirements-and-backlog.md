@@ -98,6 +98,7 @@ Current baseline: iteration 3.2 ("Trace"), 4 December 2026. Earlier baselines (i
 | 3 | 4 Dec 2026 | "Trace" redesign for originality: trace navigation, timeline, SQL console, service-graph home | Done (`0166a2f`, `c90025f`) |
 | 3.1 | 4 Dec 2026 | Spine, chaos mode, 429 limiter, x-ray, build stamp, pixel accents; fixed the BFS click bug | Done |
 | 3.2 | 4 Dec 2026 | First-visitor design audit, 11 items (`docs/07-design-audit.md`); assignment compliance pass | Done |
+| 3.3 | 5 Dec 2026 | Owner feedback "overwhelming": stack as layer diagram, /beyond counters + icons + CEFR bars, /next roadmap, project details collapsed (`docs/07`, B1–B4) | Done |
 | 4 | by 6 Dec 2026 | Launch: GitHub Pages deploy, live checks, screenshots, release tag | Pending (Miras) |
 
 Open backlog (priority order):

@@ -89,3 +89,22 @@ All results below were run by Claude Code on the local build on 4 Dec 2026.
 - Page length: desktop 8,129px → 7,538px (−7%), mobile 11,958px → 11,190px (−6%).
 
 Changed plans, recorded above: A2 (chaos moved to the top row instead of squeezing the graph) and A9 (done through A11).
+
+## Iteration 3.3: show data instead of text rows (5 Dec 2026)
+
+Owner feedback after launch on Vercel: "don't you think it is overwhelming? … in /beyond we could show the info using a diagram or some icons." The agent took screenshots of every section and found the cause: below the hero, /about, /beyond and /next all used the same headline-plus-text-rows pattern. It proposed five options; Miras chose B1–B4 and rejected a second graph for /beyond (it would repeat the hero).
+
+### B1. /beyond as counters, icons and a CEFR scale ✅
+**Decision / result:** Done. 800+ and 1,300+ count up in the pixel font; six hand-drawn SVG icons (basketball bounces, snowboard carves, volleyball spins, glove jabs, dumbbell lifts, code blinks on hover); Kazakh native, English C1 and Russian C1 as bars on A1…C2 + native. On phones the language name sits above its bar. Rejected: bars for "time per hobby", because those numbers do not exist.
+
+### B2. /about stack as a layer diagram ✅
+**Decision / result:** Done. client → server → data bands joined by labelled links (`REST · JWT / OTP`, `SQL · cache · queue`), a packet runs down the layers, `ai` and `ops` are dashed side rails. Six descriptive stack terms ("background workers", "indexes", …) that had stayed English are now translated.
+
+### B3. /next as a roadmap ✅
+**Decision / result:** Done. Three stops on a track: now (pulsing, in progress) → 2028 (milestone diamond, KBTU graduation) → next (dashed, open). Vertical on phones.
+
+### B4. /work: descriptions behind "details" ✅
+**Decision / result:** Done. A native `details` element per card ("details" / «толығырақ» / «подробнее»); works with Enter/Space and without JavaScript.
+
+**Verification (local, 5 Dec 2026):** `verify_site.py` 35/35 (new test 35); `browser_check.py` pass; `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit; runtime scan shows only names and numbers identical across EN/KK/RU; `details` opens with Enter; screenshots reviewed in EN and KK at 1440px and RU at 390px. Two defects found in review and fixed: "ана тілі" wrapped in the Kazakh language meter, and on phones the bars did not line up when a language name wrapped.
+
