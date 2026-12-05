@@ -127,3 +127,8 @@ Owner feedback after launch on Vercel: "don't you think it is overwhelming? … 
 **Problem:** the hero card still carried four small labels (PLAYER 1, handle, online, HTTP/2) competing with the name; the tech stack grouped tools loosely, so it read like a list of buzzwords.
 **Decision / result:** Done; see `docs/03-design-architecture.md`, "Iteration 3.6". The card is role eyebrow → name (surname in orange) → one meta row; the stack is six categories with a purpose line per tool. **Follow-up:** the plain role line looked weak and the second row of categories (AI, DevOps, Testing) was not connected to the root, so the categories became one row of open/close buttons with the tools shown under the open one.
 **Verification (local, 5 Dec 2026):** `verify_site.py` 36/36; `browser_check.py` pass; `browser_extra_check.py` 11/11; screenshots at 1440, 1100 and 390px; 429 still shown in the card.
+
+### B9. Make the main block white? (owner, 5 Dec 2026) ✅
+**Problem:** the hero card was the same dark material as the eight nodes, so it stood out only by size; the brief's "short introduction" depended on the role line alone.
+**Decision / result:** Done; see `docs/03-design-architecture.md`, "Iteration 3.7". The agent mocked a cream card before changing code (pure white rejected as glaring), then applied it with a one-sentence intro, plain nodes and a line icon for /next.
+**Verification (local, 5 Dec 2026):** `verify_site.py` 36/36; `browser_check.py` pass; `browser_extra_check.py` 11/11; screenshots EN 1440, RU 1280, KK 390; 429 still visible on cream.

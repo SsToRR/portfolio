@@ -242,6 +242,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted. Evidence: `dist/`, T3-54 … T3-56, `docs/07-design-audit.md` B8.
 
+### AI-29 - Cream hero card (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompts:** “maybe make the main block on the first page white? Or what? What would world's best UX/UI designers suggest for the main page”, then “okay, also, how would main block's info be changed?”
+
+**Outcome summary:** Before editing, the agent rendered a mock-up with injected CSS and recommended warm cream over pure white (white glares on near-black), a darker orange for contrast on cream, no hatching on the nodes and a calmer /next icon. For the content it proposed restoring one sentence of the old introduction (not the technology list), which also satisfies the brief's "short introduction". It also found that the x-ray button wrapped on phones.
+
+**My evaluation:** Accepted. Evidence: `dist/`, T3-58, T3-59, `docs/07-design-audit.md` B9.
+
 ## Decisions on AI suggestions
 
 ### Accepted

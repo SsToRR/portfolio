@@ -226,6 +226,14 @@ sequenceDiagram
 
 Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.
 
+### Iteration 3.7 — cream hero card (5 Dec 2026)
+
+- **One light object.** The hero card is printed on cream (`#f3ece2`, the site's text colour) with dark ink; it is the only light surface on the first screen, so it is the clear focal point, and the graph nodes become supporting navigation. It is the same material as the /contact block, so the request opens and closes on cream.
+- **Contrast.** On cream the accent darkens to `#d9480f` (≈3.5:1, enough for the large surname and the bold eyebrow); the status pill becomes dark green / red.
+- **Content.** One sentence returns under the name ("I design backends, data models and APIs — and take them all the way to production.", from the earlier lede, KK/RU reused) so the home page has the short introduction the brief requires; the technology list stays in /about.
+- **Less noise around it.** The diagonal hatching on the eight nodes was removed, and the /next node's three yellow slots became a line flag icon like the other nodes. The x-ray button no longer wraps on phones.
+- **Trade-off:** a light card on a dark page is a strong contrast jump; pure white glared in the mock-up, so the warm cream and a soft orange glow keep it part of the palette.
+
 ### Iteration 3.6 — hero card and tech stack (5 Dec 2026)
 
 - **Hero card hierarchy.** The card now holds only three levels, each in a different typeface and size so the eye reads them in order: the role as a small uppercase orange eyebrow above the name (JetBrains Mono, wide letter-spacing, a glowing dot), the name (Unbounded, largest; the surname in accent orange), and one quiet meta row in a darker footer strip (JetBrains Mono). Removed as noise: the PLAYER 1 badge, the `miras-ibrayev` handle, the "online" dot and `HTTP/2`. The meta row is `GET /miras → [200]` on the left and a pin icon with `Almaty · UTC+5` on the right; the status is a small green pill that turns red with `429` while the rate limiter is active.

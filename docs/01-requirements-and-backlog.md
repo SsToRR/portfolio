@@ -1,6 +1,6 @@
 # Requirements and delivery plan
 
-Current baseline: iteration 3.6 ("Trace"), released as `v1.0.3` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
+Current baseline: iteration 3.7 ("Trace"), released as `v1.0.4` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
 
 ## Product brief
 
@@ -25,7 +25,7 @@ Current baseline: iteration 3.6 ("Trace"), released as `v1.0.3` on 5 December 20
 
 | ID | Requirement | Priority |
 |---|---|---:|
-| FR-01 | The home page introduces Miras: name, role "Full-stack software engineer" and location as a one-card introduction, with a service graph whose eight nodes link to every section. | Must |
+| FR-01 | The home page introduces Miras: name, role "Full-stack software engineer", a one-sentence introduction and location in one card, with a service graph whose eight nodes link to every section. | Must |
 | FR-02 | Projects show four production systems, each with route, organisation and dates, a short description, a data pipeline and CV-backed metrics. | Must |
 | FR-03 | Experience shows seven roles on a real timeline (Sep 2022 → present); selecting a role shows its details. Arqa CC is current. | Must |
 | FR-04 | Education shows KBTU (Information Systems, 2024–2028), the previous school, and completed coursework by semester, with Fall 2026 marked in progress. | Must |
@@ -56,7 +56,7 @@ Current baseline: iteration 3.6 ("Trace"), released as `v1.0.3` on 5 December 20
 ## User stories and acceptance criteria
 
 **US-01 — Understand the profile (recruiter).** As a recruiter, I want to see who Miras is immediately, so I can decide whether to read further.
-- **AC-01** — *Given* the home page loads at 1440×900 or 390×844, *when* I look at the first screen, *then* I see the name, the role "Full-stack software engineer", the location (Almaty), and links to every section; the full summary is one click away in /about.
+- **AC-01** — *Given* the home page loads at 1440×900 or 390×844, *when* I look at the first screen, *then* I see the name, the role "Full-stack software engineer", a one-sentence introduction, the location (Almaty), and links to every section.
 
 **US-02 — Inspect evidence (engineering lead).** As an engineering lead, I want to see real systems with scale, so I can assess relevant experience.
 - **AC-02** — *Given* I open Projects, *when* I scan the four cards, *then* each shows a description, a data pipeline and CV-backed numbers without needing hover.
@@ -103,6 +103,7 @@ Current baseline: iteration 3.6 ("Trace"), released as `v1.0.3` on 5 December 20
 | 3.4 | 5 Dec 2026 | Owner feedback "make it ours, less overwhelming": warm palette + Unbounded headings, Player 1 card with XP bar, free-throw mini-game, home pills, /about skill tree with logos, Arqa CC featured in /work, ◀ ▶ role card, school logos, /beyond inventory, centred /contact block, instruction text removed (`docs/07`, B6) | Done; released as `v1.0.2` |
 | 3.5 | 5 Dec 2026 | Owner review of 3.4: home nodes back to mini blocks with icons, hero lede, XP bar and pixel hover removed, request line inside the card which answers 429 when throttled, tree root "Tech stack", Arqa CC architecture diagram + equal tiles, AMORIX project card (2×2), centred role card with instant switching, centred logos, languages removed (`docs/07`, B7) | Done (local) |
 | 3.6 | 5 Dec 2026 | Owner review: hero card reduced to name, role and one request/location row (PLAYER 1, handle, online dot and HTTP/2 removed); tech stack regrouped into six categories (Backend, Data, Frontend, AI, DevOps, Testing & automation) with a one-line purpose per tool; release `v1.0.3` | Done |
+| 3.7 | 5 Dec 2026 | Owner question "make the main block white?": hero card on cream (the only light object on the page, same material as /contact) with darker orange for contrast, one-sentence introduction restored under the name (meets the brief's "short introduction"), hatching removed from graph nodes, /next node uses a line icon, x-ray button no longer wraps on phones; release `v1.0.4` | Done |
 
 Open backlog (priority order):
 1. P1 — A printable one-page CV view generated from the same content (next improvement).

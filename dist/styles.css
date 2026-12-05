@@ -329,7 +329,6 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
   width: 196px; padding: 12px 14px; display: grid; gap: 4px;
   border: 1px solid var(--line-2); border-radius: 14px;
   background-color: rgb(21 17 14 / .94);
-  background-image: repeating-linear-gradient(135deg, rgb(143 178 255 / .06) 0 1px, transparent 1px 7px);
   transition: border-color .25s, box-shadow .25s, background-color .25s;
   touch-action: none; user-select: none;
   opacity: 0; animation: pop .6s var(--ease) forwards; animation-delay: var(--d, .2s);
@@ -340,15 +339,7 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .g-head { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--mute); }
 .g-node b { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
 .g-sub { font: 400 11px/1.4 var(--mono); color: var(--dim); }
-.g-ok { background-image: repeating-linear-gradient(135deg, rgb(244 193 82 / .08) 0 1px, transparent 1px 7px); }
 .g-ok .g-icon { color: var(--ok); }
-.g-queue { width: auto; grid-template-columns: auto auto; align-items: center; gap: 14px; background-image: repeating-linear-gradient(135deg, rgb(255 107 26 / .08) 0 1px, transparent 1px 7px); }
-.g-slots { display: grid; gap: 5px; padding: 7px 6px; border: 1px solid var(--line-2); border-radius: 8px; background: var(--bg); }
-.g-slots i { width: 18px; height: 14px; border-radius: 4px; background: var(--warn); opacity: .85; animation: slot 2.4s infinite; }
-.g-slots i:nth-child(2) { animation-delay: .8s; }
-.g-slots i:nth-child(3) { animation-delay: 1.6s; }
-@keyframes slot { 0%, 70%, 100% { opacity: .85; } 80% { opacity: .25; } }
-.g-qtext { display: grid; gap: 4px; }
 
 .g-node.down {
   border-color: var(--err); box-shadow: 0 0 0 4px rgb(255 77 94 / .12);
@@ -661,7 +652,6 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .g-head .g-icon { width: 24px; height: 24px; border-radius: 7px; }
 .g-icon .ic { width: 14px; height: 14px; }
 .g-core .g-icon .ic { color: #0c0a08; }
-.g-queue { min-width: 0; padding-left: 12px; }
 .g-ok .g-icon { color: var(--ok); }
 
 /* /about: icons on the principles + the skill tree */
@@ -840,7 +830,6 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
   .graph { height: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 26px 14px; padding-bottom: 8px; }
   .g-core { position: relative; left: auto; top: auto; transform: none; width: auto; grid-column: 1 / -1; margin-bottom: 18px; }
   .g-node { position: relative; left: auto; top: auto; transform: none; width: auto; }
-  .g-queue { grid-template-columns: auto 1fr; }
   .about-grid, .schools, .endpoints { grid-template-columns: 1fr; }
   .beyond { grid-template-columns: 1fr; }
   .roadmap { grid-template-columns: 1fr; gap: 26px; padding-left: 30px; }
@@ -913,3 +902,23 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
   .tree.acc .tleaf:not([hidden]) { animation: leafIn .35s var(--ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
 }
 @keyframes leafIn { from { opacity: 0; transform: translateY(-8px); } }
+
+/* Iteration 3.7: the hero card is printed on cream — the one light object on a dark page,
+   and the same material as the /contact block, so the request opens and closes on cream. */
+.g-core {
+  --ink: #16110d; --ink-2: #5f5448; --acc-ink: #d9480f;
+  background: #f3ece2; border-color: #f3ece2; color: var(--ink);
+  box-shadow: 0 0 0 8px rgb(243 236 226 / .06), 0 50px 100px -30px rgb(0 0 0 / .9), 0 0 120px -20px rgb(255 107 26 / .22);
+}
+.g-core .name { color: var(--ink); margin-bottom: 14px; }
+.g-core .name .word:last-of-type { color: var(--acc-ink); }
+.g-core .role { color: var(--acc-ink); }
+.g-core .role-dot { background: var(--acc-ink); box-shadow: 0 0 0 4px rgb(217 72 15 / .16); }
+.g-core .intro { margin: 0 0 26px; max-width: 34ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: var(--ink-2); }
+.g-core .core-req { background: #e8dfd2; border-top-color: #ddd2c3; color: var(--ink-2); }
+.g-core .core-req .method { color: var(--acc-ink); }
+.g-core .core-req .arrow, .g-core .core-req .where, .g-core .core-req .where .ic { color: #7d7064; }
+.g-core .core-req .st { color: #0f7a3d; background: rgb(15 122 61 / .12); }
+.g-core .core-req .st.bad { color: #fff; background: #c92a3a; }
+.g-core.throttled { border-color: #c92a3a; }
+.xray-btn { white-space: nowrap; }
