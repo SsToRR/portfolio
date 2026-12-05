@@ -226,6 +226,15 @@ sequenceDiagram
 
 Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.
 
+### Iteration 3.9 — the home page as an architecture diagram (5 Dec 2026)
+
+I asked the agent what was wrong with the first screen. It listed: orange used for about ten things, a hot corner in the card glow, eight identical blocks with no priority, lines that stopped short of the blocks or hit corners, uneven spacing, too many type treatments, and a line break after the dash. I accepted most of it but kept `GET` orange, the coloured packets on the lines, the card width and "inject a failure".
+
+- **Card:** an even inner glow instead of a bright top-left corner; the role is normal-case Inter in muted cream (the dot stays orange); the intro keeps the dash with the following word (`&nbsp;—&nbsp;`).
+- **Blocks as components.** Each section is drawn as the part it would be in a system-design diagram, with a small type tag: /about `doc` (folded page), /work `svc ×5` (stacked replicas, five projects), /experience `db` (cylinder: the record of roles), /education `pkg` (a box with a lid: a dependency), /achievements `metrics` (a small bar chart), /beyond `ext` (dashed: outside the system), /next `queue` (three job slots), /contact `200 OK` (green: the response, and the call to action). Tags are code tokens like the routes, so they are not translated; below 520px they are hidden to save width, and the shapes remain.
+- **Connectors:** orthogonal lines with one rounded elbow, starting on the card's edge and ending exactly on the block's edge; straight when aligned. Blocks are placed symmetrically (corners at 15/85% × 16/86%, sides at 9/91%, centre 8/92%).
+- **Trade-off:** eight different shapes are busier than eight identical boxes, but each now says what kind of section it is, and Contact stands out without a separate button.
+
 ### Iteration 3.8 — "ember" hero card (5 Dec 2026)
 
 - **Why:** on the live site the cream card felt like too hard a jump from the near-black page. The agent rendered three alternatives on the real page (`ember`, `espresso` mid-brown, solid orange) and I chose **ember**.

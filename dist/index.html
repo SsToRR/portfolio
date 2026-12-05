@@ -13,9 +13,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@200..800&family=Unbounded:wght@200..800&family=JetBrains+Mono:wght@400;500;700&display=swap" />
-  <link rel="stylesheet" href="styles.css?v=35" />
-  <script src="i18n.js?v=35" defer></script>
-  <script src="app.js?v=35" defer></script>
+  <link rel="stylesheet" href="styles.css?v=37" />
+  <script src="i18n.js?v=37" defer></script>
+  <script src="app.js?v=37" defer></script>
 </head>
 <body>
   <!-- Icon sprite: brand marks from Simple Icons (CC0, simpleicons.org); stroke icons drawn for this site. -->
@@ -100,42 +100,44 @@
         </svg>
 
         <div class="g-core" data-node="core">
-          <p class="role mono"><span class="role-dot" aria-hidden="true"></span><span data-i18n="hero.role">Full-stack software engineer</span></p>
+          <p class="role"><span class="role-dot" aria-hidden="true"></span><span data-i18n="hero.role">Full-stack software engineer</span></p>
           <h1 class="name" id="hero-name" data-i18n="hero.name" data-weight>Miras Ibrayev</h1>
-          <p class="intro" data-i18n="hero.intro">I design backends, data models and APIs — and take them all the way to production.</p>
+          <p class="intro" data-i18n="hero.intro">I design backends, data models and APIs&nbsp;—&nbsp;and take them all the way to production.</p>
           <div class="core-req mono"><span class="req" aria-hidden="true"><span class="method">GET</span> /miras <span class="arrow">→</span> <b class="st" data-req-status>200</b></span><span class="where"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="loc.almaty">Almaty</span> · UTC+5</span></div>
         </div>
 
-        <a class="g-node" href="#about" data-node="about" data-edge="1. GET /about" style="--x:13%;--y:15%">
-          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>/about</span>
+        <a class="g-node g-doc" href="#about" data-node="about" data-edge="1. GET /about" style="--x:15%;--y:16%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg></span>/about<span class="g-type" aria-hidden="true">doc</span></span>
           <b data-i18n="nav.about">About</b><span class="g-sub" data-i18n="g.about">how I work · stack</span>
         </a>
-        <a class="g-node" href="#work" data-node="work" data-edge="2. GET /work" style="--x:50%;--y:7%">
-          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-api"/></svg></span>/work</span>
+        <a class="g-node g-svc" href="#work" data-node="work" data-edge="2. GET /work" style="--x:50%;--y:8%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-api"/></svg></span>/work<span class="g-type" aria-hidden="true">svc ×5</span></span>
           <b data-i18n="nav.work">Projects</b><span class="g-sub" data-i18n="g.work">4 systems in production</span>
         </a>
-        <a class="g-node" href="#experience" data-node="experience" data-edge="3. GET /experience" style="--x:87%;--y:15%">
-          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-case"/></svg></span>/experience</span>
+        <a class="g-node g-db" href="#experience" data-node="experience" data-edge="3. GET /experience" style="--x:85%;--y:16%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-case"/></svg></span>/experience<span class="g-type" aria-hidden="true">db</span></span>
           <b data-i18n="nav.experience">Experience</b><span class="g-sub" data-i18n="g.experience">7 roles · 2022 → now</span>
         </a>
-        <a class="g-node" href="#education" data-node="education" data-edge="4. GET /education" style="--x:10%;--y:52%">
-          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span>/education</span>
+        <a class="g-node g-pkg" href="#education" data-node="education" data-edge="4. GET /education" style="--x:9%;--y:51%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg></span>/education<span class="g-type" aria-hidden="true">pkg</span></span>
           <b data-i18n="nav.education">Education</b><span class="g-sub" data-i18n="g.education">KBTU · Information Systems</span>
         </a>
-        <a class="g-node" href="#achievements" data-node="achievements" data-edge="5. GET /achievements" style="--x:90%;--y:52%">
-          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></span>/achievements</span>
+        <a class="g-node g-metrics" href="#achievements" data-node="achievements" data-edge="5. GET /achievements" style="--x:91%;--y:51%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg></span>/achievements<span class="g-type" aria-hidden="true">metrics</span></span>
           <b data-i18n="nav.achievements">Achievements</b><span class="g-sub" data-i18n="g.achievements">ICPC quarterfinal · 650+ CF</span>
+          <span class="g-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
         </a>
-        <a class="g-node" href="#beyond" data-node="beyond" data-edge="6. GET /beyond" style="--x:15%;--y:88%">
-          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span>/beyond</span>
+        <a class="g-node g-ext" href="#beyond" data-node="beyond" data-edge="6. GET /beyond" style="--x:15%;--y:86%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg></span>/beyond<span class="g-type" aria-hidden="true">ext</span></span>
           <b data-i18n="nav.beyond">Beyond code</b><span class="g-sub" data-i18n="g.beyond">teaching · sport · languages</span>
         </a>
-        <a class="g-node" href="#next" data-node="next" data-edge="7. enqueue /next" style="--x:50%;--y:91%">
-          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span>/next</span>
+        <a class="g-node g-queue" href="#next" data-node="next" data-edge="7. enqueue /next" style="--x:50%;--y:92%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-flag"/></svg></span>/next<span class="g-type" aria-hidden="true">queue</span></span>
           <b data-i18n="nav.next">Future plans</b><span class="g-sub" data-i18n="g.next">3 jobs queued</span>
+          <span class="g-slots" aria-hidden="true"><i></i><i></i><i></i></span>
         </a>
-        <a class="g-node g-ok" href="#contact" data-node="contact" data-edge="8. GET /contact" style="--x:85%;--y:88%">
-          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>/contact</span>
+        <a class="g-node g-resp" href="#contact" data-node="contact" data-edge="8. GET /contact" style="--x:85%;--y:86%">
+          <span class="g-head mono"><span class="g-icon" aria-hidden="true"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span>/contact<span class="g-type" aria-hidden="true">200 OK</span></span>
           <b data-i18n="nav.contact">Contact</b><span class="g-sub" data-i18n="g.contact">email · GitHub · LinkedIn</span>
         </a>
       </div>

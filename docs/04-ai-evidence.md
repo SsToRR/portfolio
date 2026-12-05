@@ -258,6 +258,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted (my choice among the agent's options). Evidence: `dist/styles.css` ("ember" block), T3-61, `docs/07-design-audit.md` B9.
 
+### AI-31 - Design critique of the first screen (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompt:** “What flaws does this design have? What is wrong with this?” (with a screenshot), then point-by-point answers: fix the glowing corner, keep GET and the coloured line dots, don't narrow the card, “I wanted it to look like scheme of system design”, fix the line break, “make the smaller blocks more unique from one another”.
+
+**Outcome summary:** The agent gave a ranked critique (accent overuse, uneven glow, equal blocks with duplicated labels, lines not touching blocks, uneven spacing, type mix, dash line break, no call to action). After my answers it applied only the accepted points: even glow, quieter role, nbsp around the dash, eight distinct system-design components with type tags, orthogonal connectors and symmetric placement, Contact as the green 200 OK response. Its first mobile version overflowed; it found this in screenshots and fixed it.
+
+**My evaluation:** Partly accepted (I kept GET, the packets, the card width and "inject a failure"). Evidence: `dist/`, T3-63, T3-64, `docs/07-design-audit.md` B10.
+
 ## Decisions on AI suggestions
 
 ### Accepted

@@ -2,7 +2,7 @@
 
 Written 4 Dec 2026 at the end of a Claude Code session (Opus 5.5) so a new session can continue without re-deriving anything.
 
-**DEADLINE: 6 December 2026, 23:59:59.** Status 5 Dec 2026: released (`v1.0.5`), iteration 3.8 live on Vercel. Sections below that describe the hero lede, online dot, XP bar or Medeo Pixel are history; see `docs/03-design-architecture.md` iterations 3.5–3.8 for the current design. The course fails students whose sites are identical or very similar to another student's, so originality matters.
+**DEADLINE: 6 December 2026, 23:59:59.** Status 5 Dec 2026: released (`v1.0.6`), iteration 3.9 live on Vercel. Sections below that describe the hero lede, online dot, XP bar or Medeo Pixel are history; see `docs/03-design-architecture.md` iterations 3.5–3.9 for the current design. The course fails students whose sites are identical or very similar to another student's, so originality matters.
 
 ---
 

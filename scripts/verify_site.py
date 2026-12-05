@@ -259,6 +259,7 @@ class TraceSiteChecks(unittest.TestCase):
         self.assertEqual(6, HTML.count('class="tnode tcat"'))  # stack grouped into six categories
         self.assertEqual(6, HTML.count('class="ic chev"'))  # each category opens and closes
         self.assertIn('aria-expanded', APP)
+        self.assertEqual(8, HTML.count('class="g-type"'))  # 3.9: every graph block names its component type
         self.assertIn('<dialog class="hoop" id="hoop"', HTML)
         self.assertIn('aria-haspopup="dialog"', HTML)
         self.assertIn('safe("hoop", initHoop)', APP)

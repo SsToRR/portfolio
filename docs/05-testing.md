@@ -1,6 +1,6 @@
 # Test plan, traceability and results
 
-**Current release under test:** iteration 3.8 ("Trace", `v1.0.5`), 5 December 2026 (Asia/Almaty).
+**Current release under test:** iteration 3.9 ("Trace", `v1.0.6`), 5 December 2026 (Asia/Almaty).
 **Who ran the tests:** Claude Code (Opus 5.5), driving Chrome, Firefox and WebKit through Playwright; results checked by Miras.
 **Commands:**
 - `python3 scripts/verify_site.py`: 36 structural checks (V-01 … V-36)
@@ -99,6 +99,8 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | T3-60 | Deployed iteration 3.7 (build `f957f5d`) at https://ibrayev-miras.vercel.app/: HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, links, build stamp; browser check; keyboard, reduced motion, no-JS, 3 engines | `live_check.py`, `browser_check.py`, `browser_extra_check.py` against the public URL | Pass (27/27; pass; 11/11) |
 | T3-61 | Iteration 3.8 ember card: EN 1440, RU 1280, KK 390 screenshots, no overflow, 429 pill red on the dark card; full suites | `verify_site.py`, `browser_check.py`, `browser_extra_check.py`, Playwright (local) | Pass (36/36; pass; 11/11) |
 | T3-62 | Deployed iteration 3.8 (build `0ed53db`) at https://ibrayev-miras.vercel.app/: HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, links, build stamp; browser check; keyboard, reduced motion, no-JS, 3 engines | `live_check.py`, `browser_check.py`, `browser_extra_check.py` against the public URL | Pass (27/27; pass; 11/11) |
+| T3-63 | Iteration 3.9 graph: 8 component types present; connectors start on the card edge and end on the block edge (straight or one elbow) at 1440 and 1280px; no overflow at 390px | `verify_site.py` (V-36), Playwright screenshots | Fail (390px: type tags and bars overflowed) → tags hidden below 520px → Pass |
+| T3-64 | Iteration 3.9 runtime: 3 languages × desktop/mobile, keyboard, reduced motion, no-JS, 3 engines | `browser_check.py`, `browser_extra_check.py` | Pass (11/11) |
 | T3-45 | Roadmap dots sit on the track (owner report: dots below the line) | Playwright: dot centre − track centre at 1265px RU, 1440px KK, 390px EN | Fail (≈7px below; label height varied) → fixed label row height → Pass (0px, 0px, 0px) |
 | T3-42 | Deployed site https://ibrayev-miras.vercel.app/ (build `0ae107b`): HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, fragment links, HTTPS external links, real build stamp | `scripts/live_check.py` | Pass (27/27) |
 | T3-43 | Deployed site: 3 languages × desktop/mobile, no JS errors or overflow, timeline shows one card | `browser_check.py` against the public URL | Pass |

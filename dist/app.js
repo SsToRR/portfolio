@@ -396,10 +396,30 @@
           d = `M ${ccx} ${c.y + c.h} V ${busY} H ${ncx} V ${n.y - 3}`;
           lx = ncx; ly = busY;
         } else {
-          const [x1, y1] = exitPoint(c, ncx, ncy, 4);
-          const [x2, y2] = exitPoint(n, ccx, ccy, 5);
-          d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${x2.toFixed(1)} ${y2.toFixed(1)}`;
-          lx = x1 + (x2 - x1) * 0.45; ly = y1 + (y2 - y1) * 0.45;
+          // Orthogonal connectors, as in an architecture diagram: they leave the card's edge
+          // and end exactly on the block's edge (straight when aligned, one rounded elbow otherwise).
+          const f = (v) => v.toFixed(1), R = 12;
+          const above = n.y + n.h < c.y, below = n.y > c.y + c.h;
+          const left = n.x + n.w < c.x, right = n.x > c.x + c.w;
+          if ((above || below) && ncx > c.x + 20 && ncx < c.x + c.w - 20) {
+            const y1 = above ? c.y : c.y + c.h, y2 = above ? n.y + n.h : n.y;
+            d = `M ${f(ncx)} ${f(y1)} V ${f(y2)}`;
+          } else if ((left || right) && !(above || below)) {
+            const y = Math.min(Math.max(ncy, c.y + 20), c.y + c.h - 20);
+            const x1 = left ? c.x : c.x + c.w, x2 = left ? n.x + n.w : n.x;
+            d = `M ${f(x1)} ${f(y)} H ${f(x2)}`;
+          } else {
+            const sx = ncx < ccx ? c.x : c.x + c.w, dir = ncx < ccx ? -1 : 1;
+            const sy = ncy < ccy ? c.y + c.h * 0.24 : c.y + c.h * 0.76, vdir = ncy < ccy ? -1 : 1;
+            const ey = vdir < 0 ? n.y + n.h : n.y;
+            if ((ey - sy) * vdir < R + 8) {
+              const y = Math.min(Math.max(ncy, n.y + 14), n.y + n.h - 14);
+              d = `M ${f(sx)} ${f(y)} H ${f(dir < 0 ? n.x + n.w : n.x)}`;
+            } else {
+              d = `M ${f(sx)} ${f(sy)} H ${f(ncx - dir * R)} Q ${f(ncx)} ${f(sy)} ${f(ncx)} ${f(sy + vdir * R)} V ${f(ey)}`;
+            }
+          }
+          lx = ncx; ly = ncy;
         }
         e.path.setAttribute("d", d);
         e.label.setAttribute("transform", `translate(${lx.toFixed(1)} ${ly.toFixed(1)})`);

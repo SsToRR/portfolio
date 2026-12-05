@@ -903,15 +903,64 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 }
 @keyframes leafIn { from { opacity: 0; transform: translateY(-8px); } }
 
-/* Iteration 3.8 "ember": the hero card stays dark but is lit from inside — an orange glow in one corner,
-   a thin orange edge and a halo — so it is the focal point without a hard light/dark jump. */
+/* Iteration 3.9: the card glows evenly (no hot corner); orange is kept for the surname, GET, edge and packets. */
 .g-core {
-  background: radial-gradient(120% 90% at 0% 0%, rgb(255 107 26 / .2), transparent 55%), linear-gradient(180deg, #221a14, #16110d);
-  border: 1px solid rgb(255 107 26 / .45);
-  box-shadow: 0 0 0 1px rgb(255 107 26 / .08), 0 0 90px -10px rgb(255 107 26 / .28), 0 50px 100px -30px rgb(0 0 0 / .9);
+  background: linear-gradient(180deg, #1f1813, #16110d);
+  border: 1px solid rgb(255 107 26 / .42);
+  box-shadow: inset 0 0 70px -24px rgb(255 107 26 / .2), 0 0 90px -12px rgb(255 107 26 / .24), 0 50px 100px -30px rgb(0 0 0 / .9);
 }
+.g-core .role {
+  margin: 0 0 16px; font: 500 clamp(14px, 1.1vw, 16px)/1.3 var(--sans); letter-spacing: 0; text-transform: none; color: #cfc4b6;
+}
+.g-core .role-dot { width: 6px; height: 6px; }
 .g-core .name { margin-bottom: 14px; }
-.g-core .intro { margin: 0 0 26px; max-width: 34ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: #b9ad9f; }
+.g-core .intro { margin: 0 0 26px; max-width: 36ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: #b9ad9f; text-wrap: pretty; }
 .g-core .core-req { background: rgb(0 0 0 / .22); border-top-color: rgb(255 255 255 / .07); }
 .g-core .core-req .st.bad { color: #fff; background: var(--err); }
+
+/* Graph blocks as system-design components: each section is a different kind of part. */
+.g-type { margin-left: auto; padding: 2px 6px; border: 1px solid var(--line-2); border-radius: 5px; font-size: 10px; line-height: 1.2; color: var(--dim); white-space: nowrap; }
+.g-head { width: 100%; }
+.g-node { min-width: 176px; }
+/* doc: a page with a folded corner */
+.g-doc { border-top-right-radius: 0; }
+.g-doc::before { content: ""; position: absolute; top: -1px; right: -1px; width: 16px; height: 16px; border-bottom-left-radius: 4px;
+  background: linear-gradient(225deg, var(--bg) 50%, var(--line-2) 50%, var(--line-2) calc(50% + 1px), #2a2119 calc(50% + 1px)); }
+.g-doc .g-type { margin-right: 12px; }
+/* svc ×5: replicas stacked behind the service */
+.g-svc { box-shadow: 5px -5px 0 -1px #15110e, 5px -5px 0 0 var(--line-2), 10px -10px 0 -1px #15110e, 10px -10px 0 0 var(--line), 0 0 0 transparent; }
+/* db: a cylinder */
+.g-db { border-radius: 50% / 16px; padding-top: 26px; padding-bottom: 16px; }
+.g-db::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 30px; border: 1px solid var(--line-2); border-radius: 50%; pointer-events: none; }
+/* pkg: a box with a lid */
+.g-pkg { border-radius: 6px; padding-top: 18px; }
+.g-pkg::before { content: ""; position: absolute; left: -5px; right: -5px; top: -1px; height: 8px; border: 1px solid var(--line-2); border-radius: 4px; background: #1d1712; }
+/* metrics: a tiny bar chart */
+.g-metrics { grid-template-columns: 1fr auto; column-gap: 14px; }
+.g-metrics .g-head, .g-metrics b { grid-column: 1; }
+.g-bars { grid-column: 2; grid-row: 1 / span 2; align-self: end; display: flex; align-items: flex-end; gap: 3px; height: 28px; }
+.g-bars i { width: 5px; border-radius: 2px; background: #5a4a3c; }
+.g-bars i:nth-child(1) { height: 35%; } .g-bars i:nth-child(2) { height: 55%; } .g-bars i:nth-child(3) { height: 45%; } .g-bars i:nth-child(4) { height: 100%; background: var(--acc); }
+/* ext: outside the system, so a dashed boundary */
+.g-ext { border-style: dashed; background-color: rgb(21 17 14 / .7); }
+/* queue: jobs waiting in slots */
+.g-queue { grid-template-columns: 1fr auto; column-gap: 14px; border-radius: 22px; }
+.g-queue .g-head, .g-queue b { grid-column: 1; }
+.g-slots { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: 3px; padding: 4px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--bg); }
+.g-slots i { width: 8px; height: 22px; border-radius: 3px; background: #e0b252; opacity: .8; }
+.g-slots i:nth-child(2) { opacity: .55; } .g-slots i:nth-child(3) { opacity: .3; }
+/* 200 OK: the response, the one call to action */
+.g-resp { border-color: rgb(69 212 131 / .55); background-color: rgb(20 34 26 / .92); box-shadow: 0 0 0 4px rgb(69 212 131 / .06); }
+.g-resp .g-type { color: var(--ok); border-color: rgb(69 212 131 / .4); }
+.g-resp .g-icon { color: var(--ok); }
 .xray-btn { white-space: nowrap; }
+@media (max-width: 900px) {
+  .g-node { min-width: 0; }
+  .g-svc { box-shadow: 4px -4px 0 -1px #15110e, 4px -4px 0 0 var(--line-2); }
+  .g-pkg::before { left: -1px; right: -1px; }
+}
+@media (max-width: 520px) {
+  .g-type { display: none; }
+  .g-bars { height: 22px; }
+  .g-slots i { width: 6px; height: 18px; }
+}
