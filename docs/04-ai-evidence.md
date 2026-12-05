@@ -1,5 +1,7 @@
 # AI evidence register
 
+**Student:** Ibrayev Miras · Tuesday 16:00–19:00
+
 ## Evidence method and limits
 
 I used an AI assistant for portfolio planning, CV-content comparison, design direction, implementation, and quality review. The exact user prompts below are quoted from the visible conversation record. The AI-action column is an outcome summary reconstructed from the current source files and documentation; it is not a verbatim copy of every assistant reply. The working directory does not contain the complete conversation export, exact per-message timestamps, or model/version labels. I have marked those gaps instead of recreating dialogue that is not available. **Complete transcripts:** for the Claude Code exchanges (AI-17 … AI-23) the exact prompts and complete visible responses are in [`docs/08-ai-transcripts.md`](08-ai-transcripts.md), exported from the session logs; they are also included in `03_AI_Evidence.pdf`. The iteration 1–2 exchanges (AI-01 … AI-16) were made with Codex Luna 6 MAX, whose full replies were not kept.
@@ -282,6 +284,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Recommendation accepted (label capsule). The phone layout change was accepted as the consequence of my "capsules on phone too". Evidence: `dist/styles.css` "Iteration 3.11", `initGraph()` phone routing, T3-71 … T3-78, `docs/07-design-audit.md` B12.
 
+### AI-34 - TSIS compliance check and agentic code review (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompts:** “have you checked these submission documents with TSIS assignment?” and then “There was no checkpoint feedback from teacher. Remove my ID from docs, I will include it in email. Fix these things, then push them to github”.
+
+**Outcome summary:** The agent read the TSIS #01 brief page by page and checked every task and submission file against it. Most items were covered; it reported five gaps: no written agentic code review with accepted, corrected and rejected findings; a stale build id in the report; the InfinityFree hosting deviation (I should ask the teacher); no checkpoint feedback recorded; and the student ID, which the brief treats as a private identifier, in public files. It then reviewed the code (below), fixed the accepted findings, tested them and rebuilt the submission files.
+
+**My evaluation:** Accepted. I confirmed there was no checkpoint feedback, and I will send my student ID in the email instead of the documents. Evidence: "Agentic code review" below, `vercel.json`, `dist/app.js` `initChaos()`, T3-80, T3-81.
+
 ## Decisions on AI suggestions
 
 ### Accepted
@@ -322,6 +332,23 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 1. I supplied personal facts myself, omitted GPA, and did not invent profile links or teacher feedback.
 2. I reported the preview and deployment limits without claiming a public launch or retrying the blocked preview write.
 
-## Independent AI source review
+## Agentic code review
+
+### First review (iteration 2)
 
 An independent read-only source review found idle WebGL work, small touch targets, a skip link that did not focus `<main>`, and unguarded ResizeObserver use. I fixed these in the source; the reviewer did not edit files. See `docs/05-testing.md` for the evidence and remaining checks.
+
+### Final review (AI-34, Claude Code, Opus 5.5, 5 Dec 2026)
+
+Scope: `dist/index.html`, `dist/app.js`, `dist/i18n.js`, `dist/styles.css` and `vercel.json`, reviewed against the requirements (`docs/01`), security, accessibility and maintainability. I verified each finding myself before deciding.
+
+| # | Area | Finding | Decision | My reason and evidence |
+|---|---|---|---|---|
+| R1 | Security | The site sends no security headers, so nothing limits where scripts load from or who may frame the page. | **Accepted** | `vercel.json` now sends a Content-Security-Policy (`script-src 'self'`, fonts only from Google Fonts, `frame-ancestors 'none'`, `form-action 'none'`, `object-src 'none'`), `X-Content-Type-Options: nosniff`, `Referrer-Policy` and `Permissions-Policy`. T3-80 (local, headers served by a test server) and T3-81 (public URL). |
+| R2 | Security | The reviewer proposed the strictest policy, including `style-src 'self'`. | **Corrected** | I checked: `index.html` has 51 inline `style` attributes (graph positions, bar widths) that this would block, breaking the layout. Styles allow `'unsafe-inline'`; scripts stay `'self'` because the page has no inline scripts, `eval`, `innerHTML` or `document.write` (checked with grep). |
+| R3 | Accessibility | When chaos mode takes a capsule down, a click on it is blocked with a toast, but screen readers still announce a normal working link. | **Accepted** | `initChaos()` sets `aria-disabled="true"` while the node is down and removes it on recovery. The incident text was already announced through `role="status"`. T3-80. |
+| R4 | Requirements / evidence | The report quoted the live checks for build `0ae107b`, not the released build `736f6e6`. | **Accepted** | Report section 4 now names `736f6e6` and includes the 13/13 capsule checks (T3-79). |
+| R5 | Privacy | Self-host the three fonts so visitors' browsers never contact Google. | **Rejected** | The Google Fonts request is disclosed in the on-site privacy statement and in `docs/02`; the fonts are OFL; the page is fully readable with system fonts when the CDN is blocked (`browser_extra_check.py`). Self-hosting adds font files and licence notices one day before the deadline, so it is the next improvement rather than a launch fix. |
+| R6 | Maintainability | The `?v=39` cache key on `app.js` and `i18n.js` is bumped by hand and could be forgotten. | **Rejected** | Checked on the public URL: Vercel serves both files with `cache-control: public, max-age=0, must-revalidate`, so browsers re-check them on every visit even if the key is not bumped. Automating it would add a build step to a deliberately dependency-free site for no visible gain. |
+
+Also checked and found fine: the `?lang=` parameter is only used if it is one of the three known languages; `localStorage` access is wrapped in `try`; both `target="_blank"` links have `rel="noopener noreferrer"`; every `<img>` has `alt`; all scripts, images and fonts come from the site itself or Google Fonts.

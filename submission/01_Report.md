@@ -1,6 +1,8 @@
 # Software Engineering Portfolio - Assignment Report (TSIS #01)
 
-**Student:** Miras Ibrayev
+**Student:** Ibrayev Miras
+
+**Lesson:** Tuesday 16:00–19:00
 
 **Programme:** KBTU, Information Systems (2024–2028)
 
@@ -10,7 +12,7 @@
 
 **Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.11 (4–5 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
 
-**Project status:** Released as `v1.0.8` (iteration 3.11, "Trace"; first release `v1.0`) at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. Teacher checkpoint feedback has not been received, so none is claimed.
+**Project status:** Released as `v1.0.8` (iteration 3.11, "Trace"; first release `v1.0`) at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. No teacher checkpoint feedback was given during the project, so none is recorded.
 
 **Hosting deviation:** TSIS #01 asks for an InfinityFree free subdomain. InfinityFree did not work for me, so I host the site on Vercel's free Hobby plan instead, on a free `vercel.app` subdomain with HTTPS; nothing was bought. This differs from the brief and is recorded as a hosting limitation.
 
@@ -62,10 +64,11 @@ Content comes from my CV and details I supplied (see `docs/02-content-privacy.md
 - `scripts/browser_nodes_check.py`: the home-page capsules in EN/RU/KK: focus and hover light the wire, drag, 503 and recovery, 390px single column, 901–1280px clearance, reduced motion, no JavaScript: 13/13 pass.
 - A runtime scan compared every visible string, label and metadata value in EN, KK and RU and found 10 untranslated strings, which were then translated (T3-34).
 - Every acceptance criterion, including AC-13 (the public URL), maps to executed tests in the traceability table (Appendix D).
-- Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `0ae107b`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit.
+- Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `736f6e6`, iteration 3.11): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit, `browser_nodes_check.py` 13/13.
+- Agentic code review (AI-34, 5 Dec 2026): Claude Code reviewed `dist/` and `vercel.json` against the requirements, security, accessibility and maintainability. I verified each finding: 3 accepted (security headers with a Content-Security-Policy, `aria-disabled` on a capsule that chaos mode has taken down, a stale build id in this report), 1 corrected (a strict `style-src 'self'` would block the 51 inline style attributes, so only styles allow `'unsafe-inline'`; scripts stay `'self'`), 2 rejected with reasons (self-hosting Google Fonts; automating the `?v=` cache key). Details are in `03_AI_Evidence.pdf`, "Agentic code review"; tests T3-80 and T3-81.
 - Browser review by the AI agent with screenshots found and fixed four defects: all experience cards visible at once, a misaligned year axis, a cursor covering card text, and graph labels clipping into boxes. Dragging a node was verified not to trigger navigation. In iteration 3.1 it found that the background search had never actually run (the click filter matched `<main tabindex="-1">`), fixed it and added a regression test.
 - Accessibility: skip link, visible focus, semantic landmarks, one `h1`, decorative layers `aria-hidden`, keyboard-operable tabs and timeline (arrow keys), Escape closes the menu, 44px touch targets, and no custom cursor or heavy motion for touch or reduced-motion users.
-- Security and privacy: static site with no input, forms or secrets; external links use `noopener noreferrer`; only the language choice is stored locally.
+- Security and privacy: static site with no input, forms or secrets; external links use `noopener noreferrer`; only the language choice is stored locally. Vercel sends a Content-Security-Policy (scripts only from the site itself, no framing, no forms), `nosniff`, a referrer policy and a permissions policy.
 
 Earlier, I reported that a second-person usability test succeeded and that the Kazakh and Russian copy read well (iteration 2). For iteration 3.2, another person tested the site and it went well, and I reviewed the new Kazakh and Russian wording and approved it (4 December 2026). I did not record the tester's notes.
 
@@ -92,7 +95,7 @@ This is my own evidence-based review, not teacher feedback.
 | Launch date | 5 December 2026 (first deploy 4 December, final design 5 December) |
 | Release | git tag `v1.0` (launch), then `v1.0.1` (roadmap alignment fix), `v1.0.2` (iteration 3.4), `v1.0.3` (iterations 3.5–3.6), `v1.0.4` (iteration 3.7), `v1.0.5` (iteration 3.8), `v1.0.6` (iteration 3.9), `v1.0.7` (iteration 3.10) and `v1.0.8` (iteration 3.11); the final commit identifier is recorded in `04_Demo.txt` |
 | Source | https://github.com/SsToRR/portfolio (branch `main`) |
-| Live checks | Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `0ae107b`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit. |
+| Live checks | Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `736f6e6`, iteration 3.11): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit. |
 
 Screenshots of the deployed site (taken by `scripts/live_check.py` and Playwright on 5 December 2026; files in `docs/screenshots/`):
 

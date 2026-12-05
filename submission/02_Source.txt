@@ -1,3 +1,5 @@
+Student: Ibrayev Miras · Tuesday 16:00–19:00
+
 Source repository: https://github.com/SsToRR/portfolio
 Remote: https://github.com/SsToRR/portfolio.git
 Branch: main

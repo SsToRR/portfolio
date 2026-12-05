@@ -206,7 +206,7 @@ Other ideas offered:
 3. **Hosting: Vercel** (Miras's decision; InfinityFree did not work, GitHub Pages needed a public repo). Live at https://ibrayev-miras.vercel.app/, redeploys on every push to `main` via `vercel.json`. Launched and tagged `v1.0` on 5 Dec 2026; live checks: `scripts/live_check.py` (27/27), screenshots in `docs/screenshots/`.
 4. Name the iteration 1–2 AI tool in `submission/01_Report.md` ("Vibe-coding platform" line); full AI transcripts could not be exported automatically (permission check), so attach a conversation export if the assessor requires one.
 5. `05_presentation.pptx` has not been visually checked (no PowerPoint or LibreOffice here). Miras should open it once.
-6. After any new feature, update `docs/04-ai-evidence.md` (next entry is **AI-34**), `docs/05-testing.md` (next row **T3-79**; also `docs/07` next is B13), the traceability table in `docs/05`, `docs/03-design-architecture.md` and `submission/01_Report.md`, then regenerate the outputs.
+6. After any new feature, update `docs/04-ai-evidence.md` (next entry is **AI-35**), `docs/05-testing.md` (next row **T3-82**; also `docs/07` next is B13), the traceability table in `docs/05`, `docs/03-design-architecture.md` and `submission/01_Report.md`, then regenerate the outputs.
 
 ---
 

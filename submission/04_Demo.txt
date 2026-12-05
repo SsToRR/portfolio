@@ -1,3 +1,5 @@
+Student: Ibrayev Miras · Tuesday 16:00–19:00
+
 Miras Ibrayev — portfolio (TSIS #01, release v1.0.8, iteration 3.11 "Trace")
 
 Public HTTPS URL: https://ibrayev-miras.vercel.app/

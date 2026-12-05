@@ -68,7 +68,7 @@ def slide_xml(kicker: str, title: str, body: list[str], slide_number: int,
         shapes.append(text_shape(5, "Cover summary", 740_000, 3_800_000, 8_900_000, 1_100_000,
                                  body, 1900, "B3B7AE", False, inset=0))
         shapes.append(text_shape(6, "Cover date", 740_000, 5_900_000, 8_000_000, 350_000,
-                                 ["Assignment portfolio  •  3 December 2026"], 1100, "858A80", False, inset=0))
+                                 ["Ibrayev Miras  •  Tuesday 16:00–19:00  •  5 December 2026"], 1100, "858A80", False, inset=0))
     elif callouts:
         gap = 180_000
         card_w = int((10_800_000 - 2 * gap) / 3)

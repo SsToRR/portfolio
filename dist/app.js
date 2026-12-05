@@ -512,11 +512,13 @@
       const t0 = performance.now();
       const vars = { id, svc: svc(e) };
       [e.node, e.path, e.label, e.packet].forEach((el) => el && el.classList.add("down"));
+      e.node.setAttribute("aria-disabled", "true");
       say("chaos.down", vars, "down");
       setTimeout(() => { if (down.has(i)) say("chaos.reroute", vars, "down"); }, 900);
       setTimeout(() => {
         down.delete(i);
         [e.node, e.path, e.label, e.packet].forEach((el) => el && el.classList.remove("down"));
+        e.node.removeAttribute("aria-disabled");
         e.node.classList.add("recovered");
         setTimeout(() => e.node.classList.remove("recovered"), 1200);
         say("chaos.ok", { ...vars, t: ((performance.now() - t0) / 1000).toFixed(1) }, "ok");
