@@ -226,7 +226,13 @@ sequenceDiagram
 
 Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.
 
-### Iteration 3.7 — cream hero card (5 Dec 2026)
+### Iteration 3.8 — "ember" hero card (5 Dec 2026)
+
+- **Why:** on the live site the cream card felt like too hard a jump from the near-black page. The agent rendered three alternatives on the real page (`ember`, `espresso` mid-brown, solid orange) and I chose **ember**.
+- **What:** the card is dark again but lit from inside: a radial orange glow from the top-left corner, a 1px orange edge at 45% opacity and a soft orange halo. Name cream with the surname in `--acc`, role eyebrow in `--acc`, intro sentence in muted cream, the request row on a darker strip. It is still the only lit object on the first screen.
+- **Trade-off:** less striking than cream, but it keeps one continuous dark material and the orange stays the single accent. The cream remains only at /contact, where the request ends.
+
+### Iteration 3.7 — cream hero card (5 Dec 2026, replaced by 3.8 the same day)
 
 - **One light object.** The hero card is printed on cream (`#f3ece2`, the site's text colour) with dark ink; it is the only light surface on the first screen, so it is the clear focal point, and the graph nodes become supporting navigation. It is the same material as the /contact block, so the request opens and closes on cream.
 - **Contrast.** On cream the accent darkens to `#d9480f` (≈3.5:1, enough for the large surname and the bold eyebrow); the status pill becomes dark green / red.

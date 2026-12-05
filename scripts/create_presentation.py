@@ -130,7 +130,7 @@ slides = [
          "3.1 Spine, chaos mode, rate limiter, x-ray, build stamp.  3.2 First-visitor design audit: 11 fixes.",
          "3.3 Data instead of text: stack diagram, hobby icons, CEFR bars, roadmap.  Launch: Vercel, v1.0.",
          "3.4 Identity: free-throw game, skill tree with logos, role card, Arqa CC featured.",
-         "3.5–3.6 Calmer: cream hero card = role, name, one-line intro, GET /miras → 200; stack as 6 open/close categories; 5th project.",
+         "3.5–3.6 Calmer: glowing hero card = role, name, one-line intro, GET /miras → 200; stack as 6 open/close categories; 5th project.",
      ]},
     {"kicker": "Architecture", "title": "Static, dependency-free, resilient",
      "callouts": [
@@ -155,7 +155,7 @@ slides = [
      "body": [
          "Source: github.com/SsToRR/portfolio (main).",
          "Live: ibrayev-miras.vercel.app — Vercel, HTTPS, free (InfinityFree did not work for me).",
-         "Released on 5 Dec 2026 (v1.0 → v1.0.4); screenshots and evidence in the report.",
+         "Released on 5 Dec 2026 (v1.0 → v1.0.5); screenshots and evidence in the report.",
          "Next improvement: a printable one-page CV generated from the same content.",
      ]},
 ]

@@ -903,22 +903,15 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 }
 @keyframes leafIn { from { opacity: 0; transform: translateY(-8px); } }
 
-/* Iteration 3.7: the hero card is printed on cream — the one light object on a dark page,
-   and the same material as the /contact block, so the request opens and closes on cream. */
+/* Iteration 3.8 "ember": the hero card stays dark but is lit from inside — an orange glow in one corner,
+   a thin orange edge and a halo — so it is the focal point without a hard light/dark jump. */
 .g-core {
-  --ink: #16110d; --ink-2: #5f5448; --acc-ink: #d9480f;
-  background: #f3ece2; border-color: #f3ece2; color: var(--ink);
-  box-shadow: 0 0 0 8px rgb(243 236 226 / .06), 0 50px 100px -30px rgb(0 0 0 / .9), 0 0 120px -20px rgb(255 107 26 / .22);
+  background: radial-gradient(120% 90% at 0% 0%, rgb(255 107 26 / .2), transparent 55%), linear-gradient(180deg, #221a14, #16110d);
+  border: 1px solid rgb(255 107 26 / .45);
+  box-shadow: 0 0 0 1px rgb(255 107 26 / .08), 0 0 90px -10px rgb(255 107 26 / .28), 0 50px 100px -30px rgb(0 0 0 / .9);
 }
-.g-core .name { color: var(--ink); margin-bottom: 14px; }
-.g-core .name .word:last-of-type { color: var(--acc-ink); }
-.g-core .role { color: var(--acc-ink); }
-.g-core .role-dot { background: var(--acc-ink); box-shadow: 0 0 0 4px rgb(217 72 15 / .16); }
-.g-core .intro { margin: 0 0 26px; max-width: 34ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: var(--ink-2); }
-.g-core .core-req { background: #e8dfd2; border-top-color: #ddd2c3; color: var(--ink-2); }
-.g-core .core-req .method { color: var(--acc-ink); }
-.g-core .core-req .arrow, .g-core .core-req .where, .g-core .core-req .where .ic { color: #7d7064; }
-.g-core .core-req .st { color: #0f7a3d; background: rgb(15 122 61 / .12); }
-.g-core .core-req .st.bad { color: #fff; background: #c92a3a; }
-.g-core.throttled { border-color: #c92a3a; }
+.g-core .name { margin-bottom: 14px; }
+.g-core .intro { margin: 0 0 26px; max-width: 34ch; font-size: clamp(15px, 1.15vw, 17px); line-height: 1.45; color: #b9ad9f; }
+.g-core .core-req { background: rgb(0 0 0 / .22); border-top-color: rgb(255 255 255 / .07); }
+.g-core .core-req .st.bad { color: #fff; background: var(--err); }
 .xray-btn { white-space: nowrap; }

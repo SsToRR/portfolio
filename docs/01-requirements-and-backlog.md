@@ -1,6 +1,6 @@
 # Requirements and delivery plan
 
-Current baseline: iteration 3.7 ("Trace"), released as `v1.0.4` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
+Current baseline: iteration 3.8 ("Trace"), released as `v1.0.5` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
 
 ## Product brief
 
@@ -104,6 +104,7 @@ Current baseline: iteration 3.7 ("Trace"), released as `v1.0.4` on 5 December 20
 | 3.5 | 5 Dec 2026 | Owner review of 3.4: home nodes back to mini blocks with icons, hero lede, XP bar and pixel hover removed, request line inside the card which answers 429 when throttled, tree root "Tech stack", Arqa CC architecture diagram + equal tiles, AMORIX project card (2×2), centred role card with instant switching, centred logos, languages removed (`docs/07`, B7) | Done (local) |
 | 3.6 | 5 Dec 2026 | Owner review: hero card reduced to name, role and one request/location row (PLAYER 1, handle, online dot and HTTP/2 removed); tech stack regrouped into six categories (Backend, Data, Frontend, AI, DevOps, Testing & automation) with a one-line purpose per tool; release `v1.0.3` | Done |
 | 3.7 | 5 Dec 2026 | Owner question "make the main block white?": hero card on cream (the only light object on the page, same material as /contact) with darker orange for contrast, one-sentence introduction restored under the name (meets the brief's "short introduction"), hatching removed from graph nodes, /next node uses a line icon, x-ray button no longer wraps on phones; release `v1.0.4` | Done |
+| 3.8 | 5 Dec 2026 | Owner: cream card "too contrast". Three mock-ups (ember, espresso, solid orange); owner chose "ember": dark card lit from inside with an orange corner glow, thin orange edge and halo; intro sentence kept; release `v1.0.5` | Done |
 
 Open backlog (priority order):
 1. P1 — A printable one-page CV view generated from the same content (next improvement).

@@ -8,9 +8,9 @@
 
 **Report date:** 5 December 2026 (Asia/Almaty)
 
-**Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.7 (4–5 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
+**Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.8 (4–5 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
 
-**Project status:** Released as `v1.0.4` (iteration 3.7, "Trace"; first release `v1.0`) at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. Teacher checkpoint feedback has not been received, so none is claimed.
+**Project status:** Released as `v1.0.5` (iteration 3.8, "Trace"; first release `v1.0`) at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. Teacher checkpoint feedback has not been received, so none is claimed.
 
 **Hosting deviation:** TSIS #01 asks for an InfinityFree free subdomain. InfinityFree did not work for me, so I host the site on Vercel's free Hobby plan instead, on a free `vercel.app` subdomain with HTTPS; nothing was bought. This differs from the brief and is recorded as a hosting limitation.
 
@@ -48,7 +48,7 @@ Content comes from my CV and details I supplied (see `docs/02-content-privacy.md
 
 **Iteration 3.4: making it mine.** The site still looked like a generic dark developer template, and the first screen was crowded. I kept the concept but gave it a personal identity: warm colours with basketball orange, a distinctive heading font, a **Player 1** card with an XP bar counted from 2022, and a hidden free-throws mini-game where a basket is `200 OK` and an airball is `404`. The home graph became small icon pills; /about became a NeetCode-style skill tree with technology logos; Arqa CC, my current job, leads /work with its real backend features; /experience became a game-style role card with ◀ ▶; the school logos, coloured hobby slots and a centred contact block followed, and instruction text that a visitor does not need was removed. I rejected a ski-map concept and a running character, and kept the design away from my classmate's pixel/terminal style.
 
-**Iterations 3.5–3.7: removing what needs explaining.** Reviewing 3.4, I kept finding small labels that only made sense once explained: an XP bar, a PLAYER 1 badge, a handle, an online dot. The hero card is now just my role as a small orange label, my name (surname in orange) and one row with `GET /miras → 200` and my city; when the background is clicked too fast, that same row answers `429`. The tech stack became six honest categories (backend, data, frontend, AI, DevOps, testing) with one line per tool saying what I use it for, so it reads as experience instead of keywords; each category opens and closes, so the tree stays short. Finally the card moved onto cream, the one light object on the dark first screen and the same material as the contact block at the end, with one sentence about what I do under my name. /work gained a fifth project (AMORIX client websites) and an architecture diagram for Arqa CC, and the spoken-languages block was removed.
+**Iterations 3.5–3.8: removing what needs explaining.** Reviewing 3.4, I kept finding small labels that only made sense once explained: an XP bar, a PLAYER 1 badge, a handle, an online dot. The hero card is now just my role as a small orange label, my name (surname in orange) and one row with `GET /miras → 200` and my city; when the background is clicked too fast, that same row answers `429`. The tech stack became six honest categories (backend, data, frontend, AI, DevOps, testing) with one line per tool saying what I use it for, so it reads as experience instead of keywords; each category opens and closes, so the tree stays short. I tried putting the card on cream, but on the live site the jump from near-black was too hard, so after comparing three mock-ups it became an "ember" card: still dark, lit from inside by an orange glow and edge, with one sentence about what I do under my name. /work gained a fifth project (AMORIX client websites) and an architecture diagram for Arqa CC, and the spoken-languages block was removed.
 
 **Architecture.** `index.html` holds structure and English copy with `data-i18n` keys; `i18n.js` holds the Kazakh and Russian dictionaries and coursework data; `styles.css` holds tokens, layout and the reduced-motion path; `app.js` holds independent modules wrapped in a `safe()` guard so one failure cannot break the page. The sitemap, desktop and mobile wireframes, the language-switch sequence diagram and the component diagram (Mermaid source), with eight design decisions and their trade-offs, are in Appendix C.
 
@@ -78,7 +78,7 @@ This is my own evidence-based review, not teacher feedback.
 | 2 - Design | Sitemap, desktop/mobile wireframes, Mermaid sequence and component diagrams, 8 decisions | Prepared; teacher review not recorded |
 | 3 - Prototype | Iteration 3.2 running locally, repository structure, identified risks | Done locally |
 | 4 - Quality | Traceability for every AC, 36 structural checks, browser checks in 3 languages and 3 engines, security review, AI review with accepted, corrected and rejected findings | Done; second-person test reported good |
-| 5 - Launch | https://ibrayev-miras.vercel.app/, live checks, screenshots, tags `v1.0` → `v1.0.4` | Done; teacher review not recorded |
+| 5 - Launch | https://ibrayev-miras.vercel.app/, live checks, screenshots, tags `v1.0` → `v1.0.5` | Done; teacher review not recorded |
 
 ## 6. Launch evidence and remaining limitations
 
@@ -89,7 +89,7 @@ This is my own evidence-based review, not teacher feedback.
 | Public HTTPS URL | https://ibrayev-miras.vercel.app/ |
 | Hosting | Vercel, free Hobby plan, free `vercel.app` subdomain; redeploys from GitHub on every push to `main` |
 | Launch date | 5 December 2026 (first deploy 4 December, final design 5 December) |
-| Release | git tag `v1.0` (launch), then `v1.0.1` (roadmap alignment fix), `v1.0.2` (iteration 3.4), `v1.0.3` (iterations 3.5–3.6) and `v1.0.4` (iteration 3.7); the final commit identifier is recorded in `04_Demo.txt` |
+| Release | git tag `v1.0` (launch), then `v1.0.1` (roadmap alignment fix), `v1.0.2` (iteration 3.4), `v1.0.3` (iterations 3.5–3.6), `v1.0.4` (iteration 3.7) and `v1.0.5` (iteration 3.8); the final commit identifier is recorded in `04_Demo.txt` |
 | Source | https://github.com/SsToRR/portfolio (branch `main`) |
 | Live checks | Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `0ae107b`): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit. |
 

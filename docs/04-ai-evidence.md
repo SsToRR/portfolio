@@ -250,6 +250,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Accepted. Evidence: `dist/`, T3-58, T3-59, `docs/07-design-audit.md` B9.
 
+### AI-30 - Softer hero accent (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompt:** “white seems too contrast I think. Maybe another color? or maybe accent it in another way?”
+
+**Outcome summary:** The agent rendered three full-screen mock-ups on the real page by injecting CSS (ember: dark card lit by an orange glow and edge; espresso: mid-brown card; solid orange card) and asked me to choose, recommending ember. I chose ember; it replaced the cream rules and kept the intro sentence and the 429 state.
+
+**My evaluation:** Accepted (my choice among the agent's options). Evidence: `dist/styles.css` ("ember" block), T3-61, `docs/07-design-audit.md` B9.
+
 ## Decisions on AI suggestions
 
 ### Accepted
