@@ -1,14 +1,15 @@
 # Test plan, traceability and results
 
-**Current release under test:** iteration 3.10 ("Trace", `v1.0.7`), 5 December 2026 (Asia/Almaty).
+**Current release under test:** iteration 3.11 ("Trace", `v1.0.8`), 5 December 2026 (Asia/Almaty).
 **Who ran the tests:** Claude Code (Opus 5.5), driving Chrome, Firefox and WebKit through Playwright; results checked by Miras.
 **Commands:**
-- `python3 scripts/verify_site.py`: 36 structural checks (V-01 … V-36)
+- `python3 scripts/verify_site.py`: 37 structural checks (V-01 … V-37)
 - `python3 scripts/browser_check.py`: 3 languages × desktop/mobile
 - `python3 scripts/browser_extra_check.py`: keyboard, reduced motion, copy, error handling, cross-browser (T3-26 … T3-33)
+- `python3 scripts/browser_nodes_check.py [url]`: home-page capsules (T3-71 … T3-78), screenshots to `docs/screenshots/3.11-*.png`
 - `python3 scripts/live_check.py https://ibrayev-miras.vercel.app/ docs/screenshots`: deployed-site checks and launch screenshots (AC-13)
 
-**Summary:** 35/35 structural checks pass; every executed browser check passes, locally and on the public HTTPS URL https://ibrayev-miras.vercel.app/ (AC-13, T3-42 … T3-44).
+**Summary:** 37/37 structural checks pass; every executed browser check passes, locally and on the public HTTPS URL https://ibrayev-miras.vercel.app/ (AC-13, T3-42 … T3-44).
 
 ## Acceptance-criteria traceability
 
@@ -35,9 +36,9 @@ Every acceptance criterion from `docs/01-requirements-and-backlog.md` maps to at
 
 Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-26, T3-28); three-language switching (V-05…V-09, T3-03, T3-04, T3-34); responsive layouts (V-24, T3-02, T3-09, T3-33); links (V-03, V-18); forms (none exist by design, V-19 asserts that); accessibility (V-13…V-17, T3-26…T3-29); browser compatibility (T3-33); error handling (V-21, T3-31, T3-32); deployed-site checks (AC-13: T3-42 … T3-44).
 
-## Structural checks (V-01 … V-35)
+## Structural checks (V-01 … V-37)
 
-`python3 scripts/verify_site.py` → **35 passed, 0 failed** (5 Dec 2026).
+`python3 scripts/verify_site.py` → **37 passed, 0 failed** (5 Dec 2026). V-36 and V-37 (iteration 3.4 player card and 3.11 label capsules) are listed in the T3 rows that use them.
 
 | V | Check | V | Check |
 |---|---|---|---|
@@ -107,6 +108,14 @@ Coverage of the test areas named in the assignment: navigation (V-03, T3-08, T3-
 | T3-68 | Tech tree: neutral root and lines, open category orange, tool cards brand-tinted, Vercel/Next.js icons cream (`fill` rgb(243,236,226)); switching fades out then draws in | Playwright (local), mid-animation screenshot | Fail (Vercel icon black: `--c` grid variable leaked into fill) → `currentColor` → Pass |
 | T3-69 | Iteration 3.10 runtime: 3 languages × desktop/mobile, keyboard, reduced motion, no-JS, 3 engines | `browser_check.py`, `browser_extra_check.py` | Pass (11/11) |
 | T3-70 | Deployed iteration 3.10 (build `67c8c3e`) at https://ibrayev-miras.vercel.app/: HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, links, build stamp; browser check; keyboard, reduced motion, no-JS, 3 engines | `live_check.py`, `browser_check.py`, `browser_extra_check.py` against the public URL | Pass (27/27; pass; 11/11) |
+| T3-71 | Iteration 3.11: desktop nodes are one-line capsules (`/route │ Title`, radius 999px, 44px tall); 8 routes stay English code | `verify_site.py` (V-37), `browser_nodes_check.py` | Pass |
+| T3-72 | Keyboard focus on a capsule: visible outline, route segment orange, its wire lit; hover lights the wire too | `browser_nodes_check.py` | Fail (first run read the colour mid-transition) → test waits 450 ms → Pass |
+| T3-73 | Dragging a capsule moves it by the pointer delta, the wire re-routes, no navigation | `browser_nodes_check.py` | Pass (dx = −60) |
+| T3-74 | "inject a failure": a capsule goes down (red route segment, `503` badge, same 44px height), then recovers with a green ring | `browser_nodes_check.py` | Pass |
+| T3-75 | 390px in EN/RU/KK: one column of capsules ≥44px (48px), nothing clipped, no overflow, no JS errors | `browser_nodes_check.py`, screenshots `3.11-mobile-*.png` | Pass (3/3) |
+| T3-76 | Reduced motion: all 8 capsules visible, no packets | `browser_nodes_check.py` | Pass |
+| T3-77 | JavaScript off: 8 capsules render as plain links inside the viewport, clear of the trace rail | `browser_nodes_check.py`, `3.11-nojs.png` | Fail (rail covered /achievements at 1440px) → `.no-js .graph` margin → Pass |
+| T3-78 | 901, 960, 1100, 1280px in EN/RU/KK: every capsule ≥12px from the card, on screen, no overlaps | `browser_nodes_check.py` | Fail (901–960px: /achievements and /education off-screen or touching the card) → side capsules pinned, compact text, card 43% → Pass |
 | T3-45 | Roadmap dots sit on the track (owner report: dots below the line) | Playwright: dot centre − track centre at 1265px RU, 1440px KK, 390px EN | Fail (≈7px below; label height varied) → fixed label row height → Pass (0px, 0px, 0px) |
 | T3-42 | Deployed site https://ibrayev-miras.vercel.app/ (build `0ae107b`): HTTP→HTTPS, every request succeeds, lang/UTF-8/Kazakh letters/translated title in 3 languages × desktop/mobile, fragment links, HTTPS external links, real build stamp | `scripts/live_check.py` | Pass (27/27) |
 | T3-43 | Deployed site: 3 languages × desktop/mobile, no JS errors or overflow, timeline shows one card | `browser_check.py` against the public URL | Pass |

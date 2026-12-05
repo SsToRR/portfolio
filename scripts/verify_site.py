@@ -275,5 +275,15 @@ class TraceSiteChecks(unittest.TestCase):
         for key in ("done", "t.min", "t.sec"):
             self.assertEqual(3, I18N.count(f'"{key}":'), key)
 
+    # --- Iteration 3.11: section nodes are label capsules -------------------
+    def test_37_graph_nodes_are_label_capsules(self) -> None:
+        self.assertEqual(8, HTML.count('<a class="g-node'))
+        self.assertEqual(8, HTML.count('class="g-head mono">/'))  # route segment stays code, English in every language
+        self.assertIn("Iteration 3.11: label capsules", CSS)
+        self.assertIn("border-radius: 999px; overflow: hidden;", CSS)
+        self.assertIn(".no-js .graph { margin-right:", CSS)  # rail never covers a capsule without JS
+        self.assertIn("one trunk wire runs down the left gutter", APP)  # phone routing
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

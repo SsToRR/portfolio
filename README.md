@@ -15,7 +15,7 @@ Open `http://localhost:8765` (add `?lang=kk` or `?lang=ru` to deep-link a langua
 ## Check
 
 ```sh
-python3 scripts/verify_site.py            # 36 structural checks, no dependencies
+python3 scripts/verify_site.py            # 37 structural checks, no dependencies
 python3 scripts/browser_check.py          # optional: Playwright + local Chrome, all 3 languages, desktop + mobile
 python3 scripts/browser_extra_check.py    # optional: keyboard, reduced motion, error handling, Chromium/Firefox/WebKit
 python3 scripts/live_check.py https://ibrayev-miras.vercel.app/ docs/screenshots   # deployed-site checks + screenshots

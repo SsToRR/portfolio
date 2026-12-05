@@ -947,29 +947,67 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 @keyframes leafRise { from { opacity: 0; transform: translateY(10px) scale(.98); } }
 @keyframes leafOut { to { opacity: 0; transform: translateY(4px); } }
 
-/* Iteration 3.10: minimal graph. Sections are plain labels (route over title) at the end of a wire;
-   each wire ends in a round port. No boxes, icons, tags or shapes. Hover lights the title and wire. */
-@media (min-width: 901px) {
-  .g-node {
-    min-width: 0; width: auto; padding: 10px 14px; gap: 3px; text-align: center; justify-items: center;
-    border-color: transparent; background: transparent; border-radius: 12px;
-  }
-  .g-node .g-head { font-size: 11.5px; color: var(--dim); transition: color .25s; }
-  .g-node b { font-size: 19px; font-weight: 500; letter-spacing: -0.015em; color: var(--fg); transition: color .25s; }
-  .g-node:hover, .g-node:focus-visible, .g-node.hot { border-color: transparent; box-shadow: none; background: rgb(255 255 255 / .025); }
-  .g-node:hover b, .g-node:focus-visible b, .g-node.hot b { color: var(--acc); }
-  .g-node:hover .g-head, .g-node.hot .g-head { color: var(--mute); }
-  .g-node[data-node="education"] { text-align: right; justify-items: end; }
-  .g-node[data-node="achievements"] { text-align: left; justify-items: start; }
-  .g-node.dragging { box-shadow: none; background: rgb(255 255 255 / .04); }
-  .g-node.down { border-color: transparent; background: transparent; }
-  .g-node.down .g-head::after { margin-left: 6px; }
+/* Iteration 3.11: label capsules. Each section is one line in two segments, route | title, like a
+   key/value label on a service map. The wire ends on the capsule's rim; hover fills the route segment
+   orange and lights the wire. Phones: one column of full-width capsules on a trunk wire down the left. */
+.graph .g-node {
+  width: auto; min-width: 0; height: 44px; padding: 0; gap: 0;
+  display: inline-flex; align-items: stretch; text-align: left; white-space: nowrap;
+  border: 1px solid var(--cap-line, #3a2f26); border-radius: 999px; overflow: hidden;
+  background: #17120e; background-image: none;
+  box-shadow: 0 14px 30px -18px rgb(0 0 0 / .95);
 }
-.g-ok b { color: var(--ok); }
-.g-ok:hover b, .g-ok.hot b { color: var(--ok); }
+.graph .g-node .g-head {
+  display: flex; align-items: center; padding: 0 12px 0 17px; font-size: 12px; color: #9c8d7d;
+  background: #0f0c0a; border-right: 1px solid var(--cap-line, #3a2f26);
+  transition: color .25s, background-color .25s, border-color .25s;
+}
+.graph .g-node b {
+  display: flex; align-items: center; padding: 0 19px 0 13px;
+  font-size: 15.5px; font-weight: 500; letter-spacing: -0.01em; color: var(--fg);
+}
+.graph .g-node .g-sub { display: none; }
+.graph-edges marker circle { fill: #3a2f26; stroke: #3a2f26; }
+.graph-edges #arrow-hot circle { fill: var(--acc); stroke: var(--acc); }
+.graph .g-node:hover, .graph .g-node:focus-visible, .graph .g-node.hot {
+  --cap-line: var(--acc); background: #1b140f;
+  box-shadow: 0 0 0 4px rgb(255 107 26 / .08), 0 14px 30px -18px rgb(0 0 0 / .95);
+}
+.graph .g-node:hover .g-head, .graph .g-node:focus-visible .g-head, .graph .g-node.hot .g-head { color: #0c0a08; background: var(--acc); }
+.graph .g-node:hover b, .graph .g-node:focus-visible b, .graph .g-node.hot b { color: var(--fg); }
+.graph .g-node:focus-visible { outline: 2px solid var(--acc); outline-offset: 4px; border-radius: 999px; }
+.graph .g-node.dragging { --cap-line: var(--acc); box-shadow: 0 0 0 4px rgb(255 107 26 / .1), 0 30px 60px -20px rgb(0 0 0 / .95); }
+/* /contact is the response: green is kept for success. */
+.graph .g-ok { --cap-line: rgb(69 212 131 / .45); }
+.graph .g-ok .g-head { color: var(--ok); }
+.graph .g-ok b, .graph .g-ok:hover b, .graph .g-ok.hot b { color: var(--fg); }
+/* Chaos mode */
+.graph .g-node.down { --cap-line: var(--err); background: #170e0e; box-shadow: none; }
+.graph .g-node.down .g-head { color: #0c0a08; background: var(--err); }
+.graph .g-node.down .g-head::after { margin-left: 8px; padding: 2px 5px; background: #0c0a08; color: var(--err); }
+.graph .g-node.down b { opacity: .5; text-decoration: line-through; text-decoration-color: var(--err); }
+.graph .g-node.recovered { --cap-line: var(--ok); box-shadow: 0 0 0 4px rgb(69 212 131 / .12); }
+@media (min-width: 1181px) {
+  /* Without JS the trace rail never hides at the hero, so keep the graph clear of it. */
+  .no-js .graph { margin-right: calc(var(--rail-w) + 16px); }
+}
+@media (min-width: 901px) and (max-width: 1100px) {
+  /* Side capsules pin to the graph's edges so the longest labels never leave the screen. */
+  .graph .g-node[data-node="education"] { left: 0; transform: translate(0, -50%) translate(var(--dx, 0px), var(--dy, 0px)); }
+  .graph .g-node[data-node="achievements"] { left: auto; right: 0; transform: translate(0, -50%) translate(var(--dx, 0px), var(--dy, 0px)); }
+  .graph .g-node b { font-size: 14.5px; padding-right: 16px; }
+  .graph .g-node .g-head { font-size: 11.5px; padding-left: 14px; }
+}
+@media (min-width: 901px) and (max-width: 1040px) {
+  .graph .g-core { width: 43%; }
+  .graph .g-node .g-head { font-size: 11px; padding: 0 9px 0 12px; }
+  .graph .g-node b { font-size: 14px; padding: 0 13px 0 10px; }
+}
 @media (max-width: 900px) {
-  .g-node { min-width: 0; padding: 12px 14px; gap: 4px; background: var(--bg-2); border-color: var(--line-2); }
-  .g-node b { font-size: 16px; font-weight: 500; }
-  .g-ok { border-color: rgb(69 212 131 / .4); }
+  .graph { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding-left: 26px; }
+  .graph .g-core { margin-left: -26px; margin-bottom: 14px; }
+  .graph .g-node { display: flex; height: 48px; }
+  .graph .g-node .g-head { flex: none; width: 10.8em; padding: 0 10px 0 16px; font-size: 12px; overflow: hidden; text-overflow: ellipsis; }
+  .graph .g-node b { flex: 1; min-width: 0; padding: 0 16px 0 13px; font-size: 15.5px; overflow: hidden; text-overflow: ellipsis; }
 }
 .xray-btn { white-space: nowrap; }

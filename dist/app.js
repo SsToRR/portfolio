@@ -391,10 +391,11 @@
         const ncx = n.x + n.w / 2, ncy = n.y + n.h / 2;
         let d, lx, ly;
         if (mobile()) {
-          // Tree routing: down the gutter between the two columns, then across to the node.
-          const busY = n.y - 13;
-          d = `M ${ccx} ${c.y + c.h} V ${busY} H ${ncx} V ${n.y - 3}`;
-          lx = ncx; ly = busY;
+          // Phones: one trunk wire runs down the left gutter from the card and branches into
+          // each capsule's left rim with one rounded elbow.
+          const tx = (c.x + n.x) / 2, R = 8;
+          d = `M ${tx.toFixed(1)} ${(c.y + c.h).toFixed(1)} V ${(ncy - R).toFixed(1)} Q ${tx.toFixed(1)} ${ncy.toFixed(1)} ${(tx + R).toFixed(1)} ${ncy.toFixed(1)} H ${n.x.toFixed(1)}`;
+          lx = tx; ly = ncy;
         } else {
           // Orthogonal connectors, as in an architecture diagram: they leave the card's edge
           // and end exactly on the block's edge (straight when aligned, one rounded elbow otherwise).

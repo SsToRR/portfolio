@@ -2,7 +2,7 @@
 
 Written 4 Dec 2026 at the end of a Claude Code session (Opus 5.5) so a new session can continue without re-deriving anything.
 
-**DEADLINE: 6 December 2026, 23:59:59.** Status 5 Dec 2026: released (`v1.0.7`), iteration 3.10 live on Vercel. Sections below that describe the hero lede, online dot, XP bar or Medeo Pixel are history; see `docs/03-design-architecture.md` iterations 3.5–3.10 for the current design. The course fails students whose sites are identical or very similar to another student's, so originality matters.
+**DEADLINE: 6 December 2026, 23:59:59.** Status 5 Dec 2026: released (`v1.0.8`), iteration 3.11 (label-capsule nodes) live on Vercel. Sections below that describe the hero lede, online dot, XP bar or Medeo Pixel are history; see `docs/03-design-architecture.md` iterations 3.5–3.11 for the current design. Home nodes (3.11): `/route │ Title` capsules, one column on a trunk wire below 900px; tests in `scripts/browser_nodes_check.py`. The course fails students whose sites are identical or very similar to another student's, so originality matters.
 
 ---
 
@@ -206,7 +206,7 @@ Other ideas offered:
 3. **Hosting: Vercel** (Miras's decision; InfinityFree did not work, GitHub Pages needed a public repo). Live at https://ibrayev-miras.vercel.app/, redeploys on every push to `main` via `vercel.json`. Launched and tagged `v1.0` on 5 Dec 2026; live checks: `scripts/live_check.py` (27/27), screenshots in `docs/screenshots/`.
 4. Name the iteration 1–2 AI tool in `submission/01_Report.md` ("Vibe-coding platform" line); full AI transcripts could not be exported automatically (permission check), so attach a conversation export if the assessor requires one.
 5. `05_presentation.pptx` has not been visually checked (no PowerPoint or LibreOffice here). Miras should open it once.
-6. After any new feature, update `docs/04-ai-evidence.md` (next entry is **AI-23**), `docs/05-testing.md` (next row **T3-36**), the traceability table in `docs/05`, `docs/03-design-architecture.md` and `submission/01_Report.md`, then regenerate the outputs.
+6. After any new feature, update `docs/04-ai-evidence.md` (next entry is **AI-34**), `docs/05-testing.md` (next row **T3-79**; also `docs/07` next is B13), the traceability table in `docs/05`, `docs/03-design-architecture.md` and `submission/01_Report.md`, then regenerate the outputs.
 
 ---
 
@@ -220,6 +220,7 @@ python3 scripts/browser_check.py http://localhost:8765/   # Playwright: 3 langs 
 python3 scripts/package_site.py                      # rebuilds submission/portfolio-static-upload.zip (index.html, styles.css, app.js, i18n.js, favicon.svg)
 python3 scripts/create_presentation.py               # rebuilds 05_presentation.pptx (slide text lives in the `slides` list)
 python3 scripts/browser_extra_check.py               # Playwright: keyboard, reduced motion, copy, blocked CDNs, no-JS, Chromium/Firefox/WebKit (needs `playwright install firefox webkit`)
+python3 scripts/browser_nodes_check.py [url]         # Playwright: home-page capsules (T3-71…T3-78), screenshots docs/screenshots/3.11-*.png
 python3 scripts/build_pdfs.py                        # 01_Report.pdf (report + appendices A–E from docs) and 03_AI_Evidence.pdf
 ```
 

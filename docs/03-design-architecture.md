@@ -226,6 +226,15 @@ sequenceDiagram
 
 Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.
 
+### Iteration 3.11 — label capsules (5 Dec 2026)
+
+- **Why:** I still found the eight section nodes the weakest part of the page. Already rejected: hatched dark boxes with icons, a different component shape per node, an isometric scene, bare labels (3.10: the wires plugged into empty air) and hairline outline boxes.
+- **Process:** before any code, the agent screenshotted reference sites (Railway, n8n, Linear, rauno.me, paco.me, emilkowal.ski) and rendered three directions on the real page at 1440×900 and 390×844 by injecting CSS: **A** node-editor block (header strip with the route and the section's real size in kB, socket on the edge), **B** label capsule, **C** selection frame (corner ticks, route as a frame name, port bar). It recommended B; I chose B and asked for capsules on the phone too.
+- **What:** every section is one 44px capsule in two segments, `/route │ Title`, like a key/value label on a service map. The route segment is darker mono (code, so English in every language); the title is translated. The orthogonal wire ends on the capsule's rim. Hover or keyboard focus fills the route segment orange, rings the capsule and lights its wire; Contact keeps a green rim and route (the response). Chaos mode turns the route segment red with a `503` badge and strikes the title, then a green ring shows recovery. Dragging, x-ray and packets are unchanged.
+- **Phones:** two capsules cannot fit side by side at 390px (`/achievements │ Achievements` needs about 230px, KK/RU similar), so below 900px the capsules stack in one column (48px tall, routes in an aligned 10.8em column) and one trunk wire runs down the left gutter from the card, branching into each capsule with a rounded elbow. This replaces the 2-column tiles.
+- **Edge cases found while testing:** at 901–1040px the side capsules touched the card or left the screen, so there the side capsules pin to the graph edges, the capsule text is 1px smaller and the card is 43% wide; without JavaScript the trace rail never hides at the hero and covered /achievements, so `.no-js .graph` keeps clear of the rail.
+- **Trade-off:** a capsule is a familiar UI shape (tags, badges), but as a node it is light, reads as a labelled endpoint, and needs no icons or subtitles. On phones the graph becomes a list on a trunk wire rather than a grid; it is taller by about one row but every capsule shows its full route and title.
+
 ### Iteration 3.10 — minimal graph, calmer tree (5 Dec 2026)
 
 - **Bug: lines disappearing.** Each graph line draws itself in with a dash as long as the line at first layout. When a later layout made a line longer (fonts loading, resize, dragging), the dash kept the old length and part of the line was an invisible gap. The draw-in class is now removed when its animation ends.

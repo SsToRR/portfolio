@@ -130,7 +130,8 @@ slides = [
          "3.1 Spine, chaos mode, rate limiter, x-ray, build stamp.  3.2 First-visitor design audit: 11 fixes.",
          "3.3 Data instead of text: stack diagram, hobby icons, CEFR bars, roadmap.  Launch: Vercel, v1.0.",
          "3.4 Identity: free-throw game, skill tree with logos, role card, Arqa CC featured.",
-         "3.5–3.6 Calmer: glowing hero card = role, name, one-line intro, GET /miras → 200; stack as 6 open/close categories; minimal home graph (labels on wires); 5th project.",
+         "3.5–3.6 Calmer: glowing hero card = role, name, one-line intro, GET /miras → 200; stack as 6 open/close categories; minimal home graph; 5th project.",
+         "3.7–3.11 Ember card; three node mock-ups on the real page → label capsules /route │ Title on the wires (one column on phones).",
      ]},
     {"kicker": "Architecture", "title": "Static, dependency-free, resilient",
      "callouts": [
@@ -146,7 +147,7 @@ slides = [
      ]},
     {"kicker": "Quality", "title": "Tested, with limits stated",
      "body": [
-         "Every acceptance criterion traced to tests; 36 structural checks pass (scripts/verify_site.py).",
+         "Every acceptance criterion traced to tests; 37 structural checks pass (scripts/verify_site.py).",
          "Browser checks in Chromium, Firefox and WebKit: 3 languages, desktop and mobile, keyboard, reduced motion, blocked CDNs, no JavaScript.",
          "No forms, analytics, cookies or secrets; only the language choice is stored locally.",
          "Second-person test passed; KK/RU wording reviewed; live site checks 27/27 + 11/11.",
@@ -155,7 +156,7 @@ slides = [
      "body": [
          "Source: github.com/SsToRR/portfolio (main).",
          "Live: ibrayev-miras.vercel.app — Vercel, HTTPS, free (InfinityFree did not work for me).",
-         "Released on 5 Dec 2026 (v1.0 → v1.0.7); screenshots and evidence in the report.",
+         "Released on 5 Dec 2026 (v1.0 → v1.0.8); screenshots and evidence in the report.",
          "Next improvement: a printable one-page CV generated from the same content.",
      ]},
 ]

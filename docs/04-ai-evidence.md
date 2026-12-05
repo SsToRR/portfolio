@@ -274,6 +274,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** The tree and bug fixes accepted; the isometric recommendation rejected by me; the minimal graph accepted. Evidence: `dist/`, T3-66 … T3-69, `docs/07-design-audit.md` B11.
 
+### AI-33 - Section nodes: three mock-ups, label capsules chosen (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompts:** “Redesign the 8 section nodes on the home page of my portfolio. Mock-ups first, code only after I pick one. … The nodes are the weakest part of the page. I want them minimalistic, clean, niche and unique, and they must look like they belong to a system-design diagram without looking like a generic dev template.” The brief listed what I had already rejected (hatched boxes, component shapes, isometric, bare labels, hairline boxes, anything pixel/pink/terminal), what to keep, and asked for references first and three clearly different directions. After the mock-ups: “I like Label capsule. Also, make capsules on phone too”.
+
+**Outcome summary:** The agent screenshotted Railway, n8n, Linear, rauno.me, paco.me and emilkowal.ski and named what it took from each (wires must plug into something; connection points make a diagram; quiet surfaces with colour only for state; precise small labels). It rendered three directions on the real page by injecting CSS, without editing `dist/`: a node-editor block, a label capsule and a selection frame, with hover, 503 and recovery states and phone layouts, and recommended the capsule. Its first version of A was a plain card, which it judged too close to the rejected boxes and reworked before showing me. After my choice it explained that two capsules cannot fit per row at 390px and stacked them in one column on a trunk wire. Its own tests then found two regressions (tablet widths, no-JS rail overlap), which it fixed.
+
+**My evaluation:** Recommendation accepted (label capsule). The phone layout change was accepted as the consequence of my "capsules on phone too". Evidence: `dist/styles.css` "Iteration 3.11", `initGraph()` phone routing, T3-71 … T3-78, `docs/07-design-audit.md` B12.
+
 ## Decisions on AI suggestions
 
 ### Accepted

@@ -1,6 +1,6 @@
 # Requirements and delivery plan
 
-Current baseline: iteration 3.10 ("Trace"), released as `v1.0.7` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
+Current baseline: iteration 3.11 ("Trace"), released as `v1.0.8` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
 
 ## Product brief
 
@@ -107,6 +107,7 @@ Current baseline: iteration 3.10 ("Trace"), released as `v1.0.7` on 5 December 2
 | 3.8 | 5 Dec 2026 | Owner: cream card "too contrast". Three mock-ups (ember, espresso, solid orange); owner chose "ember": dark card lit from inside with an orange corner glow, thin orange edge and halo; intro sentence kept; release `v1.0.5` | Done |
 | 3.9 | 5 Dec 2026 | Owner-approved design critique: even card glow (no hot corner), role in normal case, intro line break fixed; graph blocks became system-design components (doc, svc ×5, db, pkg, metrics, ext, queue, 200 OK) with orthogonal connectors that touch block edges, symmetric spacing, Contact emphasised as the response; release `v1.0.6` | Done |
 | 3.10 | 5 Dec 2026 | Owner: "the smaller blocks look awful", tree "everything looks orange", animation not smooth, some arrows disappear. Fixed the disappearing-line bug; tree with neutral lines, brand-tinted tool cards and a staged open animation; an isometric home was mocked up twice and rejected by the owner; the graph became minimal labels on wires with round ports; release `v1.0.7` | Done |
+| 3.11 | 5 Dec 2026 | Owner: the section nodes are "the weakest part of the page". Three directions mocked on the real page (node-editor block, label capsule, selection frame); owner chose the label capsule `/route │ Title` and asked for capsules on phones too: one column of capsules on a trunk wire below 900px; tablet and no-JS edge cases fixed (`docs/07`, B12); release `v1.0.8` | Done |
 
 Open backlog (priority order):
 1. P1 — A printable one-page CV view generated from the same content (next improvement).
