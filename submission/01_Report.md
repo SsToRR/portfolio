@@ -12,7 +12,7 @@
 
 **Vibe-coding platform:** Claude Code (Anthropic), model `claude-opus-5-5`, for iterations 3 to 3.11 (4–5 December 2026). Iterations 1–2 (27 November – 3 December 2026) were built with Codex Luna 6 MAX.
 
-**Project status:** Released as `v1.0.8` (iteration 3.11, "Trace"; first release `v1.0`) at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. No teacher checkpoint feedback was given during the project, so none is recorded.
+**Project status:** Released as `v1.0.9` (iteration 3.11 with the agentic-review fixes, "Trace"; first release `v1.0`) at **https://ibrayev-miras.vercel.app/**, launched 5 December 2026. Tested locally and on the public HTTPS URL in Chrome, Firefox and WebKit, and tested by another person. No teacher checkpoint feedback was given during the project, so none is recorded.
 
 **Hosting deviation:** TSIS #01 asks for an InfinityFree free subdomain. InfinityFree did not work for me, so I host the site on Vercel's free Hobby plan instead, on a free `vercel.app` subdomain with HTTPS; nothing was bought. This differs from the brief and is recorded as a hosting limitation.
 
@@ -78,11 +78,11 @@ This is my own evidence-based review, not teacher feedback.
 
 | Checkpoint | Evidence | Status |
 |---|---|---|
-| 1 - Requirements | 12 FR, 10 NFR, 10 user stories, AC-01…AC-14, risks, backlog | Prepared; teacher review not recorded |
-| 2 - Design | Sitemap, desktop/mobile wireframes, Mermaid sequence and component diagrams, 8 decisions | Prepared; teacher review not recorded |
+| 1 - Requirements | 12 FR, 10 NFR, 10 user stories, AC-01…AC-14, risks, backlog | Prepared; no teacher feedback given |
+| 2 - Design | Sitemap, desktop/mobile wireframes, Mermaid sequence and component diagrams, 8 decisions | Prepared; no teacher feedback given |
 | 3 - Prototype | Iteration 3.2 running locally, repository structure, identified risks | Done locally |
 | 4 - Quality | Traceability for every AC, 37 structural checks, browser checks in 3 languages and 3 engines, security review, AI review with accepted, corrected and rejected findings | Done; second-person test reported good |
-| 5 - Launch | https://ibrayev-miras.vercel.app/, live checks, screenshots, tags `v1.0` → `v1.0.8` | Done; teacher review not recorded |
+| 5 - Launch | https://ibrayev-miras.vercel.app/, live checks, screenshots, tags `v1.0` → `v1.0.9` | Done; no teacher feedback given |
 
 ## 6. Launch evidence and remaining limitations
 
@@ -93,7 +93,7 @@ This is my own evidence-based review, not teacher feedback.
 | Public HTTPS URL | https://ibrayev-miras.vercel.app/ |
 | Hosting | Vercel, free Hobby plan, free `vercel.app` subdomain; redeploys from GitHub on every push to `main` |
 | Launch date | 5 December 2026 (first deploy 4 December, final design 5 December) |
-| Release | git tag `v1.0` (launch), then `v1.0.1` (roadmap alignment fix), `v1.0.2` (iteration 3.4), `v1.0.3` (iterations 3.5–3.6), `v1.0.4` (iteration 3.7), `v1.0.5` (iteration 3.8), `v1.0.6` (iteration 3.9), `v1.0.7` (iteration 3.10) and `v1.0.8` (iteration 3.11); the final commit identifier is recorded in `04_Demo.txt` |
+| Release | git tag `v1.0` (launch), then `v1.0.1` (roadmap alignment fix), `v1.0.2` (iteration 3.4), `v1.0.3` (iterations 3.5–3.6), `v1.0.4` (iteration 3.7), `v1.0.5` (iteration 3.8), `v1.0.6` (iteration 3.9), `v1.0.7` (iteration 3.10) and `v1.0.8` (iteration 3.11) and `v1.0.9` (agentic code review fixes); the final commit identifier is recorded in `04_Demo.txt` |
 | Source | https://github.com/SsToRR/portfolio (branch `main`) |
 | Live checks | Live checks on https://ibrayev-miras.vercel.app/ (5 Dec 2026, build `736f6e6`, iteration 3.11): `scripts/live_check.py` 27/27 (HTTP → HTTPS redirect, every request 200, `<html lang>` and UTF-8 per language, Kazakh letters әғқңөұүі rendered, translated title and description, every in-page link has a target, external links HTTPS, build stamp is a real commit), `browser_check.py` pass, `browser_extra_check.py` 11/11 in Chromium, Firefox and WebKit. |
 

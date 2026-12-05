@@ -1,6 +1,6 @@
 # Requirements and delivery plan
 
-Current baseline: iteration 3.11 ("Trace"), released as `v1.0.8` on 5 December 2026 (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
+Current baseline: iteration 3.11 ("Trace"), released as `v1.0.9` on 5 December 2026 (`v1.0.9` adds the agentic-review security fixes) (first release `v1.0`, same day). Earlier baselines (iterations 1–2, the single page and the folder explorer) are summarised in the history section at the end and preserved in git (`5cb5ca8`).
 
 ## Product brief
 

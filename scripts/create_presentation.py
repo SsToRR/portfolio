@@ -156,7 +156,7 @@ slides = [
      "body": [
          "Source: github.com/SsToRR/portfolio (main).",
          "Live: ibrayev-miras.vercel.app — Vercel, HTTPS, free (InfinityFree did not work for me).",
-         "Released on 5 Dec 2026 (v1.0 → v1.0.8); screenshots and evidence in the report.",
+         "Released on 5 Dec 2026 (v1.0 → v1.0.9); screenshots and evidence in the report.",
          "Next improvement: a printable one-page CV generated from the same content.",
      ]},
 ]
