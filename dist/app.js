@@ -427,6 +427,9 @@
           e.path.style.setProperty("--len", e.path.getTotalLength().toFixed(0));
           e.path.style.setProperty("--d", `${0.2 + i * 0.07}s`);
           e.path.classList.add("draw");
+          // The dash length is only valid for this first layout; once drawn, show the full path
+          // so later layouts (fonts, resize, dragging) can never leave part of a line invisible.
+          e.path.addEventListener("animationend", () => e.path.classList.remove("draw"), { once: true });
         }
       });
       first = false;
@@ -846,8 +849,14 @@
     const leavesOf = (cat) => nodes.filter((n) => n.dataset.parent === cat.dataset.tid);
     const edges = new Map();
     const narrow = window.matchMedia("(max-width: 900px)");
-    let open = null;
-    const draw = () => {
+    let open = null, timer = 0;
+    // Each tool card is tinted with its own logo colour, so the cards differ without adding orange.
+    nodes.filter((n) => n.classList.contains("tleaf")).forEach((n) => {
+      const ic = $(".ic", n);
+      const brand = ic && ic.style.getPropertyValue("--c").trim();
+      n.style.setProperty("--brand", brand || "#cfc4b6");
+    });
+    const draw = (grow) => {
       const b = box.getBoundingClientRect();
       svg.setAttribute("viewBox", `0 0 ${b.width} ${b.height}`);
       svg.textContent = "";
@@ -867,26 +876,46 @@
           const my = (y1 + y2) / 2;
           path.setAttribute("d", `M${x1} ${y1} C${x1} ${my} ${x2} ${my} ${x2} ${y2}`);
         }
-        path.setAttribute("class", "tedge" + (open && (n === open || parent === open) ? " on" : ""));
+        const leaf = n.classList.contains("tleaf");
+        path.setAttribute("class", "tedge" + (leaf ? " leaf" : "") + (open && (n === open || parent === open) ? " on" : ""));
         svg.appendChild(path);
+        if (grow && leaf && !reduceMotion) {
+          // The line draws itself from the category down to the tool, then the tool rises in.
+          path.style.setProperty("--len", path.getTotalLength().toFixed(0));
+          path.style.setProperty("--i", n.style.getPropertyValue("--i") || 0);
+          path.classList.add("grow");
+          path.addEventListener("animationend", () => path.classList.remove("grow"), { once: true });
+        }
         edges.set(n.dataset.tid, path);
       });
     };
     // Categories open and close like an accordion; one is open at a time so the tree stays readable.
     const setOpen = (cat) => {
+      const prev = open;
       open = cat;
       cats.forEach((c) => {
-        const on = c === cat;
-        c.classList.toggle("open", on);
-        $(".tcat-btn", c).setAttribute("aria-expanded", String(on));
-        const cols = Number(getComputedStyle(tree).getPropertyValue("--cols")) || 6;
-        const kids = leavesOf(c);
-        // Tools line up under their own category, shifted left or right only to stay inside the grid.
-        const col = cats.indexOf(c) + 1;
-        const start = Math.min(Math.max(1, col - Math.floor((kids.length - 1) / 2)), Math.max(1, cols - kids.length + 1));
-        kids.forEach((k, i) => { k.hidden = !on; k.style.setProperty("--pc", start + i); k.style.setProperty("--i", i); });
+        c.classList.toggle("open", c === cat);
+        $(".tcat-btn", c).setAttribute("aria-expanded", String(c === cat));
       });
-      draw();
+      const show = () => {
+        const cols = Number(getComputedStyle(tree).getPropertyValue("--cols")) || 6;
+        cats.forEach((c) => {
+          const on = c === cat, kids = leavesOf(c);
+          // Tools line up under their own category, shifted left or right only to stay inside the grid.
+          const col = cats.indexOf(c) + 1;
+          const start = Math.min(Math.max(1, col - Math.floor((kids.length - 1) / 2)), Math.max(1, cols - kids.length + 1));
+          kids.forEach((k, i) => { k.hidden = !on; k.classList.remove("leaving"); k.style.setProperty("--pc", start + i); k.style.setProperty("--i", i); });
+        });
+        draw(true);
+      };
+      clearTimeout(timer);
+      const old = prev ? leavesOf(prev).filter((k) => !k.hidden) : [];
+      if (old.length && !reduceMotion) {
+        // Fade the old tools and their lines out before the new set comes in.
+        old.forEach((k) => k.classList.add("leaving"));
+        $$(".tedge.leaf", svg).forEach((p) => p.classList.add("fade"));
+        timer = setTimeout(show, 180);
+      } else show();
     };
     cats.forEach((c) => {
       const btn = document.createElement("button");
@@ -911,9 +940,10 @@
       n.addEventListener("pointerleave", () => light(n, false));
     });
     setOpen(cats[0]);
-    if ("ResizeObserver" in window) new ResizeObserver(draw).observe(box);
-    else window.addEventListener("resize", draw);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+    const redraw = () => draw(false);
+    if ("ResizeObserver" in window) new ResizeObserver(redraw).observe(box);
+    else window.addEventListener("resize", redraw);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
   }
 
   /* ---------------- Free throws: a basket is a 2xx, a miss is a 4xx ---------------- */

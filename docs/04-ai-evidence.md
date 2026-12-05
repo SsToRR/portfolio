@@ -266,6 +266,14 @@ The prompt text below is quoted from the visible user conversation. Where I quot
 
 **My evaluation:** Partly accepted (I kept GET, the packets, the card width and "inject a failure"). Evidence: `dist/`, T3-63, T3-64, `docs/07-design-audit.md` B10.
 
+### AI-32 - Isometric proposal rejected; minimal graph (Claude Code, Opus 5.5, 5 Dec 2026)
+
+**My prompts:** “Why some arrows disappear in some places? … The smaller blocks look awful. Maybe turn it into something like minecraft? … think about tree design? everything looks orange … animation has to be smoother”, then “fix the tree first, then try isometric mockup”, “in mockup the main block looks plain … 3d or graph?”, and finally “nah, it looks bad. I think go with our current graph thing … make minimalistic, clean, niche, unique”.
+
+**Outcome summary:** The agent traced the disappearing lines to a stale dash length and fixed it. It advised against a Minecraft look (it would copy a game's style and come close to a classmate's pixel-art site) and proposed an isometric scene, which it mocked up twice and recommended. I rejected it. It then rebuilt the tree (neutral colours, brand-tinted tools, staged animation, a black-icon bug) and reduced the graph to labels on wires with round ports.
+
+**My evaluation:** The tree and bug fixes accepted; the isometric recommendation rejected by me; the minimal graph accepted. Evidence: `dist/`, T3-66 … T3-69, `docs/07-design-audit.md` B11.
+
 ## Decisions on AI suggestions
 
 ### Accepted

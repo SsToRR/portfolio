@@ -283,8 +283,8 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 /* Graph fits the viewport where it can, but never below the height its nodes need. */
 .graph { position: relative; height: clamp(620px, calc(100svh - 200px), 780px); }
 .graph-edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
-.graph-edges marker path { fill: #6b5e51; }
-.graph-edges #arrow-hot path { fill: var(--acc); }
+.graph-edges marker circle { fill: var(--bg); stroke: #7a6a5b; stroke-width: 1.4; }
+.graph-edges #arrow-hot circle { fill: var(--acc); stroke: var(--acc); }
 .edge { fill: none; stroke: #4a3e33; stroke-width: 1.25; transition: stroke .25s; }
 .edge.draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw 1.1s var(--ease) forwards; animation-delay: var(--d, 0s); }
 @keyframes draw { to { stroke-dashoffset: 0; } }
@@ -918,49 +918,58 @@ h3 { font-size: 21px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01
 .g-core .core-req { background: rgb(0 0 0 / .22); border-top-color: rgb(255 255 255 / .07); }
 .g-core .core-req .st.bad { color: #fff; background: var(--err); }
 
-/* Graph blocks as system-design components: each section is a different kind of part. */
-.g-type { margin-left: auto; padding: 2px 6px; border: 1px solid var(--line-2); border-radius: 5px; font-size: 10px; line-height: 1.2; color: var(--dim); white-space: nowrap; }
-.g-head { width: 100%; }
-.g-node { min-width: 176px; }
-/* doc: a page with a folded corner */
-.g-doc { border-top-right-radius: 0; }
-.g-doc::before { content: ""; position: absolute; top: -1px; right: -1px; width: 16px; height: 16px; border-bottom-left-radius: 4px;
-  background: linear-gradient(225deg, var(--bg) 50%, var(--line-2) 50%, var(--line-2) calc(50% + 1px), #2a2119 calc(50% + 1px)); }
-.g-doc .g-type { margin-right: 12px; }
-/* svc ×5: replicas stacked behind the service */
-.g-svc { box-shadow: 5px -5px 0 -1px #15110e, 5px -5px 0 0 var(--line-2), 10px -10px 0 -1px #15110e, 10px -10px 0 0 var(--line), 0 0 0 transparent; }
-/* db: a cylinder */
-.g-db { border-radius: 50% / 16px; padding-top: 26px; padding-bottom: 16px; }
-.g-db::before { content: ""; position: absolute; left: -1px; right: -1px; top: -1px; height: 30px; border: 1px solid var(--line-2); border-radius: 50%; pointer-events: none; }
-/* pkg: a box with a lid */
-.g-pkg { border-radius: 6px; padding-top: 18px; }
-.g-pkg::before { content: ""; position: absolute; left: -5px; right: -5px; top: -1px; height: 8px; border: 1px solid var(--line-2); border-radius: 4px; background: #1d1712; }
-/* metrics: a tiny bar chart */
-.g-metrics { grid-template-columns: 1fr auto; column-gap: 14px; }
-.g-metrics .g-head, .g-metrics b { grid-column: 1; }
-.g-bars { grid-column: 2; grid-row: 1 / span 2; align-self: end; display: flex; align-items: flex-end; gap: 3px; height: 28px; }
-.g-bars i { width: 5px; border-radius: 2px; background: #5a4a3c; }
-.g-bars i:nth-child(1) { height: 35%; } .g-bars i:nth-child(2) { height: 55%; } .g-bars i:nth-child(3) { height: 45%; } .g-bars i:nth-child(4) { height: 100%; background: var(--acc); }
-/* ext: outside the system, so a dashed boundary */
-.g-ext { border-style: dashed; background-color: rgb(21 17 14 / .7); }
-/* queue: jobs waiting in slots */
-.g-queue { grid-template-columns: 1fr auto; column-gap: 14px; border-radius: 22px; }
-.g-queue .g-head, .g-queue b { grid-column: 1; }
-.g-slots { grid-column: 2; grid-row: 1 / span 2; align-self: center; display: flex; gap: 3px; padding: 4px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--bg); }
-.g-slots i { width: 8px; height: 22px; border-radius: 3px; background: #e0b252; opacity: .8; }
-.g-slots i:nth-child(2) { opacity: .55; } .g-slots i:nth-child(3) { opacity: .3; }
-/* 200 OK: the response, the one call to action */
-.g-resp { border-color: rgb(69 212 131 / .55); background-color: rgb(20 34 26 / .92); box-shadow: 0 0 0 4px rgb(69 212 131 / .06); }
-.g-resp .g-type { color: var(--ok); border-color: rgb(69 212 131 / .4); }
-.g-resp .g-icon { color: var(--ok); }
-.xray-btn { white-space: nowrap; }
+
+/* Iteration 3.10: calmer tree. Neutral lines and icons; orange marks only the open category and its path;
+   tool cards carry their own logo colour; opening draws the lines, then the tools rise in. */
+.tree .ic:not([style]) { --c: currentColor; }
+.troot { border-color: var(--line-2); background: var(--bg-3); }
+.troot .ic { color: var(--fg); }
+.tcat .ic:not(.chev) { color: var(--mute); transition: color .25s; }
+.tcat.open .ic:not(.chev), .tcat:hover .ic:not(.chev) { color: var(--acc); }
+.tcat.open { background: rgb(255 107 26 / .07); }
+.tedge { stroke: #3a3029; }
+.tedge.on { stroke: var(--acc); stroke-opacity: .55; }
+.tedge.fade { opacity: 0; transition: opacity .16s ease; }
+.tedge.grow { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: draw .5s cubic-bezier(.4, 0, .2, 1) forwards; animation-delay: calc(var(--i, 0) * 55ms); }
+.tree.acc .tleaf {
+  border-color: color-mix(in srgb, var(--brand) 28%, var(--line-2));
+  background: linear-gradient(180deg, color-mix(in srgb, var(--brand) 13%, var(--bg-2)), var(--bg-2) 70%);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--brand) 75%, transparent);
+  transition: border-color .3s, transform .35s cubic-bezier(.2, .8, .2, 1), box-shadow .3s;
+}
+.tree.acc .tleaf .ic { width: 28px; height: 28px; }
+.tree.acc .tleaf:hover { border-color: color-mix(in srgb, var(--brand) 60%, var(--line-2)); box-shadow: inset 0 2px 0 var(--brand), 0 14px 30px -18px color-mix(in srgb, var(--brand) 60%, transparent); }
+.tree.acc .tleaf.lit { border-color: color-mix(in srgb, var(--brand) 70%, var(--line-2)); }
+@media (prefers-reduced-motion: no-preference) {
+  .tree.acc .tleaf:not([hidden]) { animation: leafRise .5s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(140ms + var(--i, 0) * 55ms); }
+  .tree.acc .tleaf.leaving { animation: leafOut .17s ease forwards; }
+}
+@keyframes leafRise { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+@keyframes leafOut { to { opacity: 0; transform: translateY(4px); } }
+
+/* Iteration 3.10: minimal graph. Sections are plain labels (route over title) at the end of a wire;
+   each wire ends in a round port. No boxes, icons, tags or shapes. Hover lights the title and wire. */
+@media (min-width: 901px) {
+  .g-node {
+    min-width: 0; width: auto; padding: 10px 14px; gap: 3px; text-align: center; justify-items: center;
+    border-color: transparent; background: transparent; border-radius: 12px;
+  }
+  .g-node .g-head { font-size: 11.5px; color: var(--dim); transition: color .25s; }
+  .g-node b { font-size: 19px; font-weight: 500; letter-spacing: -0.015em; color: var(--fg); transition: color .25s; }
+  .g-node:hover, .g-node:focus-visible, .g-node.hot { border-color: transparent; box-shadow: none; background: rgb(255 255 255 / .025); }
+  .g-node:hover b, .g-node:focus-visible b, .g-node.hot b { color: var(--acc); }
+  .g-node:hover .g-head, .g-node.hot .g-head { color: var(--mute); }
+  .g-node[data-node="education"] { text-align: right; justify-items: end; }
+  .g-node[data-node="achievements"] { text-align: left; justify-items: start; }
+  .g-node.dragging { box-shadow: none; background: rgb(255 255 255 / .04); }
+  .g-node.down { border-color: transparent; background: transparent; }
+  .g-node.down .g-head::after { margin-left: 6px; }
+}
+.g-ok b { color: var(--ok); }
+.g-ok:hover b, .g-ok.hot b { color: var(--ok); }
 @media (max-width: 900px) {
-  .g-node { min-width: 0; }
-  .g-svc { box-shadow: 4px -4px 0 -1px #15110e, 4px -4px 0 0 var(--line-2); }
-  .g-pkg::before { left: -1px; right: -1px; }
+  .g-node { min-width: 0; padding: 12px 14px; gap: 4px; background: var(--bg-2); border-color: var(--line-2); }
+  .g-node b { font-size: 16px; font-weight: 500; }
+  .g-ok { border-color: rgb(69 212 131 / .4); }
 }
-@media (max-width: 520px) {
-  .g-type { display: none; }
-  .g-bars { height: 22px; }
-  .g-slots i { width: 6px; height: 18px; }
-}
+.xray-btn { white-space: nowrap; }

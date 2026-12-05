@@ -226,7 +226,14 @@ sequenceDiagram
 
 Eleven first-visitor findings and the decision made for each are recorded in `docs/07-design-audit.md`.
 
-### Iteration 3.9 — the home page as an architecture diagram (5 Dec 2026)
+### Iteration 3.10 — minimal graph, calmer tree (5 Dec 2026)
+
+- **Bug: lines disappearing.** Each graph line draws itself in with a dash as long as the line at first layout. When a later layout made a line longer (fonts loading, resize, dragging), the dash kept the old length and part of the line was an invisible gap. The draw-in class is now removed when its animation ends.
+- **Home graph, minimal.** The component shapes of 3.9 (folded page, cylinder, stacked replicas, lid, bars, slots) looked busy, so each section is now only a label: the route in small mono over the title (19px Inter), at the end of a thin orthogonal wire that ends in a round port instead of an arrowhead. No boxes, icons or tags. Hover lights the title and wire orange; Contact is the one green label. Phones keep small uniform tiles for 44px touch targets.
+- **Rejected: an isometric home.** Two mock-ups (3D objects for each section around the card, then the card on a gateway platform) were built outside the site; I rejected them as not looking good. Decision: keep the graph and make it minimal.
+- **Tech stack tree.** Lines and category icons are neutral; orange marks only the open category and its path; the root is neutral. Each tool card is tinted with its own logo colour (border, top edge and a soft gradient) with a bigger logo. Opening a category fades the old tools out (170 ms), draws the new lines down (500 ms, staggered), then the tools rise in one after another. Vercel and Next.js logos were black because the tree's `--c` grid-column variable leaked into their fill; icons without their own colour now use `currentColor`.
+
+### Iteration 3.9 — the home page as an architecture diagram (5 Dec 2026, replaced by 3.10)
 
 I asked the agent what was wrong with the first screen. It listed: orange used for about ten things, a hot corner in the card glow, eight identical blocks with no priority, lines that stopped short of the blocks or hit corners, uneven spacing, too many type treatments, and a line break after the dash. I accepted most of it but kept `GET` orange, the coloured packets on the lines, the card width and "inject a failure".
 
